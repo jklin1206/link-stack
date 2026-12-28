@@ -1,0 +1,20 @@
+{
+  "id": "checkout-steps",
+  "name": "Checkout steps",
+  "line": "A few steps with a summary that stays in view.",
+  "use": "A person books or orders in 2 to 5 steps and must see what they chose.",
+  "avoid": "The fields fit on one page. Use the form screen.",
+  "instead": ["booking-screen", "stepper", "onboarding-screen"],
+  "rules": [
+    "Wide, the summary stands beside. On a phone it is a bar at the bottom.",
+    "Back loses nothing.",
+    "One main button."
+  ],
+  "needs": [
+    "multi step checkout with summary",
+    "order flow with sticky total",
+    "booking wizard",
+    "bottom bar with price and continue",
+    "step by step purchase"
+  ]
+}

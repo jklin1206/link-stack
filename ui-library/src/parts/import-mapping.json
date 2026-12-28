@@ -1,0 +1,14 @@
+{
+  "id": "import-mapping",
+  "name": "Import mapping",
+  "line": "Which column goes in which field.",
+  "use": "A file has its own names for things.",
+  "avoid": "The file always has the same columns.",
+  "instead": ["import-file", "file-drop"],
+  "rules": [
+    "Two real values show what a column holds.",
+    "The agent's guesses are marked.",
+    "It says what is still needed."
+  ],
+  "needs": ["match csv columns to fields", "map spreadsheet headers"]
+}

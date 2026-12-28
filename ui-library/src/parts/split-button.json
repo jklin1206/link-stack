@@ -1,0 +1,13 @@
+{
+  "id": "split-button",
+  "name": "Split button",
+  "line": "One main action, with its other forms behind an arrow.",
+  "use": "Most people want one action, and some want a variant of it.",
+  "avoid": "The actions are different things. Use a menu.",
+  "instead": ["button", "menu"],
+  "rules": [
+    "The main part does the action at once.",
+    "The menu holds only variants, such as \"Send and archive\"."
+  ],
+  "needs": ["button with a dropdown arrow", "send now or schedule send", "save and add another"]
+}

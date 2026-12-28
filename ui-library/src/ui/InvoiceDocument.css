@@ -1,0 +1,218 @@
+.part-panel.part-invoice {
+  --part-brand: var(--part-accent-line);
+  display: grid;
+  gap: 32px;
+  padding: 48px;
+  border-radius: min(var(--part-radius), 16px);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+
+  & h2 {
+    font-size: 24px;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+  & .part-inv-head,
+  & .part-inv-facts {
+    display: flex;
+    gap: 24px 32px;
+    justify-content: space-between;
+    align-items: start;
+  }
+  & .part-inv-seller {
+    display: flex;
+    gap: 12px;
+    min-width: 0;
+  }
+  & .part-inv-seller > div,
+  & .part-inv-who {
+    display: grid;
+    align-content: start;
+    min-width: 0;
+    color: var(--part-mute);
+    font-size: 13px;
+  }
+  & .part-inv-seller strong,
+  & .part-inv-who strong {
+    color: var(--part-ink);
+    font-size: 14px;
+  }
+  & .part-inv-logo {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: min(var(--part-radius-control), 12px);
+    overflow: hidden;
+    background: var(--part-brand);
+    color: #fff;
+    font-size: 20px;
+    font-weight: 600;
+  }
+  & .part-inv-logo > :is(img, svg) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  & .part-inv-title {
+    display: grid;
+    flex: none;
+    gap: 4px;
+    justify-items: end;
+    color: var(--part-mute);
+  }
+  & .part-inv-title h2 {
+    color: var(--part-ink);
+  }
+  & .part-inv-title .part-tag {
+    justify-self: end;
+  }
+  & .part-inv-facts dl {
+    display: grid;
+    flex: none;
+    gap: 4px;
+    margin: 0;
+  }
+  & .part-inv-facts dl > div {
+    display: grid;
+    grid-template-columns: 76px auto;
+    gap: 16px;
+    text-align: right;
+  }
+  & .part-inv-facts dt {
+    color: var(--part-mute);
+    text-align: left;
+  }
+  & table {
+    width: 100%;
+  }
+  & th {
+    padding: 0 0 8px 16px;
+    border-bottom: 1px solid var(--part-line);
+    color: var(--part-mute);
+    font-size: 12px;
+    font-weight: 500;
+    text-align: right;
+    white-space: nowrap;
+  }
+  & td {
+    padding: 12px 0 12px 16px;
+    border-bottom: 1px solid var(--part-line);
+    vertical-align: top;
+    text-align: right;
+    white-space: nowrap;
+    overflow-wrap: normal;
+  }
+  & :is(th, td):first-child {
+    width: 100%;
+    padding-left: 0;
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  & td > span {
+    display: block;
+    color: var(--part-mute);
+    font-size: 13px;
+  }
+  & td > .part-inv-small {
+    display: none;
+  }
+  & .part-inv-empty td {
+    color: var(--part-mute);
+  }
+  & .part-inv-sums {
+    display: grid;
+    gap: 8px;
+    justify-self: end;
+    width: min(320px, 100%);
+    margin: -16px 0 0;
+  }
+  & .part-inv-sums > div {
+    display: flex;
+    gap: 16px;
+    justify-content: space-between;
+    color: var(--part-mute);
+  }
+  & .part-inv-sums dd {
+    color: var(--part-ink);
+    white-space: nowrap;
+  }
+  & .part-inv-sums > .part-inv-total {
+    padding-top: 8px;
+    border-top: 1px solid var(--part-line);
+    color: var(--part-ink);
+    font-weight: 500;
+  }
+  & .part-inv-sums > .part-inv-owed {
+    align-items: center;
+    margin-top: 4px;
+    padding: 12px 16px;
+    border-radius: min(var(--part-radius-control), 12px);
+    background: color-mix(in srgb, var(--part-brand) 9%, var(--part-face));
+    color: var(--part-ink);
+    font-weight: 600;
+  }
+  & .part-inv-owed dd {
+    font-size: 20px;
+    letter-spacing: -0.012em;
+  }
+  & footer {
+    display: grid;
+    gap: 8px;
+    color: var(--part-mute);
+    font-size: 13px;
+    white-space: pre-line;
+  }
+  &.part-inv-note {
+    justify-items: start;
+  }
+  @container (max-width: 519px) {
+    gap: 24px;
+    padding: 24px 20px;
+    & .part-inv-facts {
+      flex-direction: column;
+      gap: 16px;
+    }
+    & .part-inv-facts dl > div {
+      text-align: left;
+    }
+    & :is(th, td):not(:first-child, :last-child) {
+      display: none;
+    }
+    & td > .part-inv-small {
+      display: block;
+    }
+    & .part-inv-sums {
+      width: 100%;
+    }
+  }
+  @container (max-width: 379px) {
+    & .part-inv-head {
+      flex-direction: column;
+    }
+    & .part-inv-title {
+      justify-items: start;
+    }
+    & .part-inv-title .part-tag {
+      justify-self: start;
+    }
+  }
+}
+.part-print {
+  display: none;
+}
+@media print {
+  body:has(> .part-print) > :not(.part-print) {
+    display: none !important;
+  }
+  .part-print {
+    display: block;
+  }
+  .part-print .part-panel.part-invoice {
+    padding: 0;
+    box-shadow: none;
+    print-color-adjust: exact;
+  }
+}

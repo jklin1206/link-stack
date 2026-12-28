@@ -1,0 +1,33 @@
+.part-box.part-review {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+
+  & header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    align-items: center;
+  }
+  & header > div {
+    flex: 1;
+    min-width: 0;
+  }
+  & header p {
+    color: var(--part-mute);
+    font-size: 13px;
+  }
+  & .part-tags,
+  & .part-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  & .part-reply {
+    padding: 12px 16px;
+    border-radius: var(--part-radius-control);
+    background: var(--part-fill);
+  }
+}

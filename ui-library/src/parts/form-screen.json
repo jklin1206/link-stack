@@ -1,0 +1,20 @@
+{
+  "id": "form-screen",
+  "name": "Form screen",
+  "line": "A full page to make one new thing.",
+  "use": "A person fills in more than six fields.",
+  "avoid": "There are a few fields. Use a dialog.",
+  "instead": ["dialog", "line-items", "settings-screen"],
+  "rules": [
+    "Sections of a few fields, each with its own title.",
+    "The button stays on, and a press shows every problem.",
+    "Cancel asks first once something is typed.",
+    "After it is sent, open the new thing."
+  ],
+  "needs": [
+    "create a new record page",
+    "new order form",
+    "long form with sections",
+    "add a customer"
+  ]
+}

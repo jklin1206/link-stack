@@ -1,0 +1,13 @@
+{
+  "id": "thinking",
+  "name": "Thinking",
+  "line": "The agent works, and this is on what.",
+  "use": "An answer takes more than a second.",
+  "avoid": "The steps are known. Use the run.",
+  "instead": ["run", "spinner", "trace"],
+  "rules": [
+    "It says what it does now, and changes with the work.",
+    "Never a joke or a made-up step."
+  ],
+  "needs": ["ai is typing", "agent is thinking indicator", "generating a response"]
+}

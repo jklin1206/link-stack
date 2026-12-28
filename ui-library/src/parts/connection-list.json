@@ -1,0 +1,19 @@
+{
+  "id": "connection-list",
+  "name": "Connection list",
+  "line": "Other apps that this one works with.",
+  "use": "People connect their mail, files or accounting.",
+  "avoid": "A developer needs a key. Use access keys.",
+  "instead": ["access-keys", "settings-rows", "permission-table"],
+  "rules": [
+    "It says what the app does with each one.",
+    "One that stopped says why, and connects again in one press.",
+    "Disconnect asks first, and says what stays."
+  ],
+  "needs": [
+    "integrations page",
+    "connect google drive or email",
+    "reconnect a broken integration",
+    "linked accounts"
+  ]
+}

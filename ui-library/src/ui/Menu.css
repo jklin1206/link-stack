@@ -1,0 +1,13 @@
+.part-popup .part-item > .part-words {
+  display: grid;
+  max-width: 240px;
+}
+.part-popup .part-words > small {
+  color: var(--part-mute);
+  font-size: 12px;
+}
+/* Off with a reason: the name is pale, and the reason is still easy to read. */
+.part-popup .part-item[data-reason][data-disabled] {
+  opacity: 1;
+  color: var(--part-mute);
+}

@@ -1,0 +1,55 @@
+.part-box.part-reactions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  & button {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    min-height: 32px;
+    padding: 0 12px;
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 1px var(--part-rim);
+    color: var(--part-mute);
+    font-size: 13px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    transition:
+      transform var(--part-release) var(--part-ease),
+      background-color var(--part-fast);
+  }
+  & .part-rolling {
+    color: inherit;
+    font: inherit;
+  }
+  & button[aria-pressed='true'] {
+    background: color-mix(in srgb, var(--part-accent-line) 10%, var(--part-face));
+    box-shadow: inset 0 0 0 1px var(--part-chosen-line);
+    color: var(--part-link);
+  }
+  & button[data-failed] {
+    box-shadow: inset 0 0 0 1px var(--part-bad-ink);
+  }
+  & button:active {
+    transform: scale(0.95);
+    transition-duration: var(--part-press);
+  }
+  @media (hover: hover) {
+    & button:not([aria-pressed='true']):hover {
+      background: var(--part-soft);
+      color: var(--part-ink);
+    }
+  }
+  @media (pointer: coarse) {
+    & button {
+      min-width: 44px;
+      min-height: 44px;
+    }
+  }
+}

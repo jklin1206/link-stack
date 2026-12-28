@@ -1,6 +1,6 @@
 ---
 name: link
-description: Take app work from idea to merged PR in five steps - decide, design, build, check, ship. Use before you add a feature, or build, change or fix anything in an app or its UI when the work leaves choices open or can break something else, when a bug touches saved data, sign-in or money, or when the user says "link this" or "ship it".
+description: "Trigger this if the user says 'link this', 'ship it', 'test it' or 'break it', or an app is about to change."
 ---
 
 # Link
@@ -19,7 +19,7 @@ Never start a step before the one before it has ended. A step you skip, and why,
 
 ## Size and risk
 
-Name both in your first reply. The user can change them. "Ship it" on finished work starts at **5. Ship**.
+Name both in your first reply. The user can change them. "Ship it" on finished work starts at **5. Ship**. "Test it" or "break it" is only [TEST.md](TEST.md).
 
 | Size | When | Steps |
 | --- | --- | --- |
@@ -63,8 +63,8 @@ Done when each screen passes the last part of the library's `DESIGN.md`, and you
 
 Touch only lines this work changed, uncommitted ones included.
 
-1. Run `deslop`, which also deletes the comments. Before it removes a check or a `try/catch`, find what that guards against. Keep it when real input can reach it. Then delete the temporary tests this work added, unless the user asked for them or they pass **Keep a test** in `break-it`.
-2. **High risk:** run `two-axis-review` from the commit this work started at, with uncommitted and new files included. Give it the spec, or the request when there is none. Give the whole review to one `delegate_task` agent, which does both axes itself and calls `report_second_check` with the method `read_code`. Use another provider's model when you can reach one: it sees different bugs. Fix what is real, and put the rest on the review card. Review again only when a fix changed behavior, and at most twice.
+1. Run `deslop`, which also deletes the comments. Before it removes a check or a `try/catch`, find what that guards against. Keep it when real input can reach it. Then delete the temporary tests this work added, unless the user asked for them or they pass **Keep a test** in [TEST.md](TEST.md).
+2. **High risk:** read your whole diff once against the request, line by line. Fix what is missing, extra or wrong.
 3. Run the **code checks** on what changed: lint, type check, and the tests that cover the changed files. Use the project's own command for this when it has one, such as `check:changed`. The full suite belongs to CI. Fix what this work broke. A failure that the old version has too goes on the review card.
 4. Repeat the proof of each part whose code the cleanup changed.
 
@@ -72,9 +72,9 @@ Touch only lines this work changed, uncommitted ones included.
 
 ### Test
 
-Run `break-it`. It chooses the testers from the risk, and it says which fixed bugs keep a test.
+Follow [TEST.md](TEST.md). It chooses the testers from the risk, and it says which fixed bugs keep a test.
 
-A bug that can harm data, security or money also gets a **guard** now: something that stops its kind, not only this one. Take the first that fits: a structure where the mistake has no place to happen, a type that makes it fail to compile, a lint rule or CI check whose error names what to use instead. See it fail on the bug, then pass on the fix. `weekly-review` looks for repeats of every other bug, so leave those there.
+A bug that can harm data, security or money also gets a **guard** now: something that stops its kind, not only this one. Take the first that fits: a structure where the mistake has no place to happen, a type that makes it fail to compile, a lint rule or CI check whose error names what to use instead. See it fail on the bug, then pass on the fix. `weekly` looks for repeats of every other bug, so leave those there.
 
 ### Show
 
@@ -89,6 +89,6 @@ What the user sends back returns to **3. Build**, then through this step for the
 
 ## 5. Ship
 
-After the user approves and every tester has reported: commit, write the body with `pr`, and open the PR. Commit and push with the project's git hooks on. CI runs the full suite here, once. Without a CI that does, run it yourself once, before the merge. Watch the checks, fix what fails, and answer review bots on merit. When its checks pass, merge it and say so. Ask first when the PR holds anything the user has not approved, the merge deploys or releases, or the repo needs another person's review.
+After the user approves and every tester has reported: commit, and open the PR. Its body keeps the headings of the repo's template, or says what changed and why. Add the proof you saw, with before and after screenshots for a visible change, and what is hard to undo. Commit and push with the project's git hooks on. CI runs the full suite here, once. Without a CI that does, run it yourself once, before the merge. Watch the checks, fix what fails, and answer review bots on merit. When its checks pass, merge it and say so. Ask first when the PR holds anything the user has not approved, the merge deploys or releases, or the repo needs another person's review.
 
 Without a remote that takes PRs, commit, merge the approved branch into the local branch it started from, and say so. The same three cases ask first, and so does a merge that installs.

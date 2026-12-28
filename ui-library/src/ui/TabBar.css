@@ -1,0 +1,71 @@
+.part-box.part-tab-bar {
+  display: flex;
+  width: 100%;
+  padding: 4px 4px calc(4px + env(safe-area-inset-bottom));
+  background: var(--part-face);
+  box-shadow: 0 -1px 0 var(--part-line);
+
+  & a {
+    display: grid;
+    flex: 1 1 0;
+    gap: 2px;
+    justify-items: center;
+    min-width: 0;
+    min-height: 48px;
+    padding: 4px 2px;
+    border-radius: var(--part-radius-control);
+    color: var(--part-mute);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+    -webkit-tap-highlight-color: transparent;
+  }
+  & .part-mark {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 24px;
+    border-radius: 999px;
+    transition: background-color var(--part-fast);
+  }
+  & .part-mark .part-icon {
+    width: 20px;
+    height: 20px;
+  }
+  & .part-name {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  & a[aria-current] {
+    color: var(--part-ink);
+    font-weight: 600;
+  }
+  & a[aria-current] .part-mark {
+    background: color-mix(in srgb, var(--part-ink) 7%, transparent);
+  }
+  & a:active .part-mark {
+    background: color-mix(in srgb, var(--part-ink) 12%, transparent);
+  }
+  & b {
+    position: absolute;
+    top: -4px;
+    left: 28px;
+    min-width: 16px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: var(--part-soft);
+    box-shadow: 0 0 0 1px var(--part-face);
+    color: var(--part-ink);
+    font-size: 12px;
+    line-height: 16px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+}
+.part-box.part-tab-bar b[data-urgent] {
+  background: var(--part-bad-ink);
+  color: var(--part-face);
+}

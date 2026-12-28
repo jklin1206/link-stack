@@ -1,6 +1,6 @@
 ---
 name: codex-computer
-description: Do anything on this Mac's screen - desktop apps, websites that need the person's logins, System Settings, Finder, forms, portals, trainings - by handing it to Codex computer use in a Herdr terminal, as its lead agent. Use for any computer/GUI task when you are not Codex; Codex uses its own computer use directly.
+description: "Trigger this if the user says 'use my computer', 'codex computer' or 'computer use', or a task needs this Mac's screen."
 ---
 
 # Codex computer use, led from any agent

@@ -1,0 +1,21 @@
+{
+  "id": "view-tabs",
+  "name": "View tabs",
+  "line": "Saved filters, one press away.",
+  "use": "People come back to the same filters, order and columns.",
+  "avoid": "The parts of one page differ in content. Use the tabs.",
+  "instead": ["filter-bar", "tabs", "view-options"],
+  "rules": [
+    "The first view shows everything, and nobody can delete it.",
+    "It offers to save only once something differs.",
+    "A view keeps the filters, the order and the columns.",
+    "Deleting one never touches the rows. Offer Undo in a toast."
+  ],
+  "needs": [
+    "saved views",
+    "save the filters",
+    "my late orders list",
+    "custom list views",
+    "segments"
+  ]
+}

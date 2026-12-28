@@ -1,0 +1,7 @@
+.part-app .part-queue-effect {
+  color: var(--part-mute);
+  font-size: 13px;
+}
+.part-app .part-queue-rows {
+  width: 100%;
+}

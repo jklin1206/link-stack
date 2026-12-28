@@ -1,0 +1,26 @@
+.part-box.part-form-problems {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  padding: 16px;
+  border-radius: calc(var(--part-radius-control) + 4px);
+  background: var(--part-bad);
+  color: var(--part-bad-ink);
+
+  & > .part-icon {
+    margin-top: 2px;
+  }
+  & ul {
+    margin-top: 4px;
+  }
+  & button {
+    min-height: 28px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  @media (pointer: coarse) {
+    & button {
+      min-height: 44px;
+    }
+  }
+}

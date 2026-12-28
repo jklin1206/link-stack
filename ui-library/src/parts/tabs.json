@@ -1,0 +1,16 @@
+{
+  "id": "tabs",
+  "name": "Tabs",
+  "line": "Parts of one page, one at a time.",
+  "use": "A page has two to six parts, and people need one at a time.",
+  "avoid": "People compare the parts. Show them together.",
+  "instead": ["segmented-control", "side-menu"],
+  "rules": [
+    "One or two words each.",
+    "A count only when it helps to decide.",
+    "Arrow keys move between them.",
+    "The line moves on the press. When the new value comes later, `onChange` returns a promise.",
+    "With `href` a tab is a real link."
+  ],
+  "needs": ["split a page into sections", "tabbed page", "switch between details and history"]
+}

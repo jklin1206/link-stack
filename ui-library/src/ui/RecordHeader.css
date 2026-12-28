@@ -1,0 +1,121 @@
+.part-box.part-record-header {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  width: 100%;
+
+  & .part-record-top {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: flex-start;
+    min-width: 0;
+  }
+  & .part-record-top > .part-avatar {
+    margin: 0 4px 0 0;
+  }
+  & .part-record-title {
+    display: flex;
+    flex: 999 1 240px;
+    flex-wrap: wrap;
+    gap: 2px 8px;
+    align-items: center;
+    min-width: 0;
+  }
+  & h1 {
+    font-size: 24px;
+    line-height: 1.4;
+    letter-spacing: -0.02em;
+    overflow-wrap: anywhere;
+  }
+  & p {
+    flex: 1 0 100%;
+    color: var(--part-mute);
+    font-variant-numeric: tabular-nums;
+  }
+  & .part-record-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    align-items: center;
+    min-width: 0;
+  }
+  & .part-record-amount {
+    margin-right: 8px;
+    font-size: 28px;
+    line-height: 36px;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+  /* Without room beside the title, the buttons go under it. */
+  & .part-record-does {
+    display: flex;
+    flex: 1 0 auto;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    max-width: 100%;
+  }
+  & button.part-record-more {
+    display: inline-flex;
+    order: -1;
+    gap: 8px;
+    justify-content: center;
+    align-items: center;
+    min-width: 32px;
+    min-height: 32px;
+    border-radius: var(--part-radius-control);
+    color: var(--part-mute);
+  }
+  & .part-record-more > span {
+    display: none;
+  }
+  & button.part-record-more:is(:active, [data-popup-open]) {
+    background: var(--part-soft);
+    color: var(--part-ink);
+  }
+  @media (hover: hover) {
+    & button.part-record-more:hover {
+      background: var(--part-soft);
+      color: var(--part-ink);
+    }
+  }
+  @media (pointer: coarse) {
+    & button.part-record-more {
+      min-width: 44px;
+      min-height: 44px;
+    }
+  }
+  /* On a phone the main button comes first and takes the width. The rest share one row. */
+  @container (max-width: 519px) {
+    & .part-record-does {
+      flex: 1 1 100%;
+    }
+    & .part-record-does > * {
+      flex: 1 1 auto;
+    }
+    & .part-record-does > button.part-button:not([data-quiet]) {
+      flex: 100 1 60%;
+      order: -1;
+    }
+    & .part-record-does:has(> [data-quiet]) > button.part-button:not([data-quiet]) {
+      flex-basis: 100%;
+    }
+    & .part-record-does button.part-record-more {
+      order: 1;
+      background: var(--part-soft);
+      color: var(--part-ink);
+      padding: 0 12px;
+      font-weight: 500;
+    }
+    & .part-record-more > span {
+      display: inline;
+    }
+  }
+  @media (max-width: 479px) {
+    & h1 {
+      font-size: 20px;
+    }
+  }
+}

@@ -1,0 +1,66 @@
+.part-box.part-avatar {
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--part-soft);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+
+  &[data-size='small'] {
+    width: 24px;
+    height: 24px;
+    font-size: 12px;
+  }
+  &[data-size='large'] {
+    width: 48px;
+    height: 48px;
+    font-size: 16px;
+  }
+  &[data-hue='1'] {
+    --part-hue: var(--part-chart-1);
+  }
+  &[data-hue='2'] {
+    --part-hue: var(--part-chart-2);
+  }
+  &[data-hue='3'] {
+    --part-hue: var(--part-chart-3);
+  }
+  &[data-hue='4'] {
+    --part-hue: var(--part-chart-4);
+  }
+  &[data-hue='5'] {
+    --part-hue: var(--part-chart-5);
+  }
+  &[data-hue='6'] {
+    --part-hue: var(--part-chart-6);
+  }
+  &[data-hue][data-size][data-size] {
+    background: color-mix(in srgb, var(--part-hue) 14%, var(--part-face));
+    color: color-mix(in srgb, var(--part-hue) 22%, var(--part-ink));
+  }
+  &[data-agent] {
+    background: var(--part-accent);
+    color: var(--part-on-accent);
+  }
+  /* A soft line keeps a pale photo from melting into the page. */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--part-ink) 9%, transparent);
+    pointer-events: none;
+  }
+  & img {
+    grid-area: 1 / 1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}

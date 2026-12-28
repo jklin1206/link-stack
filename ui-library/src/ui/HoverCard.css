@@ -1,0 +1,18 @@
+.part-hover-link:any-link {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-underline-offset: 3px;
+}
+@media (hover: hover) {
+  .part-hover-link:any-link:hover {
+    text-decoration-color: currentColor;
+  }
+}
+.part-box.part-popup.part-hover-card {
+  display: grid;
+  gap: 12px;
+  width: 300px;
+  max-height: var(--available-height);
+  padding: 16px;
+  border-radius: var(--part-radius);
+}

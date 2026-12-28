@@ -1,0 +1,14 @@
+{
+  "id": "comments",
+  "name": "Comments",
+  "line": "People talk about one thing.",
+  "use": "A team decides something about a record.",
+  "avoid": "They talk to the agent. Use the conversation.",
+  "instead": ["conversation", "activity-feed"],
+  "rules": [
+    "Oldest first, with the box at the end.",
+    "Enter makes a new line. ⌘ Enter posts.",
+    "When it does not send, the text stays."
+  ],
+  "needs": ["discuss an order with the team", "add a note for a colleague", "comment thread"]
+}

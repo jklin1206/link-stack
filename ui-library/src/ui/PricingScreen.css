@@ -1,0 +1,96 @@
+.part-screen .part-price-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 40px;
+  font-size: 16px;
+}
+.part-screen .part-price-title {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  padding-top: 16px;
+  text-align: center;
+
+  & h1 {
+    max-width: 640px;
+    font-size: 32px;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+  }
+  & p {
+    max-width: 520px;
+    color: var(--part-mute);
+    font-size: 16px;
+    line-height: 1.5;
+  }
+}
+.part-screen .part-price-compare {
+  padding-top: 32px;
+
+  & h2 {
+    margin-bottom: 16px;
+    font-size: 20px;
+  }
+  & table {
+    width: 100%;
+    table-layout: fixed;
+  }
+  & :is(th, td) {
+    padding: 12px 8px;
+    border-bottom: 1px solid var(--part-line);
+    text-align: center;
+    vertical-align: middle;
+  }
+  & tr > :first-child {
+    width: 34%;
+    padding-left: 0;
+    text-align: left;
+  }
+  & tbody th {
+    font-weight: 400;
+  }
+  & thead th {
+    position: sticky;
+    top: -32px;
+    z-index: 1;
+    background: var(--part-page);
+  }
+  & .part-price-group th {
+    padding-top: 24px;
+    font-weight: 600;
+  }
+  & td .part-icon {
+    display: inline;
+    color: var(--part-ok-ink);
+  }
+  & td {
+    color: var(--part-mute);
+  }
+  & .part-price-pick {
+    display: none;
+  }
+  @container (max-width: 599px) {
+    & .part-price-pick {
+      display: flex;
+      margin-bottom: 8px;
+    }
+    & [data-off] {
+      display: none;
+    }
+    & tr > :first-child {
+      width: 58%;
+    }
+  }
+}
+.part-screen .part-price-questions {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding-top: 32px;
+
+  & h2 {
+    margin-bottom: 16px;
+    font-size: 20px;
+  }
+}

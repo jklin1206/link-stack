@@ -1,0 +1,242 @@
+.part-panel.part-chart {
+  margin: 0;
+  padding: var(--part-pad);
+
+  & figcaption {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    margin-bottom: 16px;
+  }
+  & figcaption strong {
+    font-size: 16px;
+  }
+  & figcaption > button {
+    margin: -4px -8px;
+    padding: 4px 8px;
+    border-radius: var(--part-radius-key);
+    color: var(--part-mute);
+    font-size: 13px;
+    font-weight: 500;
+  }
+  & figcaption p {
+    grid-column: 1 / -1;
+    color: var(--part-mute);
+  }
+  & ul {
+    display: flex;
+    grid-column: 1 / -1;
+    flex-wrap: wrap;
+    gap: 2px 16px;
+    margin-top: 12px;
+    font-size: 13px;
+  }
+  & li {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  & i {
+    flex: none;
+    width: 16px;
+    height: 12px;
+    border-radius: 4px;
+  }
+  & figcaption > button:active {
+    background: var(--part-soft);
+    color: var(--part-ink);
+  }
+  & .part-period {
+    grid-column: 1 / -1;
+    justify-self: start;
+    max-width: 100%;
+    margin-top: 12px;
+  }
+  & .part-none {
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    color: var(--part-mute);
+    text-align: center;
+  }
+  & .part-none > * {
+    width: 100%;
+  }
+  &[aria-busy] {
+    position: relative;
+  }
+  /* A line at the top, only when the wait is long enough to see. */
+  &[aria-busy]::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 24px;
+    left: 24px;
+    height: 2px;
+    background: var(--part-chart-solo);
+    opacity: 0;
+    animation: part-wait 1.2s 0.3s infinite;
+  }
+  & .part-read {
+    position: relative;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+  & .part-point {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--part-radius-key);
+    background: none;
+    cursor: pointer;
+  }
+  & .part-point:active {
+    background: color-mix(in srgb, var(--part-ink) 8%, transparent);
+  }
+  & .part-point:focus-visible {
+    outline: 2px solid var(--part-focus);
+    outline-offset: -2px;
+  }
+  & .part-plot {
+    position: relative;
+  }
+  /* While a period changes, values on their way are not yet on the new scale. */
+  & svg {
+    display: block;
+    overflow: hidden;
+  }
+  & .part-hit {
+    outline: 0;
+  }
+  & .part-hit:focus-visible {
+    outline: 2px solid var(--part-focus);
+    outline-offset: 4px;
+    border-radius: 6px;
+  }
+  & text {
+    fill: var(--part-mute);
+    font: 400 12px var(--part-font);
+    font-variant-numeric: tabular-nums;
+  }
+  & .part-value-label {
+    fill: var(--part-ink);
+    font-weight: 500;
+  }
+  & .part-grid {
+    stroke: var(--part-line);
+  }
+  & .part-limit {
+    stroke: var(--part-mute);
+    stroke-width: 1.5;
+    stroke-dasharray: 6 4;
+  }
+  & .part-cross {
+    stroke: var(--part-edge);
+    transition: transform 0.12s var(--part-ease);
+  }
+  & .part-bar {
+    transition: opacity 0.12s;
+  }
+  & .part-dot {
+    stroke: var(--part-face);
+    stroke-width: 2;
+  }
+  & .part-scroll {
+    overflow: auto;
+  }
+  & table {
+    width: 100%;
+    font-variant-numeric: tabular-nums;
+  }
+  & :is(th, td) {
+    padding: 8px 0;
+    border-top: 1px solid var(--part-line);
+    font-weight: 400;
+  }
+  & thead th {
+    border: 0;
+    color: var(--part-mute);
+  }
+  & :is(th, td) + :is(th, td) {
+    text-align: right;
+  }
+  @media (hover: hover) {
+    & figcaption > button:hover {
+      background: var(--part-soft);
+      color: var(--part-ink);
+    }
+  }
+}
+.part-chart .part-chart-tip {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 0;
+  display: grid;
+  gap: 2px;
+  min-width: 120px;
+  max-width: 100%;
+  padding: 8px 12px;
+  border-radius: var(--part-radius-control);
+  background: var(--part-face);
+  box-shadow: var(--part-shadow);
+  font-size: 13px;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: part-fade 0.12s;
+
+  &[data-placed] {
+    transition: transform 0.16s var(--part-ease);
+  }
+
+  & > span {
+    color: var(--part-mute);
+  }
+  & > div {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  & > div > span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  & i {
+    flex: none;
+    width: 16px;
+    height: 12px;
+    border-radius: 4px;
+  }
+  & strong {
+    margin-left: auto;
+    padding-left: 16px;
+    font-variant-numeric: tabular-nums;
+  }
+  /* Longer than a bare `em`, so a page's own rule for it does not color the change. */
+  & > div > em {
+    min-width: 48px;
+    color: var(--part-mute);
+    font-style: normal;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+}
+@keyframes part-wait {
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes part-fade {
+  from {
+    opacity: 0;
+  }
+}
+@media (pointer: coarse) {
+  .part-chart figcaption > button {
+    min-height: 44px;
+  }
+}

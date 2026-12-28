@@ -1,0 +1,199 @@
+.part-panel.part-approval {
+  text-align: left;
+
+  & .part-top > * {
+    display: flex;
+    flex: 1;
+    gap: 12px;
+    justify-content: space-between;
+    align-items: center;
+    min-width: 0;
+    text-align: left;
+  }
+  & .part-top > span,
+  & .part-top button > span {
+    display: grid;
+    flex: 1;
+    gap: 2px;
+    min-width: 0;
+  }
+  & .part-top button {
+    border-radius: var(--part-radius-key);
+  }
+  & .part-top button .part-icon {
+    color: var(--part-mute);
+    transition: transform var(--part-fast) var(--part-ease);
+  }
+  & .part-top [aria-expanded='true'] .part-icon {
+    transform: rotate(90deg);
+  }
+  & .part-top strong {
+    font-size: 16px;
+    line-height: 1.4;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+  & .part-from {
+    color: var(--part-mute);
+    font-size: 13px;
+  }
+  & .part-body {
+    display: grid;
+    gap: 12px;
+    padding: 0 var(--part-pad);
+  }
+  & .part-reason {
+    color: var(--part-mute);
+  }
+  & dl > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8px 0;
+    border-top: 1px solid var(--part-line);
+  }
+  & dt {
+    color: var(--part-mute);
+  }
+  & dd {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: flex-end;
+    align-items: center;
+    min-width: 0;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+  & del {
+    color: var(--part-mute);
+  }
+  & ins {
+    font-weight: 500;
+    text-decoration: none;
+  }
+  & .part-new {
+    display: inline-flex;
+    gap: 8px;
+    align-items: baseline;
+    min-width: 0;
+  }
+  & dd .part-icon {
+    flex: none;
+    align-self: center;
+    width: 14px;
+    color: var(--part-mute);
+  }
+  & .part-values {
+    display: grid;
+    gap: 8px;
+    padding-top: 4px;
+  }
+  & .part-values > div {
+    display: grid;
+    grid-template-columns: minmax(72px, 128px) minmax(0, 1fr);
+    gap: 4px 16px;
+    align-items: center;
+  }
+  & .part-values > div[data-wide] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  & .part-values label,
+  & .part-why label {
+    color: var(--part-mute);
+  }
+  & :is(input, textarea) {
+    width: 100%;
+    min-width: 0;
+    min-height: 36px;
+    padding: 6px 12px;
+    border: 0;
+    border-radius: var(--part-radius-control);
+    background: var(--part-raise);
+    box-shadow:
+      inset 0 0 0 1px var(--part-rim),
+      0 1px 2px #0000000a;
+    color: var(--part-ink);
+    font-variant-numeric: tabular-nums;
+  }
+  & textarea {
+    display: block;
+    field-sizing: content;
+    max-height: 200px;
+    resize: none;
+  }
+  & :is(input, textarea):focus-visible {
+    outline: 0;
+    background: var(--part-face);
+    box-shadow: inset 0 0 0 2px var(--part-accent-line);
+  }
+  & [aria-invalid] {
+    box-shadow: inset 0 0 0 1px var(--part-bad-ink);
+  }
+  & output {
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+  }
+  & .part-note {
+    grid-column: 2;
+    color: var(--part-mute);
+    font-size: 13px;
+  }
+  & [data-wide] > .part-note {
+    grid-column: 1;
+  }
+  & .part-note:empty {
+    display: none;
+  }
+  & .part-note button {
+    margin-left: 8px;
+    border-radius: var(--part-radius-key);
+    color: var(--part-link);
+    font-weight: 500;
+  }
+  & .part-why {
+    display: grid;
+    gap: 6px;
+    padding: 12px var(--part-pad) 0;
+  }
+  & .part-top + .part-end {
+    padding-top: 0;
+  }
+  & .part-end {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  & .part-end > :first-child {
+    flex: 1;
+    min-width: 0;
+  }
+  & .part-said {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    color: var(--part-mute);
+    font-size: 13px;
+  }
+  @container (max-width: 379px) {
+    & .part-values > div {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    & .part-note {
+      grid-column: 1;
+    }
+  }
+  @media (pointer: coarse) {
+    & :is(input, textarea) {
+      min-height: 44px;
+      font-size: 16px;
+    }
+    & .part-note button {
+      min-height: 44px;
+    }
+  }
+}

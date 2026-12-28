@@ -1,0 +1,231 @@
+.part-box.part-conversation {
+  width: 100%;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  outline-offset: -2px;
+
+  & > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    padding: 4px;
+  }
+  & .part-slot {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    min-width: 0;
+  }
+  /* The actions of the person hold their own room, so the answer starts close under them. */
+  & .part-slot[data-from='person']:has(.part-actions) {
+    margin-bottom: -16px;
+  }
+  & .part-turn {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+    min-width: 0;
+    font-size: 16px;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
+  & .part-said {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    min-width: 0;
+  }
+  & .part-turn[data-from='person'] {
+    justify-items: end;
+  }
+  & [data-from='person'] > .part-said {
+    max-width: 85%;
+    padding: 8px 12px;
+    border-radius: calc(var(--part-radius-control) + 4px);
+    background: var(--part-soft);
+    white-space: pre-wrap;
+  }
+  & .part-day {
+    padding-top: 8px;
+    color: var(--part-mute);
+    font-size: 12px;
+    font-weight: 500;
+    text-align: center;
+  }
+  & .part-author {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 4px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  & .part-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 2px;
+    align-items: center;
+    min-height: 28px;
+    margin-left: -6px;
+    color: var(--part-mute);
+    opacity: 0;
+    transition: opacity var(--part-fast);
+  }
+  & [data-from='person'] > .part-actions {
+    justify-content: flex-end;
+    margin: 0 -4px 0 0;
+  }
+  & .part-actions :is(.part-icon-button, .part-copy-button) {
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+    min-height: 28px;
+    color: var(--part-mute);
+  }
+  & .part-turn:is(:hover, :focus-within) > .part-actions,
+  & .part-turn[data-last][data-from='agent'] > .part-actions {
+    opacity: 1;
+  }
+  & .part-rate[data-on] .part-icon-button {
+    background: var(--part-soft);
+    color: var(--part-ink);
+  }
+  & .part-rate[data-on] .part-icon {
+    fill: color-mix(in srgb, currentColor 18%, transparent);
+  }
+  & .part-versions {
+    display: inline-flex;
+    align-items: center;
+    margin-right: 4px;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+  & .part-facts {
+    margin-left: 8px;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+  & .part-failed {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    align-items: center;
+    padding: 8px 8px 8px 12px;
+    border-radius: var(--part-radius-control);
+    background: color-mix(in srgb, var(--part-bad) 60%, var(--part-face));
+    color: var(--part-bad-ink);
+    font-size: 14px;
+  }
+  & .part-failed > span {
+    flex: 1;
+    min-width: 160px;
+  }
+  & .part-failed .part-button {
+    background: var(--part-face);
+  }
+  & .part-problem {
+    color: var(--part-bad-ink);
+    font-size: 13px;
+  }
+  & .part-edit {
+    display: grid;
+    gap: 8px;
+    width: 100%;
+    padding: 8px;
+    border-radius: calc(var(--part-radius-control) + 4px);
+    background: var(--part-soft);
+  }
+  & .part-edit textarea {
+    field-sizing: content;
+    width: 100%;
+    min-height: 56px;
+    max-height: 240px;
+    padding: 4px 8px;
+    border: 0;
+    background: none;
+    font-size: 16px;
+    line-height: 1.55;
+    resize: none;
+  }
+  & .part-edit textarea:focus-visible {
+    outline: 0;
+  }
+  & .part-edit:focus-within {
+    box-shadow: 0 0 0 1px var(--part-edge);
+  }
+  & .part-edit > div {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+  }
+  & .part-edit [data-quiet] {
+    background: var(--part-face);
+  }
+  & .part-load-failed {
+    display: grid;
+    gap: 8px;
+    justify-items: center;
+    padding: 48px 16px;
+    text-align: center;
+  }
+  & .part-load-failed > .part-icon {
+    width: 20px;
+    height: 20px;
+    color: var(--part-bad-ink);
+  }
+  & .part-load-failed p {
+    max-width: 40ch;
+    color: var(--part-mute);
+  }
+  & .part-thread-skeleton {
+    display: grid;
+    gap: 12px;
+    padding-top: 8px;
+  }
+  & .part-thread-skeleton :is(i, span) {
+    height: 12px;
+    border-radius: 6px;
+    background: var(--part-soft);
+    animation: part-thread-wait 1.2s ease-in-out infinite alternate;
+  }
+  & .part-thread-skeleton i {
+    justify-self: end;
+    width: 44%;
+    height: 40px;
+    margin-block: 12px;
+    border-radius: 16px;
+  }
+  & .part-thread-skeleton span:nth-of-type(3n + 1) {
+    width: 92%;
+  }
+  & .part-thread-skeleton span:nth-of-type(3n + 2) {
+    width: 76%;
+  }
+  & .part-thread-skeleton span:nth-of-type(3n) {
+    width: 58%;
+  }
+  @media (hover: none) {
+    & .part-actions {
+      opacity: 1;
+    }
+  }
+  @media (pointer: coarse) {
+    & .part-actions :is(.part-icon-button, .part-copy-button) {
+      width: 40px;
+      height: 44px;
+      min-width: 40px;
+      min-height: 44px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    & .part-thread-skeleton :is(i, span) {
+      animation: none;
+    }
+  }
+}
+@keyframes part-thread-wait {
+  to {
+    opacity: 0.45;
+  }
+}

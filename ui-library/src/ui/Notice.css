@@ -1,0 +1,49 @@
+.part-box.part-notice {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  padding: 12px 12px 12px 16px;
+  border-radius: calc(var(--part-radius-control) + 4px);
+  background: var(--part-soft);
+
+  &:has(.part-text) > .part-icon {
+    align-self: flex-start;
+    margin-top: 2px;
+  }
+  & > div {
+    flex: 1;
+    min-width: 0;
+  }
+  & strong {
+    font-weight: 500;
+  }
+  & .part-text {
+    color: var(--part-mute);
+  }
+  &[data-tone='you'] {
+    background: var(--part-you);
+    color: var(--part-you-ink);
+  }
+  &[data-tone='ok'] {
+    background: var(--part-ok);
+    color: var(--part-ok-ink);
+  }
+  &[data-tone='busy'] {
+    background: var(--part-busy);
+    color: var(--part-busy-ink);
+  }
+  &[data-tone='bad'] {
+    background: var(--part-bad);
+    color: var(--part-bad-ink);
+  }
+  &:not([data-tone='plain']) .part-text {
+    color: inherit;
+  }
+  & button.part-button[data-quiet] {
+    background: var(--part-face);
+  }
+  &:not([data-tone='plain']) button.part-icon-button {
+    color: inherit;
+  }
+}

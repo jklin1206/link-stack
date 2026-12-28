@@ -1,0 +1,39 @@
+.part-box.part-agent-field {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+
+  &[data-filled] .part-field .part-input:not(:focus-within) {
+    background: color-mix(in srgb, var(--part-busy) 65%, var(--part-face));
+  }
+  & .part-from {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    color: var(--part-busy-ink);
+    font-size: 13px;
+  }
+  & .part-from[data-unsure] {
+    color: var(--part-you-ink);
+  }
+  & .part-from > :nth-child(2) {
+    flex: 1;
+    min-width: 0;
+  }
+  & .part-from .part-icon {
+    width: 14px;
+  }
+  & .part-from button {
+    min-height: 28px;
+    font-weight: 500;
+    text-align: left;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  @media (pointer: coarse) {
+    & .part-from button {
+      min-height: 44px;
+    }
+  }
+}

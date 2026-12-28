@@ -4,8 +4,8 @@ A prototype answers one question: does this work and feel right? It looks good, 
 
 1. **Map the route.** Do step 1 (Flow) of `design` for the tasks this work touches: who does what, on which screen, with the fewest clicks. Do not stop for agreement: the user sees the route in the versions. A change to one part of a screen needs only its one task.
 2. **Look.** Do step 2 (Real examples) of `design`. When its research gives a recommendation, build that as one of the versions.
-3. **Choose 2 or 3 versions.** Each is a different answer in flow or interaction. Two that differ only in color or spacing are one version.
-4. **Build them** as step 3 of `design` says, from the library or from the app's own components when it has them. Take the way to diverge and the switcher's look from `~/.link-stack/skills/prototype/SKILL.md`. For the addresses, follow `show_versions`. Keep the versions in their own folder, and swap them into the running app through a separate dev config, so that no production file changes.
+3. **Choose 4 versions, always.** Each is a different answer in flow or interaction. Two that differ only in color or spacing are one version.
+4. **Build them** as step 3 of `design` says, from the library or from the app's own components when it has them. Take the way to diverge and the switcher's look from `~/.link-stack/skills/design/prototype.md`. For the addresses, follow `show_versions`. Keep the versions in their own folder, and swap them into the running app through a separate dev config, so that no production file changes.
 
 | Include | Leave for later |
 | --- | --- |

@@ -1,0 +1,20 @@
+{
+  "id": "fact-list",
+  "name": "Fact list",
+  "line": "Facts about one thing, changed where they stand.",
+  "use": "People read and fix the same fields all day.",
+  "avoid": "Nothing can change. Use the description list.",
+  "instead": ["description-list", "settings-rows"],
+  "rules": [
+    "A press edits, Enter saves, Escape puts it back.",
+    "A missing value is a dash.",
+    "`href` makes a fixed value a link, `copy` adds a button that copies it."
+  ],
+  "needs": [
+    "editable fields in place",
+    "inline edit properties",
+    "crm record fields",
+    "property list",
+    "edit details without a form"
+  ]
+}

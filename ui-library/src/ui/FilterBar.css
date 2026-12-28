@@ -1,0 +1,75 @@
+.part-box.part-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  width: 100%;
+
+  & .part-find {
+    flex: 0 1 230px;
+    min-width: 150px;
+  }
+  & .part-filters {
+    flex: 0 1 max-content;
+    min-width: 0;
+  }
+  & .part-used {
+    display: inline-flex;
+    min-height: 32px;
+    border-radius: var(--part-radius-control);
+    box-shadow: inset 0 0 0 1px var(--part-rim);
+    font-weight: 500;
+  }
+  & .part-used button {
+    padding: 0 6px 0 12px;
+    border-radius: var(--part-radius-control);
+    white-space: nowrap;
+  }
+  & .part-used button + button {
+    display: grid;
+    place-items: center;
+    padding: 0 8px 0 4px;
+    color: var(--part-mute);
+  }
+  & .part-used .part-icon {
+    width: 13px;
+  }
+  & .part-used span {
+    color: var(--part-mute);
+    font-weight: 400;
+  }
+  & .part-clear {
+    padding: 4px 6px;
+    color: var(--part-mute);
+    font-weight: 500;
+  }
+  & .part-more {
+    display: flex;
+    gap: 8px;
+    margin-left: auto;
+  }
+  /* On a phone the search has its own row, so the rest stays in one row under it. */
+  @media (max-width: 479px) {
+    & .part-find {
+      flex: 1 0 100%;
+    }
+  }
+  @media (hover: hover) {
+    & .part-used:hover {
+      background: var(--part-soft);
+    }
+    & :is(.part-clear, .part-used button + button):hover {
+      color: var(--part-ink);
+    }
+  }
+  @media (pointer: coarse) {
+    & .part-used,
+    & .part-clear {
+      min-height: 44px;
+    }
+    & .part-used button,
+    & .part-clear {
+      min-width: 44px;
+    }
+  }
+}

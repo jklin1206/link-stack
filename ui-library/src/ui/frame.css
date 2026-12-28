@@ -1,0 +1,27 @@
+.part-box .part-skip {
+  position: absolute;
+  z-index: 20;
+  top: max(8px, env(safe-area-inset-top));
+  left: 8px;
+  padding: 8px 12px;
+  border-radius: var(--part-radius-control);
+  background: var(--part-face);
+  box-shadow: var(--part-shadow);
+  font-weight: 500;
+}
+.part-box .part-skip:not(:focus) {
+  clip-path: inset(50%);
+  pointer-events: none;
+}
+.part-box main:focus-visible {
+  outline-offset: -2px;
+}
+/* A title that was given the focus shows it only to a person on the keyboard. */
+:root :is(.part-box, .part-panel) [data-part-title]:focus {
+  outline: 0;
+}
+:root[data-part-keyboard] :is(.part-box, .part-panel) [data-part-title]:focus {
+  outline: 2px solid var(--part-focus);
+  outline-offset: 2px;
+  border-radius: var(--part-radius-key);
+}

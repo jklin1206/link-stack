@@ -1,0 +1,34 @@
+.part-panel.part-bulk-result {
+  & .part-top {
+    justify-content: start;
+    padding: 12px 12px 12px var(--part-pad);
+  }
+  & .part-top strong {
+    flex: 1;
+  }
+  & li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 16px;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 44px;
+    padding: 8px var(--part-pad);
+    border-top: 1px solid var(--part-line);
+  }
+  & li > :first-child {
+    font-weight: 500;
+  }
+  & li button {
+    text-decoration: underline;
+    text-decoration-color: var(--part-edge);
+    text-underline-offset: 3px;
+  }
+  & li span {
+    color: var(--part-mute);
+  }
+  & .part-end {
+    padding: 12px 12px 12px var(--part-pad);
+    border-top: 1px solid var(--part-line);
+  }
+}

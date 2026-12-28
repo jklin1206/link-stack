@@ -1,0 +1,27 @@
+.part-field .part-combobox {
+  gap: 0;
+  padding-right: 4px;
+
+  & button {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 28px;
+    height: 32px;
+    border-radius: calc(var(--part-radius-control) - 4px);
+    color: var(--part-mute);
+  }
+  @media (hover: hover) {
+    & button:hover {
+      color: var(--part-ink);
+    }
+  }
+  @media (pointer: coarse) {
+    padding-right: 0;
+
+    & button {
+      width: 44px;
+      height: 44px;
+    }
+  }
+}

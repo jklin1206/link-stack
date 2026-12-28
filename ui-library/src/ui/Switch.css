@@ -1,0 +1,58 @@
+.part-box.part-switch {
+  position: relative;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  cursor: pointer;
+
+  &[data-off] {
+    opacity: 0.45;
+    cursor: default;
+  }
+  & .part-line,
+  & .part-problem {
+    display: block;
+    color: var(--part-mute);
+    font-size: 13px;
+  }
+  & .part-problem {
+    color: var(--part-bad-ink);
+  }
+  & .part-track {
+    flex: none;
+    width: 40px;
+    height: 24px;
+    padding: 2px;
+    border-radius: 12px;
+    background: var(--part-edge);
+    transition: background 0.18s;
+  }
+  & .part-track[data-checked] {
+    background: var(--part-accent-line);
+  }
+  & .part-thumb {
+    display: block;
+    width: 20px;
+    height: 20px;
+    border-radius: 12px;
+    background: var(--part-face);
+    box-shadow: 0 1px 3px #0000004d;
+    transition:
+      transform 0.18s var(--part-ease),
+      width 0.18s var(--part-ease);
+  }
+  & .part-track[data-checked] .part-thumb {
+    transform: translateX(16px);
+  }
+  &:active:not([data-off]) .part-thumb {
+    width: 23px;
+  }
+  &:active:not([data-off]) .part-track[data-checked] .part-thumb {
+    transform: translateX(13px);
+  }
+  @media (pointer: coarse) {
+    min-height: 44px;
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "id": "button-group",
+  "name": "Button group",
+  "line": "Actions of equal weight, joined together.",
+  "use": "Two to four actions belong to the same thing.",
+  "avoid": "One of them is the main action. Use separate buttons.",
+  "instead": ["segmented-control", "split-button"],
+  "rules": [
+    "Two to four actions. More go in a menu.",
+    "It starts actions. To pick a view, use a segmented control."
+  ],
+  "needs": [
+    "joined buttons for undo and redo",
+    "zoom in and zoom out",
+    "previous and next buttons side by side",
+    "toolbar"
+  ]
+}

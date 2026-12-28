@@ -1,0 +1,60 @@
+.part-box.part-description {
+  container-type: inline-size;
+  width: 100%;
+
+  & dl {
+    display: grid;
+    column-gap: 40px;
+  }
+  & dl > div {
+    display: grid;
+    /* One width for every list on a page. An app sets another with `--part-label-width`. */
+    grid-template-columns: min(var(--part-label-width, 144px), 50%) minmax(0, 1fr);
+    gap: 16px;
+    align-items: baseline;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--part-line);
+  }
+  &:not([data-columns]) dl > div:last-child {
+    border: 0;
+  }
+  & dt {
+    min-width: 0;
+    color: var(--part-mute);
+    overflow-wrap: anywhere;
+  }
+  & dd {
+    display: flex;
+    gap: 8px;
+    align-items: baseline;
+    min-width: 0;
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+  & dd > :first-child {
+    min-width: 0;
+  }
+  & dd a {
+    color: var(--part-link);
+  }
+  /* The button stands in the line without making the row taller. */
+  & dd .part-copy-button {
+    align-self: center;
+    margin-block: -8px;
+  }
+  @media (pointer: coarse) {
+    & dd a {
+      padding-block: 12px;
+      margin-block: -12px;
+    }
+    & dd .part-copy-button {
+      margin-block: -12px;
+    }
+  }
+}
+.part-box.part-description[data-columns] dl {
+  @container (min-width: 640px) {
+    grid-template-columns: 1fr 1fr;
+  }
+}

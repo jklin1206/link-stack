@@ -1,0 +1,40 @@
+.part-box.part-rolling {
+  display: inline-block;
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  font-variant-numeric: tabular-nums;
+
+  & > span:last-child {
+    display: inline-flex;
+    white-space: pre;
+  }
+  & .part-digit {
+    display: inline-block;
+    height: 1lh;
+    overflow: hidden;
+  }
+  & .part-digit {
+    transition:
+      width 0.28s var(--part-glide),
+      opacity 0.2s;
+  }
+  &:not([data-still]) .part-digit {
+    width: 1ch;
+    @starting-style {
+      width: 0;
+      opacity: 0;
+    }
+  }
+  & .part-digit > span {
+    display: block;
+    transition: transform 0.28s var(--part-ease);
+  }
+  & .part-digit > span > span {
+    display: block;
+    height: 1lh;
+  }
+  &[data-still] .part-digit > span {
+    transition: none;
+  }
+}

@@ -1,0 +1,42 @@
+.part-box.part-banner {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 4px 8px 4px 16px;
+  background: var(--part-accent);
+  color: var(--part-on-accent);
+  font-weight: 500;
+
+  &[data-tone='you'] {
+    background: var(--part-you);
+    color: var(--part-you-ink);
+  }
+  &[data-tone='busy'] {
+    background: var(--part-busy);
+    color: var(--part-busy-ink);
+  }
+  &[data-tone='bad'] {
+    background: var(--part-bad);
+    color: var(--part-bad-ink);
+  }
+  & > span {
+    flex: 1;
+    text-align: center;
+    text-wrap: balance;
+  }
+  & > span button {
+    margin-left: 6px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  & button.part-icon-button {
+    color: inherit;
+  }
+  @media (hover: hover) {
+    & button.part-icon-button:hover {
+      background: #8883;
+      color: inherit;
+    }
+  }
+}

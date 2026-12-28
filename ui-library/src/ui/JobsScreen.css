@@ -1,0 +1,5 @@
+.part-app .part-agents {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+  gap: 16px;
+}

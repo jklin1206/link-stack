@@ -1,0 +1,124 @@
+.part-panel.part-ideas {
+  overflow: hidden;
+
+  & .part-skeleton {
+    padding: 8px var(--part-pad);
+  }
+  & li + li {
+    border-top: 1px solid var(--part-line);
+  }
+  & .part-ideas-more {
+    display: grid;
+    padding: 8px var(--part-pad);
+    border-top: 1px solid var(--part-line);
+  }
+}
+.part-box.part-idea {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 16px;
+  padding: 16px var(--part-pad);
+  transition: background-color var(--part-fast);
+
+  &[data-selected] {
+    background: var(--part-chosen);
+  }
+  & h3 {
+    font-size: 16px;
+    line-height: 24px;
+  }
+  & h3 button {
+    display: inline;
+    font-weight: 600;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+  /* The tag follows the last word of the title. */
+  & h3 .part-tag {
+    margin-left: 8px;
+    vertical-align: 1px;
+  }
+  /* The whole row opens it. The vote stands above. */
+  & h3 button::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  & h3 button:focus-visible {
+    outline: 0;
+  }
+  &:has(h3 button:focus-visible) {
+    outline: 2px solid var(--part-focus);
+    outline-offset: -2px;
+  }
+  & p {
+    display: -webkit-box;
+    margin-top: 2px;
+    overflow: hidden;
+    color: var(--part-mute);
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+  &[data-merged] h3 button {
+    color: var(--part-mute);
+  }
+  & .part-idea-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    align-items: center;
+    margin-top: 8px;
+    color: var(--part-mute);
+    font-size: 13px;
+  }
+  & .part-idea-facts > span {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  & .part-idea-facts .part-icon {
+    width: 14px;
+    height: 14px;
+  }
+  & .part-idea-answered {
+    color: var(--part-ok-ink);
+    font-weight: 500;
+  }
+  @media (hover: hover) {
+    &:not([data-selected]):hover {
+      background: color-mix(in srgb, var(--part-soft) 50%, transparent);
+    }
+  }
+}
+.part-idea-status {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  color: var(--part-ink);
+  font-weight: 500;
+  white-space: nowrap;
+
+  &::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--part-edge);
+  }
+  &[data-tone='ok']::before {
+    background: var(--part-ok-ink);
+  }
+  &[data-tone='you']::before {
+    background: var(--part-you-ink);
+  }
+  &[data-tone='busy']::before {
+    background: var(--part-busy-ink);
+  }
+  &[data-tone='bad']::before {
+    background: var(--part-bad-ink);
+  }
+}

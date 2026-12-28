@@ -1,0 +1,23 @@
+.part-field .part-select {
+  & > span {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  & [data-placeholder] {
+    color: var(--part-mute);
+  }
+}
+.part-box.part-select-popup {
+  min-width: var(--anchor-width);
+
+  & .part-line {
+    display: block;
+    color: var(--part-mute);
+    font-size: 13px;
+  }
+  & .part-last .part-icon {
+    color: var(--part-ink);
+  }
+}

@@ -1,0 +1,196 @@
+.part-box.part-history {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  width: 100%;
+
+  & .part-timeline-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  & .part-timeline-filters button {
+    display: inline-flex;
+    flex: none;
+    gap: 6px;
+    align-items: center;
+    min-height: 28px;
+    padding: 0 12px;
+    border-radius: var(--part-radius-tag);
+    box-shadow: inset 0 0 0 1px var(--part-rim);
+    font-size: 13px;
+    font-weight: 500;
+    outline-offset: -2px;
+  }
+  & .part-timeline-filters button span {
+    color: var(--part-mute);
+    font-weight: 400;
+  }
+  & .part-timeline-filters [aria-pressed='true'] {
+    background: var(--part-accent);
+    box-shadow: none;
+    color: var(--part-on-accent);
+  }
+  & .part-timeline-filters [aria-pressed='true'] span {
+    color: inherit;
+  }
+  & .part-timeline-order {
+    align-self: center;
+    margin-left: auto;
+    color: var(--part-mute);
+    font-size: 12px;
+  }
+  & [data-cancelled] .part-timeline-body > strong {
+    color: var(--part-mute);
+    text-decoration: line-through;
+  }
+  /* An entry that is being changed takes the whole column. */
+  & ol > li:has(.part-timeline-edit) > .part-timeline-mark {
+    display: none;
+  }
+  & ol > li:not(.part-timeline-day):has(.part-timeline-edit):has(+ li)::before {
+    display: none;
+  }
+  & ol {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  & ol > li {
+    position: relative;
+    display: flex;
+    gap: 12px;
+    padding-bottom: 16px;
+  }
+  /* A hairline joins what happened on one day. */
+  & ol > li:not(.part-timeline-day):has(+ li:not(.part-timeline-day))::before {
+    content: '';
+    position: absolute;
+    top: 32px;
+    bottom: 4px;
+    left: 14px;
+    width: 1px;
+    background: var(--part-line);
+  }
+  & ol > li.part-timeline-day {
+    padding: 8px 0 12px;
+    color: var(--part-mute);
+    font-size: 12px;
+    font-weight: 600;
+  }
+  & .part-timeline-mark {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--part-soft);
+  }
+  & [data-kind='change'] .part-timeline-mark {
+    background: none;
+    color: var(--part-mute);
+  }
+  & .part-timeline-entry {
+    display: grid;
+    flex: 1;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+    min-width: 0;
+  }
+  & .part-timeline-entry header {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    min-height: 28px;
+  }
+  & .part-timeline-entry header p {
+    flex: 1;
+    min-width: 0;
+    color: var(--part-mute);
+  }
+  & .part-timeline-entry header strong {
+    color: var(--part-ink);
+    font-weight: 500;
+  }
+  & time {
+    flex: none;
+    color: var(--part-mute);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+  & .part-timeline-body {
+    display: grid;
+    gap: 4px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    background: var(--part-fill);
+    box-shadow: inset 0 0 0 1px var(--part-line);
+    overflow-wrap: anywhere;
+  }
+  & [data-kind='note'] .part-timeline-body {
+    background: color-mix(in srgb, var(--part-you) 45%, var(--part-face));
+    box-shadow: none;
+  }
+  & .part-timeline-facts {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    color: var(--part-mute);
+    font-size: 12px;
+  }
+  & .part-timeline-text {
+    white-space: pre-wrap;
+  }
+  & .part-timeline-change,
+  & .part-timeline-gone {
+    display: flex;
+    flex: 1;
+    gap: 8px;
+    align-items: center;
+    min-width: 0;
+    min-height: 28px;
+    color: var(--part-mute);
+    font-size: 13px;
+  }
+  & .part-timeline-change span {
+    flex: 1;
+    min-width: 0;
+  }
+  & .part-timeline-gone button {
+    min-height: 28px;
+    padding: 0 8px;
+    border-radius: 6px;
+    color: var(--part-ink);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  & .part-timeline-edit {
+    display: grid;
+    gap: 8px;
+  }
+  & .part-timeline-edit textarea {
+    field-sizing: content;
+    width: 100%;
+    min-height: 64px;
+    padding: 8px 12px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--part-face);
+    box-shadow: inset 0 0 0 1.5px var(--part-focus);
+    resize: vertical;
+  }
+  & .part-timeline-edit > div {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+  }
+  & > button.part-button {
+    justify-self: start;
+  }
+}
+@media (pointer: coarse) {
+  .part-box.part-history :is(.part-timeline-filters button, .part-timeline-gone button) {
+    min-height: 44px;
+  }
+}

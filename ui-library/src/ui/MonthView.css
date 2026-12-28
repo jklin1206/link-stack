@@ -1,0 +1,148 @@
+.part-panel.part-month {
+  position: relative;
+  overflow: hidden;
+
+  & .part-top {
+    gap: 4px;
+    padding: 12px 12px 12px var(--part-pad);
+  }
+  & h2 {
+    flex: 1;
+    font-size: 16px;
+  }
+  & .part-top .part-button {
+    margin-right: 4px;
+  }
+  & table {
+    width: 100%;
+    table-layout: fixed;
+  }
+  & th {
+    height: 28px;
+    padding: 0 8px;
+    color: var(--part-mute);
+    font-size: 12px;
+    font-weight: 500;
+  }
+  & td {
+    height: 116px;
+    padding: 6px;
+    border-top: 1px solid var(--part-line);
+    vertical-align: top;
+  }
+  & td + td {
+    border-left: 1px solid var(--part-line);
+  }
+  & time {
+    display: block;
+    padding: 0 2px 4px;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+  }
+  & .part-long {
+    display: none;
+  }
+  & [data-other] time {
+    color: var(--part-mute);
+  }
+  & [aria-current] time > span:first-child {
+    display: inline-grid;
+    place-items: center;
+    min-width: 24px;
+    height: 24px;
+    margin: -2px -4px;
+    border-radius: 999px;
+    background: var(--part-accent);
+    color: var(--part-on-accent);
+    font-weight: 600;
+  }
+  & .part-rest {
+    display: block;
+    min-height: 24px;
+    padding: 0 6px;
+    color: var(--part-mute);
+    font-size: 12px;
+    font-weight: 500;
+  }
+  /* Over the empty weeks, so that the height stays. */
+  & .part-note {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    padding: 8px 16px;
+    border-radius: var(--part-radius-control);
+    background: var(--part-face);
+    box-shadow: var(--part-shadow);
+    color: var(--part-mute);
+    white-space: nowrap;
+    translate: -50% -50%;
+    pointer-events: none;
+  }
+  /* Narrow, the days with something on them stand under each other. */
+  @container (max-width: 639px) {
+    & thead,
+    & [data-free],
+    & [data-other],
+    & time > span:first-child {
+      display: none !important;
+    }
+    & :is(table, tbody, tr) {
+      display: block;
+    }
+    & td {
+      display: block;
+      height: auto;
+      padding: 12px var(--part-pad);
+    }
+    & td + td {
+      border-left: 0;
+    }
+    & .part-note {
+      position: static;
+      box-shadow: none;
+      text-align: center;
+      translate: none;
+    }
+    & .part-long {
+      display: inline;
+      font-weight: 500;
+    }
+  }
+}
+:is(.part-month, .part-month-day) .part-event {
+  display: block;
+  width: 100%;
+  min-height: 24px;
+  margin-bottom: 2px;
+  padding: 2px 6px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--part-soft);
+  font-size: 12px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  &[data-tone='ok'] {
+    background: var(--part-ok);
+    color: var(--part-ok-ink);
+  }
+  &[data-tone='you'] {
+    background: var(--part-you);
+    color: var(--part-you-ink);
+  }
+  &[data-tone='busy'] {
+    background: var(--part-busy);
+    color: var(--part-busy-ink);
+  }
+  &[data-tone='bad'] {
+    background: var(--part-bad);
+    color: var(--part-bad-ink);
+  }
+  @media (pointer: coarse) {
+    min-height: 44px;
+  }
+}
+.part-box.part-month-day {
+  width: 220px;
+}

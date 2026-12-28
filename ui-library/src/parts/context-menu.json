@@ -1,0 +1,14 @@
+{
+  "id": "context-menu",
+  "name": "Context menu",
+  "line": "The actions of a thing, on right click.",
+  "use": "People work fast with many things in a list or a table.",
+  "avoid": "It is the only way to the action. Show a menu button too.",
+  "instead": ["menu"],
+  "rules": [
+    "It repeats a menu that is in view elsewhere.",
+    "A long press opens it on a phone.",
+    "It shows only what fits now, and no keys."
+  ],
+  "needs": ["right click menu", "actions on right click in a table"]
+}

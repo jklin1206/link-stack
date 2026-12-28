@@ -1,0 +1,87 @@
+.part-box.part-week-strip {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+
+  & .part-head {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+  }
+  & .part-head strong {
+    flex: 1;
+  }
+  & .part-calendar {
+    justify-self: center;
+  }
+  & .part-days {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+  & .part-days button {
+    display: grid;
+    flex: 1 0 56px;
+    justify-items: center;
+    max-width: 80px;
+    padding: 8px 2px 6px;
+    border-radius: var(--part-radius-control);
+    background: var(--part-face);
+    box-shadow: inset 0 0 0 1px var(--part-rim);
+    scroll-snap-align: start;
+    white-space: nowrap;
+    transition: background-color var(--part-fast);
+  }
+  & .part-days button:focus-visible {
+    outline-offset: -4px;
+  }
+  & .part-days [aria-checked='true']:focus-visible {
+    outline-color: var(--part-on-accent);
+  }
+  & .part-days span {
+    color: var(--part-mute);
+    font-size: 12px;
+  }
+  & .part-days strong {
+    font-size: 20px;
+    line-height: 1.4;
+    font-variant-numeric: tabular-nums;
+  }
+  & .part-days small {
+    min-height: 16px;
+    color: var(--part-mute);
+    font-size: 12px;
+    line-height: 16px;
+  }
+  & .part-days [data-room='few'] small {
+    color: var(--part-you-ink);
+    font-weight: 500;
+  }
+  & .part-days [aria-disabled] {
+    background: var(--part-fill);
+    box-shadow: none;
+    cursor: default;
+  }
+  & .part-days [aria-disabled] strong,
+  & .part-days [data-room='full'] strong {
+    color: var(--part-mute);
+    font-weight: 400;
+  }
+  @media (hover: hover) {
+    & .part-days button:not([aria-disabled], [aria-checked='true']):hover {
+      background: var(--part-soft);
+    }
+  }
+  & .part-days [aria-checked='true'] {
+    background: var(--part-accent);
+    box-shadow: none;
+    transition: none;
+    color: var(--part-on-accent);
+  }
+  & .part-days [aria-checked='true'] :is(span, strong, small) {
+    color: inherit;
+  }
+}

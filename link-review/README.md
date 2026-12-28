@@ -5,7 +5,7 @@ Three cards that agents show inside a T3 Code thread. They are an MCP App, so T3
 | Tool | When | The user can |
 | --- | --- | --- |
 | `ask_decision` | When a decision of the user's blocks the work and needs context, such as diagrams, screenshots or costs, or during a review queue. Basic questions use the agent's built-in question tool | Compare the options with their diagrams, press one, or write something else. A technical decision also shows where each part runs, numbered steps and one comparison table |
-| `show_versions` | Before the build, to choose between 2 to 4 designs | Compare, try each one live, pick one, or ask for a mix |
+| `show_versions` | Before the build, to choose between 4 designs | Compare, try each one live, pick one, or ask for a mix |
 | `submit_for_review` | After the build | Watch the replay, compare before and after, approve, or request a change |
 
 The cards are for looking, not reading. A review card shows a title, what failed or was not tested, and the pictures; the replay comes first and plays by itself. Checks, testers and the summary are behind one button. One small line says what the design is based on; the `used` field behind it is required. The length limits in `server.mjs` keep agents short.
@@ -76,11 +76,11 @@ It needs `playwright-core` and its Chromium and WebKit. Install them once: run `
 | --- | --- |
 | `small` | Nothing. The card says "Small change, no tester" |
 | `normal` | One report from an agent that used the app |
-| `risky` | Two such reports, and one from an agent that reviewed the code |
+| `risky` | Two such reports |
 
 When the app cannot run, a tester must find that out and report it; the card then says that the tester could not use the app. A report counts for one piece of work: a card with another title needs `replaces` to use it again. Outside T3 Code nobody can report, so the card appears and says that no other agent tested it.
 
-The `break-it` skill says whom to send and what to tell them. Each calls `report_second_check` itself, and the card shows its own words.
+`TEST.md` in the `link` skill says whom to send and what to tell them. Each calls `report_second_check` itself, and the card shows its own words.
 
 - The server refuses a report from the thread that submits, and two reports from one agent. T3 Code starts one server per thread and gives it the thread ID, so an agent cannot choose it, and a Claude agent can test a Codex agent's work. Without T3 Code there is no ID, and every report is refused.
 - A report stores one value for all project files. The card says when a tester tried an older state of the files. A commit does not count as a change.
@@ -89,6 +89,6 @@ Checks are in `~/.link/checks`.
 
 ## Decision log
 
-`decisions.mjs [days]` collects the user's answers to the cards, and what they typed after a card, into `~/.link/decisions.jsonl`. It prints the recent ones. Each entry holds the choice, the versions it beat, the user's words and the session file. The `weekly-review` skill reads it.
+`decisions.mjs [days]` collects the user's answers to the cards, and what they typed after a card, into `~/.link/decisions.jsonl`. It prints the recent ones. Each entry holds the choice, the versions it beat, the user's words and the session file. The `weekly` skill reads it.
 
 The log is built from the Codex and Claude session files, because the card cannot write it quietly: T3 Code asks before each tool that writes. Entries stay after their session is deleted. Projects in temporary folders are left out. If you change a message in `card.html`, `decisions.test.mjs` fails until `decisions.mjs` understands it.

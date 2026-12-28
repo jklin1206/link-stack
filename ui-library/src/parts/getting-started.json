@@ -1,0 +1,14 @@
+{
+  "id": "getting-started",
+  "name": "Getting started",
+  "line": "The first steps in a new app, one open at a time.",
+  "use": "A new workspace is empty, and a few steps make it useful.",
+  "avoid": "The steps must happen in order, before anything else. Use the onboarding screen.",
+  "instead": ["onboarding-screen", "stepper", "empty-state"],
+  "rules": [
+    "A step ticks itself once it is done.",
+    "Each step says what the person gets from it.",
+    "People can put it away at any time."
+  ],
+  "needs": ["onboarding checklist", "setup steps for a new customer", "first run tasks"]
+}

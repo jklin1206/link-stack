@@ -1,0 +1,65 @@
+.part-box.part-swap,
+.part-swap > .part-swap-view {
+  display: flex;
+  flex-direction: column;
+  gap: inherit;
+  width: 100%;
+  min-width: 0;
+}
+/* The line that waits lies over the place, so nothing moves when it comes. */
+.part-box.part-swap {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+
+  & > * {
+    grid-area: 1 / 1;
+  }
+  & > .part-waiting {
+    align-self: start;
+  }
+}
+.part-swap [tabindex='-1']:focus {
+  outline: 0;
+}
+.part-swap [tabindex='-1']:focus-visible {
+  border-radius: 6px;
+  outline: 2px solid var(--part-focus);
+  outline-offset: 2px;
+}
+/* It takes no room, and stays in view while the page scrolls. */
+.part-waiting {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  flex: none;
+  width: 100%;
+  height: 0;
+
+  & i {
+    display: block;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--part-focus, #2159d6);
+    animation:
+      part-late 1ms 0.3s backwards,
+      part-waiting 1.2s 0.3s ease-in-out infinite alternate;
+  }
+}
+/* Nothing for 300 ms, so a quick answer shows no flash. */
+.part-late {
+  animation: part-late 1ms 0.3s backwards;
+}
+@keyframes part-late {
+  from {
+    visibility: hidden;
+  }
+}
+@keyframes part-waiting {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.35;
+  }
+}

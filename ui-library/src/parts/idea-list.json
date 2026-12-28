@@ -1,0 +1,21 @@
+{
+  "id": "idea-list",
+  "name": "Idea list",
+  "line": "Ideas with votes, status, category and comments.",
+  "use": "People browse requests and vote on them.",
+  "avoid": "The team sorts and edits many fields. Use a table.",
+  "instead": ["table", "queue"],
+  "rules": [
+    "A press on a row opens it.",
+    "The vote never opens the row.",
+    "A merged idea takes no more votes, and says where it went."
+  ],
+  "needs": [
+    "feature request list",
+    "list of posts with upvotes",
+    "idea cards",
+    "suggestions with status",
+    "feature requests with votes"
+  ],
+  "file": "IdeaCard"
+}

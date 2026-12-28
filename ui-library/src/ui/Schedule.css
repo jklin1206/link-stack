@@ -1,0 +1,10 @@
+.part-panel.part-schedule {
+  & .part-top {
+    flex-wrap: wrap;
+  }
+  & .part-body {
+    display: grid;
+    gap: 16px;
+    padding: 0 var(--part-pad) 4px;
+  }
+}

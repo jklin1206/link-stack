@@ -1,0 +1,36 @@
+.part-panel.part-diff {
+  & .part-top button {
+    color: var(--part-mute);
+    font-weight: 500;
+  }
+  & .part-text {
+    padding: 0 var(--part-pad) var(--part-pad);
+    font-size: 16px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  & :is(del, ins) {
+    padding: 1px 2px;
+    border-radius: 4px;
+    text-decoration: none;
+  }
+  & del {
+    background: var(--part-bad);
+    color: var(--part-bad-ink);
+    text-decoration: line-through;
+  }
+  & ins {
+    background: var(--part-ok);
+    color: var(--part-ok-ink);
+  }
+  & > p {
+    padding: 0 var(--part-pad) var(--part-pad);
+    color: var(--part-mute);
+  }
+  @media (hover: hover) {
+    & .part-top button:hover {
+      color: var(--part-ink);
+    }
+  }
+}

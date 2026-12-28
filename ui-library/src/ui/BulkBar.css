@@ -1,0 +1,63 @@
+.part-box.part-bulk {
+  position: sticky;
+  z-index: 10;
+  bottom: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 8px 8px 8px 16px;
+  border-radius: calc(var(--part-radius-control) + 8px);
+  background: var(--part-face);
+  box-shadow: var(--part-shadow);
+  animation: part-rise 0.2s var(--part-ease);
+  transition: opacity 0.14s;
+
+  &[data-leaving] {
+    opacity: 0;
+  }
+  & > span:first-child {
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  & .part-all {
+    min-height: 32px;
+    padding: 0 8px;
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: var(--part-edge);
+    text-underline-offset: 3px;
+  }
+  & .part-problem {
+    flex: 1 0 100%;
+    color: var(--part-bad-ink);
+    text-align: center;
+  }
+  /* On a phone the count has its own line, and the buttons share the next one. */
+  @media (max-width: 519px) {
+    &:has(.part-button ~ .part-button) {
+      width: 100%;
+
+      & > span:first-child {
+        flex: 1 0 calc(100% - 60px);
+      }
+      & > .part-button {
+        flex: 1 1 auto;
+      }
+    }
+  }
+}
+:root[data-part-keyboard] .part-box.part-bulk {
+  animation: none;
+}
+@keyframes part-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}

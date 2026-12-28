@@ -16,7 +16,7 @@ A check that cannot fail proves nothing. Before your first edit, read the projec
 
 ## Write the steps
 
-Copy the project folder to a new temporary folder before your first edit (`cp -cR` is fast on a Mac). This is the **old version**: it shows if a bug is new. In a `link` checkout skip the copy, because `break-it` can start any commit (its `T3-CODE.md`).
+Copy the project folder to a new temporary folder before your first edit (`cp -cR` is fast on a Mac). This is the **old version**: it shows if a bug is new. In a `link` checkout skip the copy, because [T3-CODE.md](T3-CODE.md) can start any commit.
 
 Read the request and the code it touches. Then write 2 to 7 steps in your task list, or in a message if you have none, so the user sees them in the thread. Write each one as `<what the user can do after it> · Proof: <action> → <expected result>`.
 

@@ -1,0 +1,106 @@
+.part-changes .part-row {
+  display: grid;
+  grid-template-columns: 18px 70px minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  min-height: 48px;
+  padding: 8px var(--part-pad);
+  border-top: 1px solid var(--part-line);
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.part-changes[data-applied] .part-row {
+  grid-template-columns: 70px minmax(0, 1fr) minmax(0, 1fr);
+  cursor: default;
+}
+.part-changes .part-was {
+  color: var(--part-mute);
+}
+.part-changes del {
+  text-decoration-color: var(--part-edge);
+}
+.part-changes .part-new {
+  justify-self: start;
+  margin-left: -8px;
+  padding: 1px 8px;
+  border-radius: min(var(--part-radius-tag), 12px);
+  background: var(--part-ok);
+  color: var(--part-ok-ink);
+  font-weight: 500;
+  transition: background 0.2s;
+}
+.part-changes [data-off] .part-new {
+  background: none;
+  color: var(--part-mute);
+}
+.part-changes[data-applied] .part-new {
+  background: none;
+  color: inherit;
+}
+.part-changes .part-end {
+  flex-wrap: wrap;
+  justify-content: end;
+  border-top: 1px solid var(--part-line);
+}
+.part-changes .part-end > :first-child {
+  flex: 1 1 130px;
+  font-variant-numeric: tabular-nums;
+}
+.part-changes .part-empty {
+  padding: 0 var(--part-pad) var(--part-pad);
+  color: var(--part-mute);
+}
+.part-changes .part-tick {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  border-radius: var(--part-radius-key);
+  background: var(--part-raise);
+  box-shadow: inset 0 0 0 1.5px var(--part-edge);
+}
+.part-changes .part-tick input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: inherit;
+}
+.part-changes .part-tick .part-icon {
+  width: 18px;
+  height: 18px;
+  padding: 2px;
+  color: var(--part-on-accent);
+  stroke-width: 2.4;
+  opacity: 0;
+  pointer-events: none;
+}
+.part-changes .part-tick:has(:checked) {
+  background: var(--part-accent);
+  box-shadow: none;
+}
+.part-changes .part-tick:has(:checked) .part-icon {
+  opacity: 1;
+}
+.part-changes .part-tick:has(:focus-visible) {
+  outline: 2px solid var(--part-focus);
+  outline-offset: 2px;
+}
+@container (max-width: 379px) {
+  .part-changes .part-row {
+    grid-template-columns: 18px minmax(0, 1fr) minmax(0, 1fr);
+    row-gap: 2px;
+  }
+  .part-changes .part-row > :nth-child(2) {
+    grid-column: 2 / -1;
+  }
+  .part-changes .part-was {
+    grid-column: 2;
+  }
+  .part-changes[data-applied] .part-row {
+    grid-template-columns: 70px minmax(0, 1fr);
+  }
+  .part-changes[data-applied] .part-row > :nth-child(2) {
+    display: none;
+  }
+}

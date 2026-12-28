@@ -1,0 +1,10 @@
+{
+  "id": "tree",
+  "name": "Tree",
+  "line": "Things inside things.",
+  "use": "People move through folders, sites or categories.",
+  "avoid": "There is one level. Use a list.",
+  "instead": ["side-menu", "breadcrumb", "accordion"],
+  "rules": ["Arrow keys open, close and move.", "Press the row, not only the arrow."],
+  "needs": ["folder tree", "nested categories", "hierarchy", "file explorer"]
+}

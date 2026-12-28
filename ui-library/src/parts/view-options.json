@@ -1,0 +1,20 @@
+{
+  "id": "view-options",
+  "name": "View options",
+  "line": "Which columns show, and how high the rows are.",
+  "use": "A table has more columns than one person needs.",
+  "avoid": "There are five columns or fewer. Mark the less important ones as extra.",
+  "instead": ["filter-bar", "table", "table-screen"],
+  "rules": [
+    "The name of a row always stays.",
+    "The app remembers the choice for each person.",
+    "Rows are never made low by themselves."
+  ],
+  "needs": [
+    "show and hide columns",
+    "table density",
+    "compact rows",
+    "customize a table",
+    "column picker"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "radio-group",
+  "name": "Radio group",
+  "line": "One choice from a few, all in view.",
+  "use": "There are two to five choices, and people compare them.",
+  "avoid": "There are more. Use a select.",
+  "instead": ["select", "choice-cards", "segmented-control"],
+  "rules": ["All choices are in view.", "Arrow keys move the choice."],
+  "needs": ["pick one of a few options", "single choice", "radio buttons"]
+}

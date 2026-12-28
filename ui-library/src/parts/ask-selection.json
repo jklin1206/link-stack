@@ -1,0 +1,10 @@
+{
+  "id": "ask-selection",
+  "name": "Ask selection",
+  "line": "Choose words, then ask about them.",
+  "use": "People read a long text and have questions on parts of it.",
+  "avoid": "The question is about all of it. Use the message box.",
+  "instead": ["message", "comments"],
+  "rules": ["It opens next to the words.", "Common questions are one press.", "Escape closes it."],
+  "needs": ["highlight text and ask ai", "explain this paragraph", "ask about selected text"]
+}

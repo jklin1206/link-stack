@@ -1,0 +1,35 @@
+.part-box.part-hand-over {
+  display: grid;
+  gap: 16px;
+  width: 100%;
+
+  & h2 {
+    font-size: 24px;
+    line-height: 1.25;
+    letter-spacing: -0.024em;
+    text-align: center;
+    text-wrap: balance;
+  }
+  & .part-asked {
+    justify-self: end;
+    max-width: 85%;
+    padding: 8px 12px;
+    border-radius: calc(var(--part-radius-control) + 4px);
+    background: var(--part-soft);
+    font-size: 16px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  & .part-message .part-sent {
+    display: none;
+  }
+  & .part-again {
+    justify-self: start;
+    color: var(--part-mute);
+  }
+  @media (hover: hover) {
+    & .part-again:hover {
+      color: var(--part-ink);
+    }
+  }
+}

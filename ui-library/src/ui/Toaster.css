@@ -1,0 +1,134 @@
+.part-toasts {
+  position: fixed;
+  z-index: 70;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: calc(max(20px, env(safe-area-inset-bottom)) + var(--part-keyboard-inset, 0px));
+  width: min(380px, calc(100vw - 40px));
+  outline: 0;
+  transition: translate 0.2s var(--part-ease);
+}
+/* The newest is in front. The others show 12 px of themselves, and spread out under the pointer. */
+.part-box.part-toast {
+  --part-gap: 8px;
+  --part-peek: 12px;
+  --part-rest-y: calc(var(--toast-index) * -1 * var(--part-peek));
+  --part-spread-y: calc(var(--toast-offset-y) * -1 - var(--toast-index) * var(--part-gap));
+  position: absolute;
+  z-index: calc(1000 - var(--toast-index));
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: var(--toast-frontmost-height, var(--toast-height));
+  border-radius: calc(var(--part-radius) - 4px);
+  background: var(--part-face);
+  box-shadow:
+    0 0 0 var(--part-hair) var(--part-rim),
+    var(--part-shadow);
+  transform-origin: bottom;
+  transform: translate(
+      var(--toast-swipe-movement-x, 0px),
+      calc(var(--toast-swipe-movement-y, 0px) + var(--part-rest-y))
+    )
+    scale(calc(1 - var(--toast-index) * 0.05));
+  transition:
+    opacity 0.2s,
+    transform 0.28s var(--part-ease),
+    height 0.2s var(--part-ease);
+
+  &[data-expanded] {
+    height: var(--toast-height);
+    transform: translate(
+      var(--toast-swipe-movement-x, 0px),
+      calc(var(--toast-swipe-movement-y, 0px) + var(--part-spread-y))
+    );
+  }
+  /* The gap between two of them still counts as the stack. */
+  &::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    height: calc(var(--part-gap) + 1px);
+  }
+  &[data-swiping] {
+    transition: none;
+  }
+  &[data-starting-style] {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  &[data-ending-style] {
+    opacity: 0;
+    transition-duration: 0.14s;
+  }
+  &[data-ending-style]:not([data-swipe-direction]) {
+    transform: translateY(calc(var(--part-rest-y) + 8px));
+  }
+  &[data-ending-style][data-swipe-direction='right'] {
+    transform: translate(calc(100% + 24px), var(--part-rest-y));
+  }
+  &[data-ending-style][data-swipe-direction='down'] {
+    transform: translateY(calc(100% + 24px));
+  }
+  &[data-limited] {
+    opacity: 0;
+    pointer-events: none;
+  }
+  & .part-inside {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    padding: 8px 8px 8px 16px;
+    transition: opacity 0.16s;
+  }
+  & .part-inside[data-behind]:not([data-expanded]) {
+    opacity: 0;
+  }
+  & .part-text {
+    flex: 1;
+    min-width: 0;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+  & .part-times {
+    padding: 0 8px;
+    border-radius: var(--part-radius-tag);
+    background: var(--part-soft);
+    color: var(--part-mute);
+    font-size: 12px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    animation: part-pop 0.18s var(--part-ease);
+  }
+  & i {
+    flex: none;
+    width: 14px;
+    height: 14px;
+    margin-right: 4px;
+    border: 2px solid var(--part-rim);
+    border-top-color: var(--part-ink);
+    border-radius: 50%;
+    animation: part-turn 0.8s linear infinite;
+  }
+  &[data-tone='bad'] .part-text {
+    color: var(--part-bad-ink);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .part-toasts {
+    transition: none;
+  }
+  .part-box.part-toast i {
+    animation-duration: 2.4s !important;
+  }
+}
+:root[data-part-keyboard] .part-box.part-toast .part-times {
+  animation: none;
+}
+@keyframes part-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}

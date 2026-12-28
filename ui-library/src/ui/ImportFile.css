@@ -1,0 +1,19 @@
+.part-box.part-import-file {
+  display: grid;
+  gap: 20px;
+  width: 100%;
+
+  & .part-foot {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: end;
+    color: var(--part-mute);
+  }
+  & .part-foot > :first-child {
+    flex: 1;
+  }
+  & .part-problem {
+    color: var(--part-bad-ink);
+  }
+}

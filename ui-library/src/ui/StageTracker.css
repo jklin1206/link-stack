@@ -1,0 +1,115 @@
+.part-box.part-stages {
+  container-type: inline-size;
+  width: 100%;
+
+  & ol {
+    display: flex;
+  }
+  & li {
+    position: relative;
+    display: grid;
+    flex: 1;
+    align-content: start;
+    justify-items: center;
+    padding: 0 4px;
+    text-align: center;
+  }
+  & li + li::before {
+    content: '';
+    position: absolute;
+    top: 10px;
+    right: calc(50% + 15px);
+    left: calc(-50% + 15px);
+    height: 2px;
+    border-radius: 1px;
+    background: var(--part-line);
+  }
+  & li:not([data-state='next'])::before {
+    background: var(--part-ok-ink);
+  }
+  & i {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    margin-bottom: 8px;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 2px var(--part-edge);
+  }
+  & .part-icon {
+    width: 13px;
+    color: var(--part-face);
+    stroke-width: 2.4;
+  }
+  & [data-state='done'] i {
+    background: var(--part-ok-ink);
+    box-shadow: none;
+  }
+  & [data-state='now'] i {
+    box-shadow: inset 0 0 0 6px var(--part-accent-line);
+  }
+  & [data-state='bad'] i {
+    box-shadow: inset 0 0 0 6px var(--part-bad-ink);
+  }
+  & strong {
+    font-weight: 500;
+  }
+  & [data-state='next'] strong,
+  & span {
+    color: var(--part-mute);
+  }
+  & span {
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+  }
+  & p {
+    margin-top: 12px;
+    color: var(--part-bad-ink);
+    text-align: center;
+  }
+  /* Narrow: one bar in steps, and the name of the stage it is in. */
+  @container (max-width: 419px) {
+    & ol {
+      position: relative;
+      gap: 4px;
+      padding-bottom: 24px;
+    }
+    & li {
+      position: static;
+      padding: 0;
+    }
+    & li + li::before {
+      content: none;
+    }
+    & i {
+      width: 100%;
+      height: 6px;
+      margin: 0;
+      border-radius: 4px;
+    }
+    & i .part-icon {
+      display: none;
+    }
+    /* A step to come is hollow, so it differs by shape too. */
+    & [data-state='next'] i {
+      box-shadow: inset 0 0 0 1px var(--part-edge);
+    }
+    & li > :is(strong, span) {
+      position: absolute;
+      bottom: 0;
+    }
+    & li > strong {
+      left: 0;
+    }
+    & li > span {
+      right: 0;
+    }
+    & li:not([aria-current]) > :is(strong, span) {
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+}

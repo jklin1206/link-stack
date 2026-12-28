@@ -1,0 +1,95 @@
+.part-panel.part-change {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  max-width: 520px;
+  padding: 24px;
+  font-variant-numeric: tabular-nums;
+
+  & h2 {
+    font-size: 20px;
+    letter-spacing: -0.012em;
+  }
+  & .part-change-sum {
+    display: grid;
+    gap: 16px;
+    padding: 16px;
+    border-radius: var(--part-radius-control);
+    background: var(--part-soft);
+  }
+  & .part-change-sum > p {
+    color: var(--part-mute);
+  }
+  & dl {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+  }
+  & dl > div {
+    display: flex;
+    gap: 16px;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  & dt {
+    color: var(--part-mute);
+  }
+  & dl > .part-change-today {
+    font-weight: 600;
+  }
+  & .part-change-today dt {
+    color: var(--part-ink);
+  }
+  & .part-change-today dd {
+    font-size: 24px;
+    letter-spacing: -0.02em;
+  }
+  & ul {
+    display: grid;
+    gap: 4px;
+    padding-top: 12px;
+    border-top: 1px solid var(--part-rim);
+  }
+  & li {
+    display: flex;
+    gap: 8px;
+  }
+  & li .part-icon {
+    margin-top: 2px;
+    color: var(--part-ok-ink);
+  }
+  & li[data-lost] .part-icon {
+    color: var(--part-bad-ink);
+  }
+  & .part-change-foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: end;
+  }
+  & .part-change-foot > :first-child:not(:empty) {
+    flex: 1 1 100%;
+  }
+  &.part-change-done {
+    justify-items: center;
+    padding: 40px 24px;
+    text-align: center;
+  }
+  &.part-change-done p {
+    color: var(--part-mute);
+  }
+  & .part-change-tick {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--part-ok);
+    color: var(--part-ok-ink);
+  }
+  & .part-change-tick .part-icon {
+    width: 24px;
+    height: 24px;
+  }
+}

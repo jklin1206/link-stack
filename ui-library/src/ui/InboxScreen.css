@@ -1,0 +1,418 @@
+.part-app main:has(> .part-inbox) {
+  padding: 0;
+}
+.part-app .part-inbox {
+  container-type: inline-size;
+  display: flex;
+  flex: 1;
+  height: 100%;
+  min-height: 0;
+
+  & > .part-inbox-list {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    width: clamp(300px, 30%, 380px);
+    min-height: 0;
+    border-right: 1px solid var(--part-line);
+  }
+  & .part-inbox-top {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    min-height: 56px;
+    padding: 12px 12px 8px 20px;
+  }
+  & .part-inbox-top h1 {
+    min-width: 0;
+    font-size: 20px;
+    letter-spacing: -0.018em;
+  }
+  & .part-inbox-view {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    min-height: 32px;
+    margin-left: -8px;
+    padding: 0 8px;
+    border-radius: var(--part-radius-control);
+    font-weight: 600;
+  }
+  & .part-inbox-view .part-icon {
+    color: var(--part-mute);
+  }
+  & .part-inbox-count {
+    color: var(--part-mute);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+  }
+  & .part-inbox-keys {
+    margin-left: auto;
+    color: var(--part-mute);
+  }
+  & .part-inbox-search {
+    display: flex;
+    flex: none;
+    gap: 8px;
+    align-items: center;
+    height: 36px;
+    margin: 0 12px 8px;
+    padding: 0 12px;
+    border-radius: var(--part-radius-control);
+    background: var(--part-raise);
+    box-shadow:
+      inset 0 0 0 1px var(--part-rim),
+      0 1px 2px #0000000a;
+    color: var(--part-mute);
+  }
+  & .part-inbox-search:focus-within {
+    box-shadow: inset 0 0 0 1.5px var(--part-focus);
+  }
+  & .part-inbox-search input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: none;
+    color: var(--part-ink);
+  }
+  & .part-inbox-rows {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+    padding: 0 8px 8px;
+    overflow-y: auto;
+  }
+  & .part-inbox-rows > ul {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+  & .part-inbox-rows > .part-late {
+    padding: 12px;
+  }
+  & .part-inbox-rows > .part-bulk {
+    position: sticky;
+    bottom: 0;
+    margin-top: auto;
+  }
+  & .part-inbox-done,
+  & .part-inbox-none {
+    display: grid;
+    flex: 1;
+    place-content: center;
+    min-height: 0;
+  }
+  & .part-inbox-done .part-mark {
+    border-radius: 50%;
+    background: var(--part-ok);
+    box-shadow: none;
+    color: var(--part-ok-ink);
+  }
+
+  & .part-inbox-rows li {
+    position: relative;
+    border-radius: calc(var(--part-radius-control) + 2px);
+  }
+  & .part-inbox-rows li[data-current] {
+    background: var(--part-soft);
+  }
+  & .part-inbox-rows li[data-chosen] {
+    background: color-mix(in srgb, var(--part-focus) 10%, transparent);
+  }
+  & .part-inbox-lead {
+    position: absolute;
+    z-index: 1;
+    top: 12px;
+    left: 12px;
+    display: grid;
+    width: 32px;
+    height: 32px;
+    pointer-events: none;
+  }
+  & .part-inbox-lead > * {
+    grid-area: 1 / 1;
+  }
+  & .part-inbox-lead input {
+    place-self: center;
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    accent-color: var(--part-accent);
+    opacity: 0;
+    pointer-events: auto;
+    cursor: pointer;
+  }
+  & .part-inbox-lead input:is(:checked, :focus-visible),
+  & [data-choosing] .part-inbox-lead input {
+    opacity: 1;
+  }
+  & .part-inbox-lead:has(input:is(:checked, :focus-visible)) .part-avatar,
+  & [data-choosing] .part-inbox-lead .part-avatar {
+    visibility: hidden;
+  }
+  & .part-inbox-rows li > button {
+    display: grid;
+    gap: 2px;
+    width: 100%;
+    padding: 12px 12px 12px calc(12px + 32px + 12px);
+    border-radius: inherit;
+    outline-offset: -2px;
+  }
+  & .part-inbox-rows li > button > span {
+    min-width: 0;
+  }
+  & .part-from {
+    display: flex;
+    gap: 8px;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+  & .part-from strong {
+    font-weight: 500;
+  }
+  & .part-inbox-time {
+    flex: none;
+    color: var(--part-mute);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+  & .part-subject {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  & .part-subject i {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    margin-left: auto;
+    border-radius: 50%;
+    background: var(--part-focus);
+  }
+  & [data-unread] .part-from strong,
+  & [data-unread] .part-subject {
+    font-weight: 700;
+  }
+  & [data-unread] .part-inbox-time {
+    color: var(--part-ink);
+    font-weight: 600;
+  }
+  & .part-line {
+    color: var(--part-mute);
+    font-size: 13px;
+  }
+  & :is(.part-from strong, .part-subject > span:not(.part-hidden), .part-line) {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  & .part-inbox-facts {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    min-height: 24px;
+    padding-top: 4px;
+  }
+  & .part-inbox-wait {
+    display: inline-flex;
+    gap: 4px;
+    align-items: center;
+    color: var(--part-mute);
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  & .part-inbox-wait .part-icon {
+    width: 12px;
+    height: 12px;
+  }
+  & .part-inbox-wait[data-tone] {
+    padding: 2px 8px;
+    border-radius: var(--part-radius-tag);
+  }
+  & .part-inbox-wait[data-tone='you'] {
+    background: var(--part-you);
+    color: var(--part-you-ink);
+  }
+  & .part-inbox-wait[data-tone='bad'] {
+    background: var(--part-bad);
+    color: var(--part-bad-ink);
+  }
+  & .part-inbox-owner {
+    display: inline-flex;
+    margin-left: auto;
+  }
+  & .part-inbox-owner .part-avatar {
+    width: 20px;
+    height: 20px;
+    font-size: 12px;
+  }
+
+  & > article {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+  }
+  & .part-inbox-head {
+    display: grid;
+    gap: 4px;
+    padding: 12px 16px 8px 24px;
+    border-bottom: 1px solid var(--part-line);
+  }
+  & .part-inbox-title {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    min-height: 36px;
+  }
+  & .part-inbox-title h2 {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    font-size: 16px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  & .part-inbox-title [aria-pressed='true'] {
+    background: var(--part-soft);
+  }
+  & .part-inbox-tools {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    margin-left: -8px;
+    flex-wrap: wrap;
+    padding: 2px 0;
+  }
+  & .part-inbox-tools > * {
+    flex: none;
+    max-width: 200px;
+  }
+  & .part-back {
+    display: none;
+    margin-left: -8px;
+  }
+  & > article > .part-swap {
+    flex: 1;
+    grid-template-rows: minmax(0, 1fr);
+    min-height: 0;
+  }
+  & > article > .part-swap > .part-swap-view {
+    min-height: 0;
+  }
+  & > article > .part-swap > .part-waiting {
+    position: absolute;
+  }
+  & .part-inbox-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+  }
+  /* Anything else than a thread scrolls as one page. */
+  & .part-inbox-body:not(:has(> .part-thread)) {
+    gap: 20px;
+    padding: 24px;
+    overflow-y: auto;
+  }
+  & .part-inbox-body:not(:has(> .part-thread)) > * {
+    flex: none;
+    width: 100%;
+    max-width: 720px;
+  }
+  & .part-inbox-body > p {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  & .part-inbox-reply {
+    flex: none;
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 16px 16px;
+  }
+  & > .part-inbox-panel {
+    flex: none;
+    width: 300px;
+    min-height: 0;
+    padding: 20px;
+    border-left: 1px solid var(--part-line);
+    overflow-y: auto;
+  }
+
+  position: relative;
+
+  @container (max-width: 699px) {
+    & > .part-inbox-list {
+      width: 100%;
+      border: 0;
+    }
+    & > article {
+      position: absolute;
+      inset: 0;
+      background: var(--part-page);
+    }
+    /* Both stay where they are, so the list keeps its scroll place. */
+    &:not([data-open]) > article,
+    &[data-open] > .part-inbox-list {
+      visibility: hidden;
+    }
+    & .part-back {
+      display: block;
+    }
+    & .part-inbox-head {
+      padding: 8px 12px 4px 16px;
+    }
+    & .part-inbox-title h2 {
+      font-size: 14px;
+    }
+    & .part-inbox-reply {
+      padding: 0 8px 8px;
+    }
+  }
+}
+@media (hover: hover) {
+  .part-app .part-inbox .part-inbox-rows li:not([data-current], [data-chosen]):hover {
+    background: color-mix(in srgb, var(--part-soft) 60%, transparent);
+  }
+  .part-app .part-inbox .part-inbox-rows li:hover .part-inbox-lead input {
+    opacity: 1;
+  }
+  .part-app .part-inbox .part-inbox-rows li:hover .part-inbox-lead:has(input) .part-avatar {
+    visibility: hidden;
+  }
+  .part-app .part-inbox .part-inbox-view:hover {
+    background: var(--part-soft);
+  }
+}
+@media (pointer: coarse) {
+  .part-app .part-inbox .part-inbox-keys {
+    display: none;
+  }
+  .part-app .part-inbox .part-inbox-view,
+  .part-app .part-inbox .part-inbox-search {
+    min-height: 44px;
+  }
+  .part-app .part-inbox .part-inbox-search input {
+    font-size: 16px;
+  }
+}
+@media (max-width: 479px) {
+  .part-app .part-inbox .part-inbox-tools {
+    gap: 0;
+  }
+  .part-app .part-inbox .part-inbox-tools .part-pick-button {
+    gap: 4px;
+  }
+  .part-app .part-inbox .part-inbox-tools .part-status-dot {
+    margin: 0;
+  }
+}

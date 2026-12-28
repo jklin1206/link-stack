@@ -1,0 +1,32 @@
+.part-panel.part-sources {
+  & .part-top {
+    padding-bottom: 12px;
+  }
+  & ul {
+    padding: 0 var(--part-pad) var(--part-pad);
+  }
+  & li {
+    display: grid;
+    grid-template-columns: 16px minmax(0, 1fr);
+    gap: 4px 8px;
+    align-items: center;
+    padding: 12px 0;
+    border-top: 1px solid var(--part-line);
+    font-weight: 500;
+  }
+  & .part-icon {
+    color: var(--part-mute);
+  }
+  & q {
+    grid-column: 2;
+    color: var(--part-mute);
+    font-weight: 400;
+    text-wrap: pretty;
+  }
+  @media (hover: hover) {
+    & button:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
+}

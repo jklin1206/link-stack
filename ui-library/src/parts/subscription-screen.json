@@ -1,0 +1,20 @@
+{
+  "id": "subscription-screen",
+  "name": "Subscription screen",
+  "line": "Each subscription with its price, state and next date, and the action its state asks for.",
+  "use": "Someone manages one or several subscriptions.",
+  "avoid": "There is one plan with usage and bills. Use the billing screen.",
+  "instead": ["billing-screen", "change-plan"],
+  "rules": [
+    "A failed payment is at the top.",
+    "The date says what happens on it: renews, stops, starts again.",
+    "Only the state that asks for something has a button."
+  ],
+  "needs": [
+    "manage subscriptions",
+    "list of recurring plans",
+    "paused and failed payments",
+    "renewal dates",
+    "subscription row"
+  ]
+}

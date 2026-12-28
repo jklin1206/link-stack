@@ -1,0 +1,462 @@
+.part-panel.part-table {
+  overflow: hidden;
+
+  & .part-scroll {
+    overflow-x: auto;
+    outline-offset: -2px;
+    border-radius: inherit;
+  }
+  & table {
+    width: 100%;
+    border-spacing: 0;
+    border-collapse: separate;
+    font-variant-numeric: tabular-nums;
+  }
+  /* A row covers what it passes, and what scrolls under its first column. */
+  & tr {
+    background: var(--part-face);
+  }
+  & :is(th, td) {
+    height: 48px;
+    padding: 0 12px;
+    overflow-wrap: normal;
+    white-space: nowrap;
+  }
+  & :is(th, td):first-child {
+    padding-left: var(--part-pad);
+  }
+  & :is(th, td):last-child {
+    padding-right: var(--part-pad);
+  }
+  & th {
+    height: 44px;
+    color: var(--part-mute);
+    font-size: 13px;
+    font-weight: 500;
+  }
+  & td {
+    border-top: 1px solid var(--part-line);
+  }
+  & [data-number] {
+    text-align: right;
+  }
+  & .part-pick {
+    width: 30px;
+    padding-right: 0;
+  }
+  & .part-pick .part-check {
+    display: flex;
+    isolation: isolate;
+  }
+  /* A near miss still ticks the box, and never opens the row. */
+  & tr .part-pick .part-check::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -14px -6px -14px calc(-1 * var(--part-pad));
+  }
+  & th button {
+    display: inline-flex;
+    gap: 4px;
+    align-items: center;
+    min-height: 28px;
+  }
+  & [data-number] button {
+    flex-direction: row-reverse;
+  }
+  & th .part-icon {
+    width: 13px;
+    opacity: 0;
+    transition: transform var(--part-fast) var(--part-ease);
+  }
+  & [aria-sort] {
+    color: var(--part-ink);
+  }
+  & [aria-sort] .part-icon {
+    opacity: 1;
+  }
+  & [aria-sort='ascending'] .part-icon {
+    transform: rotate(180deg);
+  }
+  & th:not([aria-sort]) button:focus-visible .part-icon {
+    opacity: 0.55;
+  }
+  & tr[data-chosen] {
+    background: color-mix(in srgb, var(--part-accent-line) 4%, var(--part-face));
+  }
+  & tr[aria-current] {
+    background: var(--part-soft);
+  }
+  & .part-unknown {
+    color: var(--part-mute);
+  }
+  /* Only while something is under it: thousands of pinned cells make a long table scroll badly. */
+  & [data-left] :is([data-pin], .part-pick) {
+    position: sticky;
+    z-index: 1;
+    left: 0;
+    background: inherit;
+  }
+  & [data-left] .part-pick + [data-pin] {
+    left: calc(var(--part-pad) + 18px);
+  }
+  & [data-left] [data-pin]::after,
+  &[data-tall] [data-down] th::before {
+    content: '';
+    position: absolute;
+    pointer-events: none;
+  }
+  & [data-left] [data-pin]::after {
+    inset: 0 -8px 0 auto;
+    width: 8px;
+    background: linear-gradient(90deg, #1b20331f, transparent);
+  }
+  &[data-tall] [data-down] th::before {
+    inset: auto 0 -8px;
+    height: 8px;
+    background: linear-gradient(#1b203317, transparent);
+  }
+  & .part-wait {
+    position: absolute;
+    top: 43px;
+    right: 0;
+    left: 0;
+    height: 2px;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  & .part-wait::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    width: 40%;
+    border-radius: 1px;
+    background: var(--part-focus);
+    animation: part-pass 1.1s ease-in-out infinite;
+  }
+  & .part-act {
+    width: 44px;
+    text-align: right;
+  }
+  &[data-dense] td {
+    height: 36px;
+  }
+  &[data-tall] .part-scroll {
+    max-height: min(70dvh, 640px);
+    overflow-y: auto;
+  }
+  &[data-tall] th {
+    position: sticky;
+    z-index: 2;
+    top: 0;
+    background: var(--part-face);
+    box-shadow: 0 1px 0 var(--part-line);
+  }
+  &[data-tall] [data-left] th:is([data-pin], .part-pick) {
+    z-index: 3;
+    background: var(--part-face);
+  }
+  & .part-open {
+    font-weight: 500;
+  }
+  & [data-opens] {
+    cursor: pointer;
+  }
+  & .part-ghost {
+    display: block;
+    width: 18px;
+    height: 10px;
+    border-radius: 4px;
+    background: var(--part-soft);
+    /* The rows keep their room. Their shapes wait, so a quick answer does not flicker. */
+    animation: part-table-wait 0.2s 0.3s backwards;
+  }
+  & [data-number] .part-ghost {
+    margin-left: auto;
+  }
+  & [data-sized] {
+    width: var(--part-col);
+    min-width: var(--part-col);
+    white-space: normal;
+    overflow-wrap: break-word;
+  }
+  @container (min-width: 520px) {
+    &[data-fixed] table {
+      min-width: var(--part-least, 0);
+      table-layout: fixed;
+    }
+    &[data-fixed] :is(th, td) {
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+    &[data-fixed] .part-pick {
+      width: calc(var(--part-pad) + 18px);
+    }
+    &[data-fixed] .part-act {
+      width: calc(var(--part-pad) + 44px);
+    }
+  }
+  /* Keys bring a row into view above a bar that floats at the bottom. */
+  & tbody :is(a, button, input, [role='checkbox']) {
+    scroll-margin-bottom: 140px;
+  }
+  & [data-stale] tbody {
+    opacity: 0.55;
+  }
+  & .part-scroll:has([data-stale]) {
+    border-radius: 0 0 var(--part-radius) var(--part-radius);
+  }
+  & > .part-note:first-child {
+    border-top: 0;
+    border-bottom: 1px solid var(--part-line);
+    padding-block: 16px;
+  }
+  /* More is to the right. */
+  &[data-right]::after {
+    content: '';
+    position: absolute;
+    z-index: 4;
+    inset: 0 0 0 auto;
+    width: 32px;
+    border-radius: 0 var(--part-radius) var(--part-radius) 0;
+    background: linear-gradient(90deg, transparent, var(--part-face));
+    pointer-events: none;
+  }
+  & tr[data-opens] {
+    transition: background-color var(--part-release);
+  }
+  & tr[data-opens]:active:not(:has(:is(.part-pick, .part-act) :active)) {
+    background: var(--part-soft);
+    transition-duration: var(--part-press);
+  }
+  & .part-note {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    justify-content: center;
+    padding: 32px var(--part-pad);
+    border-top: 1px solid var(--part-line);
+    color: var(--part-mute);
+  }
+  @media (hover: hover) {
+    & th button:hover {
+      color: var(--part-ink);
+    }
+    & th:not([aria-sort]) button:hover .part-icon {
+      opacity: 0.55;
+    }
+    & tr[data-opens]:hover {
+      background: color-mix(in srgb, var(--part-soft) 60%, var(--part-face));
+    }
+  }
+  /* The heads stay under the page's own scroll. A box that scrolls would keep them to itself. */
+  &[data-sticks]:not([data-wide]) {
+    overflow: visible;
+
+    & .part-scroll {
+      overflow: visible;
+    }
+    & th {
+      position: sticky;
+      z-index: 2;
+      top: var(--part-stick, 0px);
+      background: var(--part-face);
+      box-shadow: 0 1px 0 var(--part-line);
+    }
+    & th:first-child {
+      border-top-left-radius: var(--part-radius);
+    }
+    & th:last-child {
+      border-top-right-radius: var(--part-radius);
+    }
+    & tbody:last-child tr:last-child > :first-child {
+      border-bottom-left-radius: var(--part-radius);
+    }
+    & tbody:last-child tr:last-child > :last-child {
+      border-bottom-right-radius: var(--part-radius);
+    }
+  }
+  /* Heads that stick have a line of their own, so the first row draws none. */
+  &[data-tall] thead:not([data-bare]) + tbody tr:first-child > td,
+  &[data-sticks]:not([data-wide]) thead:not([data-bare]) + tbody tr:first-child > td {
+    border-top: 0;
+  }
+  /* Rows take two lines: the name and what decides, then the other facts. */
+  @container (max-width: 519px) {
+    & :is(table, thead, tbody, tfoot) {
+      display: block;
+    }
+    & tr {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      column-gap: 12px;
+      align-items: center;
+      align-content: center;
+      min-height: 48px;
+      padding: 8px var(--part-pad);
+    }
+    &[data-dense] tr {
+      min-height: 36px;
+      padding-block: 6px;
+    }
+    & :is(tbody, tfoot) tr {
+      border-top: 1px solid var(--part-line);
+    }
+    & :is(th, td) {
+      display: block;
+      height: auto;
+      padding: 0 !important;
+      border: 0 !important;
+      text-align: left;
+      white-space: normal;
+      overflow-wrap: break-word;
+    }
+    & [data-sized] {
+      width: auto;
+      min-width: 0;
+    }
+    &[data-dense] td {
+      height: auto;
+    }
+    /* Breaks the line between the first two and the facts. */
+    & :is(tbody, tfoot) tr::after {
+      content: '';
+      order: 2;
+      flex-basis: 100%;
+    }
+    & :is(tbody, tfoot) [data-narrow='name'] {
+      flex: 1 1 0;
+      min-width: 84px;
+    }
+    & :is(tbody, tfoot) [data-narrow='end'] {
+      order: 1;
+      max-width: 55%;
+      margin-left: auto;
+      text-align: right;
+    }
+    & :is(tbody, tfoot) [data-narrow='fact'] {
+      order: 3;
+      max-width: 100%;
+      margin-top: 2px;
+      color: var(--part-mute);
+      font-size: 13px;
+      font-weight: 400;
+    }
+    & [data-label]::before {
+      content: attr(data-label) ' ' / '';
+      color: var(--part-mute);
+      font-size: 13px;
+      font-weight: 400;
+    }
+    & [data-narrow='off'] {
+      display: none;
+    }
+    & [data-picks] :is(tbody, tfoot) tr {
+      padding-left: calc(var(--part-pad) + 32px);
+    }
+    & [data-acts] tbody tr {
+      padding-right: calc(var(--part-pad) + 32px);
+    }
+    & tbody :is(.part-pick, .part-act) {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      display: flex;
+      align-items: center;
+      width: auto;
+    }
+    & tbody .part-pick {
+      left: var(--part-pad);
+    }
+    & tbody .part-act {
+      right: calc(var(--part-pad) - 8px);
+    }
+    /* The heads that sort stay, as a line of buttons. The others are only for screen readers. */
+    & thead tr {
+      min-height: 44px;
+      padding-block: 4px;
+      column-gap: 16px;
+    }
+    & thead th {
+      box-shadow: none;
+    }
+    & thead th:not([data-sorts], .part-pick),
+    & thead[data-bare] {
+      position: absolute;
+      overflow: hidden;
+      width: 1px;
+      height: 1px;
+      clip-path: inset(50%);
+    }
+    & thead .part-pick {
+      width: 18px;
+      margin-right: -4px;
+    }
+    & thead th button,
+    & thead th[data-number] button {
+      flex-direction: row;
+      min-height: 36px;
+    }
+    & thead th:not([aria-sort]) .part-icon {
+      opacity: 0.45;
+    }
+    &:is([data-tall], [data-sticks]) thead:not([data-bare]) {
+      position: sticky;
+      z-index: 3;
+      top: var(--part-stick, 0px);
+      background: var(--part-face);
+      box-shadow: 0 1px 0 var(--part-line);
+    }
+    &[data-tall] thead:not([data-bare]) {
+      top: 0;
+    }
+    &[data-tall] thead th,
+    &[data-sticks]:not([data-wide]) thead th {
+      position: static;
+      box-shadow: none;
+    }
+    /* The ground of stuck heads keeps the corners of the card. */
+    &[data-sticks] thead:not([data-bare]) {
+      border-radius: var(--part-radius) var(--part-radius) 0 0;
+    }
+    &:is([data-tall], [data-sticks]) thead:not([data-bare]) + tbody tr:first-child {
+      border-top: 0;
+    }
+    &[data-tall] [data-down] th::before {
+      content: none;
+    }
+    &[data-sticks] {
+      overflow: visible;
+
+      & .part-scroll {
+        overflow: visible;
+      }
+    }
+  }
+  @media (pointer: coarse) {
+    & thead th button {
+      min-height: 44px;
+    }
+  }
+}
+@keyframes part-table-wait {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes part-pass {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .part-table .part-wait::after {
+    width: 100%;
+    opacity: 0.5;
+    animation: none;
+  }
+}

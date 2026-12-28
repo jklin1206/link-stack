@@ -1,0 +1,10 @@
+{
+  "id": "rolling-number",
+  "name": "Rolling number",
+  "line": "A number that rolls when it changes.",
+  "use": "A number changes while people look at it.",
+  "avoid": "It changes with every key press.",
+  "instead": ["stat"],
+  "rules": ["Only the digits that change move.", "The digits keep their width."],
+  "needs": ["animated counter", "total that updates live", "count up"]
+}

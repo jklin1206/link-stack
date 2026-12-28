@@ -1,0 +1,57 @@
+.part-field.part-card-field {
+  container-type: inline-size;
+  margin: 0;
+  padding: 0;
+  border: 0;
+
+  & legend {
+    margin-bottom: 6px;
+  }
+  & .part-input {
+    gap: 6px;
+    min-height: 44px;
+  }
+  & .part-input input.part-number-in {
+    flex: 1 1 auto;
+  }
+  & .part-input input.part-expiry-in {
+    flex: 0 0 56px;
+  }
+  & .part-input input.part-code-in {
+    flex: 0 0 40px;
+  }
+  & input {
+    border-radius: 4px;
+    font-variant-numeric: tabular-nums;
+  }
+  & input[data-bad] {
+    color: var(--part-bad-ink);
+    text-decoration: underline wavy;
+    text-underline-offset: 4px;
+  }
+  & input[data-bad]::placeholder {
+    color: var(--part-bad-ink);
+  }
+  & .part-brand-name {
+    color: var(--part-mute);
+    font-size: 12px;
+    font-weight: 600;
+  }
+  @container (max-width: 379px) {
+    & .part-input {
+      flex-wrap: wrap;
+      row-gap: 0;
+    }
+    & .part-input input.part-number-in {
+      flex: 1 1 60%;
+      min-height: 44px;
+    }
+    & .part-input input.part-expiry-in,
+    & .part-input input.part-code-in {
+      flex: 1 1 40%;
+      min-height: 44px;
+      border-top: 1px solid var(--part-line);
+      border-radius: 0;
+    }
+  }
+}

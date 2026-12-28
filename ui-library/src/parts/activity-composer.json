@@ -1,0 +1,21 @@
+{
+  "id": "activity-composer",
+  "name": "Activity composer",
+  "line": "Logs a note, call, meeting, email or task.",
+  "use": "People write down what happened with a customer.",
+  "avoid": "The team only comments. Use comments.",
+  "instead": ["comments", "reply-box"],
+  "rules": [
+    "Each kind keeps its own text.",
+    "A day can be typed in words, and the box says what it understood.",
+    "The button says why it is off.",
+    "With `recipients`, an email says to whom and to how many before the press."
+  ],
+  "needs": [
+    "log a call",
+    "crm add note meeting task",
+    "record a meeting",
+    "activity form",
+    "write to the timeline"
+  ]
+}

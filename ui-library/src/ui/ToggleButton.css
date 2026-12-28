@@ -1,0 +1,33 @@
+button.part-box.part-toggle-button {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 32px;
+  margin: 0;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--part-radius-control);
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--part-rim);
+  color: var(--part-mute);
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform var(--part-fast) var(--part-ease);
+
+  &[data-pressed] {
+    background: var(--part-soft);
+    box-shadow: inset 0 0 0 1.5px var(--part-accent-line);
+    color: var(--part-ink);
+  }
+  &:active {
+    transform: scale(0.97);
+  }
+  &:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+  @media (pointer: coarse) {
+    min-height: 44px;
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "id": "people-screen",
+  "name": "People screen",
+  "line": "Who is in the workspace, and what they may do.",
+  "use": "An owner invites people and changes their roles.",
+  "avoid": "It is one setting among others. Put the permission table on the settings screen.",
+  "instead": ["permission-table", "invite-people", "settings-screen"],
+  "rules": [
+    "Inviting comes first, because it is done most.",
+    "Agents stand in the same list as people.",
+    "The last owner cannot leave.",
+    "Search shows from eight people on."
+  ],
+  "needs": [
+    "team members page",
+    "manage team members, users and roles",
+    "invite users and pending invitations",
+    "seats"
+  ]
+}

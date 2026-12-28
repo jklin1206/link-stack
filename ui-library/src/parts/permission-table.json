@@ -1,0 +1,14 @@
+{
+  "id": "permission-table",
+  "name": "Permission table",
+  "line": "Who can do what, agents too.",
+  "use": "People manage who has access.",
+  "avoid": "One person is invited. Use invite people.",
+  "instead": ["invite-people", "settings-screen"],
+  "rules": [
+    "A role is one press to change.",
+    "What cannot change says why.",
+    "Agents have a role like people."
+  ],
+  "needs": ["manage users and roles", "access control", "member list", "change someone's rights"]
+}

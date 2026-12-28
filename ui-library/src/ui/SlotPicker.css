@@ -1,0 +1,101 @@
+.part-box.part-slot-picker {
+  container-type: inline-size;
+  display: grid;
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+
+  & .part-times {
+    display: grid;
+    gap: 16px;
+  }
+  & h3 {
+    padding-bottom: 8px;
+    font-size: 14px;
+  }
+  & .part-times section > div,
+  & .part-loading {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+    gap: 8px;
+  }
+  & .part-times button {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    min-height: 44px;
+    padding: 4px 8px;
+    border-radius: var(--part-radius-control);
+    background: var(--part-face);
+    box-shadow: inset 0 0 0 1px var(--part-rim);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    transition:
+      background-color var(--part-fast),
+      transform var(--part-release) var(--part-ease);
+  }
+  & .part-times button:active:not([aria-disabled]) {
+    transform: scale(0.97);
+    transition-duration: var(--part-press);
+  }
+  & .part-times button strong {
+    font-weight: 500;
+  }
+  & .part-times button span {
+    color: var(--part-mute);
+    font-size: 12px;
+    line-height: 16px;
+  }
+  @media (hover: hover) {
+    & .part-times button:not([aria-disabled], [aria-pressed='true']):hover {
+      background: var(--part-soft);
+    }
+  }
+  & .part-times [aria-pressed='true'] {
+    background: var(--part-accent);
+    box-shadow: none;
+    transition-property: transform;
+    color: var(--part-on-accent);
+  }
+  & .part-times [aria-pressed='true'] span {
+    color: inherit;
+  }
+  & .part-times [aria-disabled] {
+    background: var(--part-fill);
+    box-shadow: none;
+    cursor: default;
+  }
+  & .part-times [aria-disabled] strong {
+    color: var(--part-mute);
+    text-decoration: line-through;
+  }
+  & .part-loading span {
+    height: 44px;
+    border-radius: var(--part-radius-control);
+    background: var(--part-soft);
+    animation: part-slot-wait 1.2s ease-in-out infinite alternate;
+  }
+  & > .part-problem {
+    padding: 8px 12px;
+    border-radius: var(--part-radius-control);
+    background: var(--part-bad);
+    color: var(--part-bad-ink);
+  }
+  & > .part-hint {
+    color: var(--part-mute);
+    font-size: 13px;
+  }
+  & > .part-field {
+    max-width: 240px;
+  }
+}
+@keyframes part-slot-wait {
+  to {
+    opacity: 0.45;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .part-slot-picker .part-loading span {
+    animation: none;
+  }
+}

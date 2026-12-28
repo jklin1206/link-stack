@@ -1,0 +1,104 @@
+.part-panel.part-compare {
+  overflow: hidden;
+
+  & .part-scroll {
+    overflow-x: auto;
+    outline-offset: -2px;
+  }
+  & table {
+    width: 100%;
+    font-variant-numeric: tabular-nums;
+  }
+  & :is(th, td) {
+    height: 48px;
+    padding: 0 16px;
+    white-space: nowrap;
+  }
+  & :is(th, td):first-child {
+    position: sticky;
+    z-index: 1;
+    left: 0;
+    padding-left: var(--part-pad);
+    background: var(--part-face);
+  }
+  & [data-left] :is(th, td):first-child::after {
+    content: '';
+    position: absolute;
+    inset: 0 -8px 0 auto;
+    width: 8px;
+    background: linear-gradient(90deg, #1b20331f, transparent);
+    pointer-events: none;
+  }
+  &[data-right]::after {
+    content: '';
+    position: absolute;
+    z-index: 2;
+    inset: 0 0 0 auto;
+    width: 32px;
+    border-radius: 0 var(--part-radius) var(--part-radius) 0;
+    background: linear-gradient(90deg, transparent, var(--part-face));
+    pointer-events: none;
+  }
+  & > ul {
+    display: none;
+  }
+  & tbody :is(th, td) {
+    border-top: 1px solid var(--part-line);
+  }
+  & tbody th {
+    color: var(--part-mute);
+    font-weight: 400;
+  }
+  & thead th {
+    height: 52px;
+  }
+  & thead .part-tag {
+    margin-left: 4px;
+  }
+  & [data-best] {
+    font-weight: 600;
+  }
+  & tbody tr:last-child td {
+    height: 56px;
+  }
+  /* One block for each choice: its name and the fact that decides, then the others. */
+  @container (max-width: 519px) {
+    & .part-scroll {
+      display: none;
+    }
+    & > ul {
+      display: block;
+    }
+    & li {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 12px;
+      justify-content: space-between;
+      padding: 16px var(--part-pad);
+      font-variant-numeric: tabular-nums;
+    }
+    & li + li {
+      border-top: 1px solid var(--part-line);
+    }
+    & li strong {
+      font-weight: 600;
+    }
+    & small {
+      color: var(--part-mute);
+      font-size: 13px;
+      font-weight: 400;
+    }
+    & p {
+      display: flex;
+      flex-wrap: wrap;
+      flex-basis: 100%;
+      gap: 0 12px;
+    }
+    & li > div {
+      display: grid;
+      flex-basis: 100%;
+      gap: 4px;
+      margin-top: 8px;
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "booking-card",
+  "name": "Booking card",
+  "line": "A visit with its date, facts and actions.",
+  "use": "You list what is coming and what was, for a client or a team.",
+  "avoid": "You plan the day by time. Use the day calendar.",
+  "instead": ["activity-feed", "day-calendar", "description-list"],
+  "rules": ["The date stands first.", "A past or cancelled visit reads quieter."],
+  "needs": [
+    "upcoming appointment card",
+    "my bookings list",
+    "past visits of a client",
+    "reservation with cancel and change",
+    "next visit summary"
+  ]
+}

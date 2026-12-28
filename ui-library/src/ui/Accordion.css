@@ -1,0 +1,39 @@
+.part-panel.part-accordion {
+  overflow: hidden;
+
+  & .part-fold + .part-fold {
+    border-top: 1px solid var(--part-line);
+  }
+  & button {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 48px;
+    padding: 0 var(--part-pad);
+    outline-offset: -2px;
+    border-radius: var(--part-radius);
+    font-weight: 500;
+  }
+  & .part-icon {
+    color: var(--part-mute);
+    transition: transform 0.18s var(--part-ease);
+  }
+  & [data-panel-open] .part-icon {
+    transform: rotate(180deg);
+  }
+  & .part-fold-panel {
+    height: var(--accordion-panel-height);
+    overflow: hidden;
+    color: var(--part-mute);
+    transition: height 0.2s var(--part-ease);
+  }
+  & .part-fold-panel:is([data-starting-style], [data-ending-style]) {
+    height: 0;
+  }
+  & .part-fold-panel > div {
+    padding: 0 var(--part-pad) 20px;
+    text-wrap: pretty;
+  }
+}

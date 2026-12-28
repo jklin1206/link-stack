@@ -1,0 +1,13 @@
+{
+  "id": "schedule",
+  "name": "Schedule",
+  "line": "When something repeats, in one sentence.",
+  "use": "A job runs by itself each day, week or month.",
+  "avoid": "It runs once. Use a date and a time.",
+  "instead": ["day-picker", "time-field"],
+  "rules": [
+    "The sentence under it says when, in plain words.",
+    "Save waits until something changed."
+  ],
+  "needs": ["run a report every monday", "recurring job", "repeat weekly at a time", "cron"]
+}

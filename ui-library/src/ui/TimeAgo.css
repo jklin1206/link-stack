@@ -1,0 +1,10 @@
+.part-box.part-time-ago {
+  display: inline;
+
+  & button {
+    color: inherit;
+    font: inherit;
+    text-decoration: underline dotted var(--part-edge);
+    text-underline-offset: 3px;
+  }
+}

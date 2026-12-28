@@ -1,0 +1,16 @@
+{
+  "id": "help-article",
+  "name": "Help article",
+  "line": "A readable article with contents, a rating, related articles and contact.",
+  "use": "A person reads one answer.",
+  "avoid": "It is a file a person reviews. Use the document view.",
+  "instead": ["document-view", "help-screen"],
+  "rules": ["The list of contents comes from the headings.", "A \"No\" asks what was missing."],
+  "needs": [
+    "knowledge base article",
+    "docs page with table of contents",
+    "was this helpful",
+    "support article",
+    "documentation reading page"
+  ]
+}

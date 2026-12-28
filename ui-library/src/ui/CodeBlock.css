@@ -1,0 +1,24 @@
+.part-panel.part-code-block {
+  overflow: hidden;
+
+  & .part-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 8px 6px var(--part-pad);
+    border-bottom: 1px solid var(--part-line);
+    color: var(--part-mute);
+    font-size: 13px;
+  }
+  & pre {
+    max-height: 340px;
+    padding: 16px var(--part-pad);
+    overflow: auto;
+    outline-offset: -2px;
+    font:
+      13px/1.6 part-monospace,
+      Menlo,
+      monospace;
+    tab-size: 2;
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "id": "top-bar",
+  "name": "Top bar",
+  "line": "The name of the page and its one main action.",
+  "use": "Every page needs a title and a place for its action.",
+  "avoid": "The app has many places. Add a side menu.",
+  "instead": ["side-menu", "record-header"],
+  "rules": [
+    "One main button at most.",
+    "The title stays on one line. On a phone it may take two, and the buttons go under it when there is no room."
+  ],
+  "needs": ["page header with a title and a button", "app header", "navigation bar"]
+}

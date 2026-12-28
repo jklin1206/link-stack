@@ -1,0 +1,22 @@
+{
+  "id": "swap",
+  "name": "Swap",
+  "line": "One place at a time, changed in one short step.",
+  "use": "A part of the screen shows another record or view, such as the detail beside a list.",
+  "avoid": "Both must stay in view. Use the split view or a drawer.",
+  "instead": ["split-view", "tabs", "drawer"],
+  "rules": [
+    "What was there stays, and takes no press, until the new place is `ready`. A wait of 300 ms shows a line at the top.",
+    "Narrow, `forward` slides in from the right and `back` from the left. Wide, it only fades.",
+    "Each place keeps its scroll spot. The focus goes to the new title.",
+    "By keyboard and with reduced motion the change is instant.",
+    "A new press never waits for the one before. The last one wins."
+  ],
+  "needs": [
+    "change views without a blank flash",
+    "keep the old page while the next one loads",
+    "go back to the same scroll spot",
+    "page transition inside a panel",
+    "show one detail after another"
+  ]
+}

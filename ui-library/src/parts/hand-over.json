@@ -1,0 +1,18 @@
+{
+  "id": "hand-over",
+  "name": "Hand over",
+  "line": "From a sentence to a plan to work that runs.",
+  "use": "People give the agent a job with more than one step.",
+  "avoid": "It is one small action. Use the message box.",
+  "instead": ["plan", "run", "chat-screen"],
+  "rules": [
+    "The plan comes before the work, and people can change it.",
+    "The words of the person stay in view.",
+    "It can be stopped at any time."
+  ],
+  "needs": [
+    "give the agent a task and see its plan",
+    "delegate work to an agent",
+    "describe a job and start it"
+  ]
+}

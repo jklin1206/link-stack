@@ -1,0 +1,48 @@
+ul.part-panel.part-people {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  & li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 12px;
+    align-items: center;
+    min-height: 60px;
+    padding: 8px var(--part-pad);
+  }
+  & li + li {
+    border-top: 1px solid var(--part-line);
+  }
+  & li > .part-avatar + span {
+    display: grid;
+    flex: 1;
+    min-width: 0;
+  }
+  & li > .part-avatar + span > * {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  & strong {
+    font-weight: 500;
+  }
+  & strong + span,
+  & .part-locked {
+    color: var(--part-mute);
+  }
+  & .part-locked {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    padding-right: 4px;
+  }
+  & .part-locked .part-icon {
+    width: 14px;
+  }
+  & .part-problem {
+    flex: 1 0 100%;
+    padding-left: 48px;
+    color: var(--part-bad-ink);
+  }
+}

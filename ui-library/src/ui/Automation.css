@@ -1,0 +1,43 @@
+.part-panel.part-automation {
+  & > div:not(.part-end) {
+    display: grid;
+    gap: 12px;
+    padding: 16px var(--part-pad);
+    border-bottom: 1px solid var(--part-line);
+  }
+  & h3 {
+    color: var(--part-mute);
+    font-weight: 500;
+  }
+  & ol {
+    display: grid;
+    gap: 8px;
+  }
+  & ol:empty {
+    display: none;
+  }
+  & ol > li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 12px;
+    align-items: center;
+  }
+  & .part-more {
+    justify-self: start;
+    min-height: 32px;
+    padding: 0 12px;
+    border-radius: var(--part-radius-control);
+    background: var(--part-soft);
+    font-weight: 500;
+  }
+  @container (max-width: 479px) {
+    & ol > li {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 8px;
+      padding-bottom: 12px;
+    }
+    & ol > li > .part-check {
+      grid-row: 2;
+    }
+  }
+}

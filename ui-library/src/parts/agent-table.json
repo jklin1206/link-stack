@@ -1,0 +1,20 @@
+{
+  "id": "agent-table",
+  "name": "Agent table",
+  "line": "A table that the agent filled in, cell by cell.",
+  "use": "The agent completes or corrects rows of data.",
+  "avoid": "One record changes. Use changes.",
+  "instead": ["changes", "table", "agent-field"],
+  "rules": [
+    "Its cells have a color until the person keeps them.",
+    "The old value stays beside the new one.",
+    "Each cell can go back alone.",
+    "The reason opens with a press, also with the keyboard."
+  ],
+  "needs": [
+    "ai fills in missing values in a table",
+    "spreadsheet edited by an agent",
+    "enrich rows",
+    "review generated cells"
+  ]
+}

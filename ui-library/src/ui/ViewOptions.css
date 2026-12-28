@@ -1,0 +1,26 @@
+.part-box.part-view-options {
+  display: grid;
+  gap: 12px;
+  min-width: 220px;
+
+  & [aria-label='Columns'] {
+    display: grid;
+    gap: 4px;
+  }
+  & .part-check {
+    min-height: 32px;
+    align-items: center;
+  }
+  & .part-reset {
+    justify-self: start;
+    min-height: 28px;
+    color: var(--part-mute);
+    font-weight: 500;
+  }
+  @media (pointer: coarse) {
+    & .part-check,
+    & .part-reset {
+      min-height: 44px;
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "id": "audit-log",
+  "name": "Audit log",
+  "line": "Who did what, when and from where, with filters, one entry opened with before and after, and export.",
+  "use": "An admin checks what happened.",
+  "avoid": "People follow work on one record. Use an activity feed.",
+  "instead": ["activity-feed", "table-screen"],
+  "rules": [
+    "Entries are grouped by day.",
+    "Export takes what the filters show.",
+    "An entry opens with the value before and after."
+  ],
+  "needs": [
+    "activity history for admins",
+    "who changed this",
+    "security log",
+    "audit trail with export",
+    "change history with before and after"
+  ]
+}

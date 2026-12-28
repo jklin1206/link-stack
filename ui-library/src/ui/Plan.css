@@ -1,0 +1,33 @@
+.part-panel.part-plan {
+  & .part-top {
+    min-height: 60px;
+    padding-block: 12px 8px;
+  }
+  & ol {
+    padding: 0 12px 0 var(--part-pad);
+  }
+  & li {
+    display: grid;
+    grid-template-columns: 22px minmax(0, 1fr) auto;
+    gap: 12px;
+    align-items: center;
+    min-height: 40px;
+  }
+  & .part-mark {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--part-soft);
+    font-size: 12px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+  & .part-inline-edit {
+    display: grid;
+  }
+  & .part-inline-edit button > span {
+    white-space: normal;
+  }
+}

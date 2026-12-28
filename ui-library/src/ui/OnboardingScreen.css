@@ -1,0 +1,68 @@
+.part-box.part-onboarding {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100dvh;
+  max-height: 100%;
+  overflow-y: auto;
+  background: var(--part-page);
+
+  & .part-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px clamp(16px, 4vw, 32px);
+  }
+  & .part-brand {
+    font-size: 16px;
+    font-weight: 600;
+    white-space: nowrap;
+    letter-spacing: -0.02em;
+  }
+  & .part-steps {
+    flex: 1 1 200px;
+    max-width: 520px;
+    min-width: 0;
+  }
+  & form {
+    width: min(480px, calc(100% - 32px));
+    margin: clamp(24px, 9vh, 96px) auto 48px;
+    animation: part-appear 0.2s;
+  }
+  & h1 {
+    font-size: 28px;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+  & form > p {
+    margin-top: 8px;
+    color: var(--part-mute);
+    font-size: 16px;
+    text-wrap: pretty;
+  }
+  & .part-body {
+    display: grid;
+    gap: 16px;
+    margin: 24px 0;
+  }
+  & .part-foot {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  & .part-foot > [role] {
+    flex: 1;
+    color: var(--part-mute);
+  }
+  & .part-foot .part-problem {
+    color: var(--part-bad-ink);
+  }
+}
+@keyframes part-appear {
+  from {
+    opacity: 0;
+  }
+}

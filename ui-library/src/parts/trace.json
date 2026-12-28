@@ -1,0 +1,19 @@
+{
+  "id": "trace",
+  "name": "Trace",
+  "line": "What the agent did, folded into one line.",
+  "use": "An answer took steps that people may want to check.",
+  "avoid": "The steps run now, and people wait. Use the run.",
+  "instead": ["run", "thinking", "timeline"],
+  "rules": [
+    "One line, until a person opens it.",
+    "Each step says what it did, not which tool.",
+    "A step opens to show what it saw."
+  ],
+  "needs": [
+    "show tool calls",
+    "reasoning steps of the ai",
+    "how did the agent get here",
+    "collapsible agent steps"
+  ]
+}

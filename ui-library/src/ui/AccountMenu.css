@@ -1,0 +1,47 @@
+button.part-box.part-account {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  margin: 0;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: var(--part-radius-control);
+  background: none;
+  cursor: pointer;
+
+  & > span:not(.part-avatar) {
+    flex: 1;
+    display: grid;
+    min-width: 0;
+  }
+  & strong,
+  & strong + span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  & strong {
+    font-weight: 500;
+  }
+  & strong + span {
+    color: var(--part-mute);
+    font-size: 13px;
+  }
+  & > .part-icon {
+    color: var(--part-mute);
+  }
+  &[data-popup-open] {
+    background: var(--part-soft);
+  }
+  @media (hover: hover) {
+    &:hover {
+      background: var(--part-soft);
+    }
+  }
+}
+button.part-box.part-account:active:not(:disabled) {
+  background: var(--part-pressed);
+}

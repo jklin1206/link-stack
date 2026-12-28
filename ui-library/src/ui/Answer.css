@@ -1,0 +1,78 @@
+.part-answer {
+  padding: calc(var(--part-pad) + 4px);
+  font-size: 16px;
+  line-height: 1.65;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
+.part-answer p + p {
+  margin-top: 12px;
+}
+:is(.part-answer, .part-markdown) .part-source > button {
+  max-width: 100%;
+  margin: 0;
+  padding: 0 8px;
+  border: 0;
+  border-radius: var(--part-radius-tag);
+  overflow: hidden;
+  background: var(--part-soft);
+  color: inherit;
+  font: 400 12px/1.7 var(--part-font);
+  letter-spacing: inherit;
+  text-overflow: ellipsis;
+  vertical-align: middle;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform var(--part-fast) var(--part-ease);
+}
+:is(.part-answer, .part-markdown) .part-source > button:active {
+  transform: scale(0.97);
+}
+:is(.part-answer, .part-markdown) .part-card {
+  position: absolute;
+  z-index: 3;
+  display: grid;
+  width: max-content;
+  max-width: min(320px, calc(100% - 16px));
+  padding: 8px 12px;
+  border-radius: var(--part-radius-control);
+  background: var(--part-ink);
+  color: var(--part-face);
+  font-size: 13px;
+  line-height: 1.45;
+  visibility: hidden;
+  opacity: 0;
+  transform: scale(0.96);
+  transition:
+    opacity var(--part-fast),
+    transform var(--part-fast) var(--part-ease),
+    visibility var(--part-fast);
+}
+:is(.part-answer, .part-markdown) .part-card[data-open] {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+}
+:is(.part-answer, .part-markdown) .part-card a {
+  margin-top: 4px;
+  color: inherit;
+  font-weight: 500;
+  text-underline-offset: 3px;
+}
+:is(.part-answer, .part-markdown) .part-card :focus-visible {
+  outline-color: var(--part-face);
+}
+.part-answer .part-writing {
+  color: var(--part-mute);
+  animation: part-breathe 1.4s ease-in-out infinite alternate;
+}
+@media (prefers-reduced-motion: reduce) {
+  .part-answer .part-writing {
+    animation: none;
+  }
+}
+@keyframes part-breathe {
+  to {
+    opacity: 0.45;
+  }
+}

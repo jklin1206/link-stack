@@ -1,6 +1,6 @@
 ---
 name: deslop
-description: Remove AI-generated code slop, and every code comment, from the current branch's diff against main. Use when the user says "deslop" or "no comments", or asks to clean up AI-written code before a PR.
+description: "Trigger this if the user says 'deslop' or 'no comments'."
 category: Engineering
 ---
 

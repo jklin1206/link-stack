@@ -1,0 +1,14 @@
+{
+  "id": "search-field",
+  "name": "Search field",
+  "line": "Narrows what is on the page as people type.",
+  "use": "A list is too long to scan.",
+  "avoid": "It must search the whole app. Use the command palette.",
+  "instead": ["command-palette", "combobox"],
+  "rules": [
+    "It filters on each letter, without a button.",
+    "Escape clears it.",
+    "The placeholder says what it searches."
+  ],
+  "needs": ["search a list", "filter rows by text", "find an order by name"]
+}

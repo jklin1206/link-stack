@@ -1,0 +1,49 @@
+.part-field .part-input.part-tags {
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px 6px;
+
+  & input {
+    min-width: 90px;
+    min-height: 28px;
+    padding: 0 6px;
+  }
+}
+.part-box .part-chip {
+  display: inline-flex;
+  gap: 2px;
+  align-items: center;
+  min-width: 0;
+  min-height: 28px;
+  padding-left: 8px;
+  border-radius: calc(var(--part-radius-control) - 4px);
+  background: var(--part-soft);
+  font-weight: 500;
+  overflow-wrap: break-word;
+
+  & button {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 28px;
+    border-radius: inherit;
+    color: var(--part-mute);
+  }
+  & .part-icon {
+    width: 13px;
+    height: 13px;
+  }
+  @media (hover: hover) {
+    & button:hover {
+      color: var(--part-ink);
+    }
+  }
+}
+
+.part-field .part-tags .part-clear {
+  margin-left: auto;
+  padding: 4px 6px;
+  color: var(--part-mute);
+  font-size: 13px;
+  font-weight: 500;
+}

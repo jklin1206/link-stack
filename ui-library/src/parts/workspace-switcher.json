@@ -1,0 +1,20 @@
+{
+  "id": "workspace-switcher",
+  "name": "Workspace switcher",
+  "line": "The head of the side menu: mark, name and plan, with the other workspaces, search and create.",
+  "use": "A person belongs to several workspaces.",
+  "avoid": "There is one workspace. Give the side menu a title.",
+  "instead": ["side-menu", "account-menu"],
+  "rules": [
+    "Goes in the `head` of the side menu.",
+    "Search shows from seven.",
+    "Arrow keys walk the list."
+  ],
+  "needs": [
+    "switch organization",
+    "team switcher",
+    "workspace menu in the sidebar",
+    "change company account",
+    "create a new workspace"
+  ]
+}

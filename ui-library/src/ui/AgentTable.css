@@ -1,0 +1,65 @@
+.part-panel.part-agent-table {
+  overflow: hidden;
+
+  & .part-scroll {
+    overflow-x: auto;
+    outline-offset: -2px;
+  }
+  & table {
+    width: 100%;
+    font-variant-numeric: tabular-nums;
+  }
+  & :is(th, td) {
+    height: 44px;
+    padding: 0 16px;
+    border-bottom: 1px solid var(--part-line);
+    white-space: nowrap;
+  }
+  & :is(th, td):first-child {
+    padding-left: var(--part-pad);
+  }
+  & th {
+    color: var(--part-mute);
+    font-size: 13px;
+    font-weight: 500;
+  }
+  & [data-number] {
+    text-align: right;
+  }
+  & [data-edit] {
+    background: color-mix(in srgb, var(--part-busy) 65%, transparent);
+  }
+  & [data-edit] > span {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    font-weight: 500;
+  }
+  & del {
+    color: var(--part-mute);
+    font-weight: 400;
+  }
+  & .part-why {
+    text-decoration: underline dotted;
+    text-decoration-color: var(--part-mute);
+    text-underline-offset: 4px;
+  }
+  & .part-back {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    margin-right: -8px;
+    border-radius: var(--part-radius-key);
+    color: var(--part-mute);
+  }
+  & .part-back .part-icon {
+    width: 14px;
+  }
+  @media (hover: hover) {
+    & .part-back:hover {
+      background: var(--part-face);
+      color: var(--part-ink);
+    }
+  }
+}

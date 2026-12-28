@@ -1,0 +1,14 @@
+.part-box.part-bulk.part-save-bar {
+  & > :first-child {
+    margin-right: 8px;
+    white-space: normal;
+  }
+  & > .part-problem {
+    flex: 0 1 auto;
+    text-align: left;
+  }
+}
+/* What gets the focus is scrolled into view above the bar, not under it. */
+:has(> .part-save-bar) :is(input, textarea, button, [tabindex]) {
+  scroll-margin-bottom: 96px;
+}

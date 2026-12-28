@@ -1,0 +1,13 @@
+{
+  "id": "avatar-group",
+  "name": "Avatar group",
+  "line": "A few people in a small space.",
+  "use": "It matters that several people are on it.",
+  "avoid": "Each one matters. Use a list.",
+  "instead": ["avatar", "permission-table"],
+  "rules": [
+    "It shows a few and counts the rest.",
+    "The names show on hover, and to screen readers."
+  ],
+  "needs": ["who is on this", "list of members as faces", "assignees"]
+}

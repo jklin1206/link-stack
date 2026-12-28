@@ -1,0 +1,122 @@
+.part-box.part-app {
+  container-type: inline-size;
+  width: 100%;
+  height: 100dvh;
+  max-height: 100%;
+  min-height: 0;
+  /* Nothing in it, not even a hidden word, makes the page around it longer. */
+  position: relative;
+  overflow: clip;
+  background: var(--part-page);
+
+  & .part-app-grid {
+    display: grid;
+    grid-template: minmax(0, 1fr) / 232px minmax(0, 1fr);
+    height: 100%;
+  }
+  & .part-app-grid[data-aside] {
+    grid-template-columns: 232px minmax(0, 1fr) minmax(300px, 32%);
+  }
+  & .part-app-menu {
+    min-height: 0;
+    background: var(--part-side);
+  }
+  & .part-app-bar,
+  & .part-app-tabs {
+    display: none;
+  }
+  & :where(.part-app-grid) > main {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+    min-height: 0;
+    padding: 20px 32px max(32px, env(safe-area-inset-bottom));
+    overflow-y: auto;
+    /* Heads that stick reach the top of the page, over its padding. */
+    --part-stick: -20px;
+  }
+  & :where(.part-app-grid) > main > * {
+    flex: none;
+  }
+  & :where(.part-app-grid) > aside {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    padding: 20px;
+    border-left: 1px solid var(--part-line);
+  }
+  /* A drawer beside the page covers its end, so the page ends where the drawer starts. */
+  @container (min-width: 700px) {
+    :root:has(.part-drawer[data-beside]:not([data-ending-style])) & :where(.part-app-grid) > main {
+      width: calc(100% - 360px);
+    }
+  }
+  /* Beside a drawer there is no room for the side menu, so it goes behind its button. */
+  @container (min-width: 900px) and (max-width: 1099px) {
+    :root:has(.part-drawer[data-beside]:not([data-ending-style])) & .part-app-grid {
+      grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+    }
+    :root:has(.part-drawer[data-beside]:not([data-ending-style])) & .part-app-menu {
+      display: none;
+    }
+    :root:has(.part-drawer[data-beside]:not([data-ending-style])) & .part-app-bar {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      min-height: 52px;
+      padding: 0 12px;
+      border-bottom: 1px solid var(--part-line);
+    }
+  }
+  @container (max-width: 899px) {
+    &[data-tabs] .part-app-grid,
+    &[data-tabs] .part-app-grid[data-aside] {
+      grid-template-rows: auto minmax(0, 1fr) auto;
+    }
+    & .part-app-tabs {
+      display: block;
+    }
+    &[data-tabs] .part-app-bar {
+      padding-inline: 16px;
+    }
+    /* The bar at the bottom already leaves that room. */
+    &[data-tabs] :where(.part-app-grid) > main {
+      padding-bottom: 16px;
+    }
+    & .part-app-grid,
+    & .part-app-grid[data-aside] {
+      grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+    }
+    & [data-aside=''] > aside,
+    & [data-aside='shown'] > main {
+      display: none;
+    }
+    & .part-app-bar strong {
+      flex: 1;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    & .part-app-menu {
+      display: none;
+    }
+    & .part-app-bar {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      min-height: 52px;
+      padding: env(safe-area-inset-top) max(12px, env(safe-area-inset-right)) 0
+        max(12px, env(safe-area-inset-left));
+      border-bottom: 1px solid var(--part-line);
+    }
+    & :where(.part-app-grid) > main {
+      padding: 16px 16px max(16px, env(safe-area-inset-bottom));
+      --part-stick: -16px;
+    }
+    & :where(.part-app-grid) > aside {
+      border-left: 0;
+    }
+  }
+}

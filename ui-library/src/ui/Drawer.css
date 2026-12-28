@@ -1,0 +1,87 @@
+.part-drawer-view {
+  position: fixed;
+  z-index: 51;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.part-box.part-drawer {
+  position: absolute;
+  inset: 10px 10px 10px auto;
+  display: flex;
+  flex-direction: column;
+  width: min(420px, calc(100vw - 20px));
+  border-radius: calc(var(--part-radius) + 2px);
+  outline: 0;
+  overflow: hidden;
+  background: var(--part-face);
+  box-shadow: var(--part-shadow);
+  pointer-events: auto;
+  transform: translate(var(--drawer-swipe-movement-x, 0), var(--drawer-swipe-movement-y, 0));
+  transition: transform 0.26s var(--part-ease);
+
+  &[data-beside] {
+    width: min(360px, calc(100vw - 20px));
+  }
+  &[data-side='bottom'] {
+    inset: auto 10px calc(max(10px, env(safe-area-inset-bottom)) + var(--part-keyboard-inset, 0px));
+    width: auto;
+    max-height: min(85dvh, calc(100dvh - var(--part-keyboard-inset, 0px) - 20px));
+  }
+  &[data-swiping] {
+    transition: none;
+  }
+  &:is([data-starting-style], [data-ending-style]) {
+    transform: translateX(calc(100% + 20px));
+  }
+  &[data-side='bottom']:is([data-starting-style], [data-ending-style]) {
+    transform: translateY(calc(100% + 20px));
+  }
+  /* A fast swipe ends fast. */
+  &[data-ending-style] {
+    transition-duration: calc(0.08s + var(--drawer-swipe-strength, 1) * 0.12s);
+  }
+  & .part-head {
+    display: flex;
+    align-items: center;
+    padding: 16px 16px 12px 24px;
+  }
+  & .part-head > span {
+    margin-right: 4px;
+    color: var(--part-mute);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  & h2 {
+    flex: 1;
+    min-width: 0;
+    font-size: 20px;
+    letter-spacing: -0.012em;
+  }
+  & .part-body {
+    flex: 1;
+    padding: 6px 24px 24px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  & .part-foot {
+    display: flex;
+    gap: 8px;
+    justify-content: end;
+    padding: 16px 24px;
+    border-top: 1px solid var(--part-line);
+  }
+}
+/* Also when the app mounts it already open. */
+@starting-style {
+  .part-box.part-drawer {
+    transform: translateX(calc(100% + 20px));
+  }
+  .part-box.part-drawer[data-side='bottom'] {
+    transform: translateY(calc(100% + 20px));
+  }
+  .part-veil {
+    opacity: 0;
+  }
+}

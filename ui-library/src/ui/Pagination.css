@@ -1,0 +1,26 @@
+.part-box.part-pagination {
+  display: flex;
+  gap: 0 4px;
+  align-items: center;
+  justify-content: end;
+
+  & > button:first-child:not(.part-icon-button) {
+    min-height: 32px;
+    margin-right: auto;
+    padding-right: 12px;
+    color: var(--part-mute);
+  }
+  & > span {
+    margin-right: 8px;
+    color: var(--part-mute);
+    font-variant-numeric: tabular-nums;
+  }
+  @media (pointer: coarse) {
+    & > button:first-child:not(.part-icon-button) {
+      min-height: 44px;
+    }
+  }
+}
+.part-box.part-pagination > button:first-child:not(.part-icon-button):active {
+  background: var(--part-pressed);
+}

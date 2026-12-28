@@ -1,0 +1,72 @@
+button.part-box.part-icon-button {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--part-radius-control);
+  background: none;
+  color: var(--part-mute);
+  cursor: pointer;
+  transition:
+    background var(--part-fast),
+    transform var(--part-fast) var(--part-ease);
+
+  &[data-word] > span {
+    display: none;
+  }
+  &[data-word=''] {
+    display: inline-flex;
+    gap: 8px;
+    justify-content: center;
+    width: auto;
+    padding: 0 12px;
+    font-weight: 500;
+
+    & > span {
+      display: inline;
+    }
+  }
+  @media (max-width: 599px) {
+    &[data-word='phone'] {
+      display: inline-flex;
+      gap: 8px;
+      justify-content: center;
+      width: auto;
+      padding: 0 12px;
+      font-weight: 500;
+
+      & > span {
+        display: inline;
+      }
+    }
+  }
+  &:is([data-popup-open], [aria-pressed='true']) {
+    background: var(--part-soft);
+    color: var(--part-ink);
+  }
+  &:active:not(:disabled, [aria-disabled='true']) {
+    transform: scale(0.94);
+  }
+  &:is(:disabled, [aria-disabled='true']) {
+    opacity: 0.35;
+    cursor: default;
+  }
+  @media (hover: hover) {
+    &:hover:not(:disabled, [aria-disabled='true']) {
+      background: var(--part-soft);
+      color: var(--part-ink);
+    }
+    &[data-danger]:hover:not(:disabled, [aria-disabled='true']) {
+      background: var(--part-bad);
+      color: var(--part-bad-ink);
+    }
+  }
+  @media (pointer: coarse) {
+    width: 44px;
+    height: 44px;
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "id": "plan",
+  "name": "Plan",
+  "line": "What the agent will do, before it does it.",
+  "use": "A job has more than one step, or costs something.",
+  "avoid": "It can be undone in one press. Do it, then show it.",
+  "instead": ["run", "hand-over", "approval"],
+  "rules": [
+    "People can change a step or leave it out.",
+    "It says what it will not do.",
+    "After Start, the run takes its place."
+  ],
+  "needs": [
+    "review the steps before the agent starts",
+    "edit an ai plan",
+    "task list the agent proposes"
+  ]
+}

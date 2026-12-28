@@ -1,0 +1,356 @@
+.part-box.part-thread {
+  container-type: inline-size;
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+
+  & .part-thread-scroll {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    outline-offset: -2px;
+  }
+  & .part-thread-scroll > div {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 16px 24px 20px;
+  }
+  & .part-thread-day {
+    align-self: center;
+    color: var(--part-mute);
+    font-size: 12px;
+    font-weight: 500;
+  }
+  & .part-thread-new {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    color: var(--part-bad-ink);
+    font-size: 12px;
+    font-weight: 600;
+  }
+  & .part-thread-new::before,
+  & .part-thread-new::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: color-mix(in srgb, var(--part-bad-ink) 30%, transparent);
+  }
+  & .part-thread-older {
+    align-self: center;
+    min-height: 32px;
+    padding: 0 12px;
+    border-radius: var(--part-radius-tag);
+    box-shadow: inset 0 0 0 1px var(--part-rim);
+    font-size: 13px;
+    font-weight: 500;
+  }
+  & .part-thread-event {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 8px;
+    justify-content: center;
+    padding: 0 32px;
+    color: var(--part-mute);
+    font-size: 13px;
+    text-align: center;
+  }
+  & time {
+    color: var(--part-mute);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  & .part-thread-message {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    min-width: 0;
+  }
+  & .part-thread-body {
+    display: grid;
+    justify-items: start;
+    min-width: 0;
+    max-width: min(560px, 88%);
+  }
+  & .part-thread-message header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 8px;
+    align-items: baseline;
+    min-height: 24px;
+    padding-bottom: 4px;
+    line-height: 24px;
+  }
+  & .part-thread-bubble {
+    display: grid;
+    gap: 12px;
+    min-width: 0;
+    max-width: 100%;
+    padding: 12px 16px;
+    border-radius: 16px;
+    border-top-left-radius: 4px;
+    background: var(--part-soft);
+    overflow-wrap: anywhere;
+    transition: opacity var(--part-fast);
+  }
+  & .part-thread-text {
+    white-space: pre-wrap;
+  }
+  & [data-side='team'] {
+    flex-direction: row-reverse;
+  }
+  & [data-side='team'] .part-thread-body {
+    justify-items: end;
+  }
+  & [data-side='team'] header {
+    justify-content: flex-end;
+  }
+  & [data-side='team'] .part-thread-bubble {
+    border-radius: 16px;
+    border-top-right-radius: 4px;
+    background: color-mix(in srgb, var(--part-focus) 10%, var(--part-face));
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--part-focus) 16%, transparent);
+  }
+  /* A note is not a message: the full width, its own color and a lock. */
+  & [data-side='note'] .part-thread-body {
+    flex: 1;
+    justify-items: stretch;
+    max-width: none;
+  }
+  & [data-side='note'] .part-thread-bubble {
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--part-you) 70%, var(--part-face));
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--part-you-ink) 18%, transparent);
+  }
+  & .part-thread-note {
+    display: inline-flex;
+    gap: 4px;
+    align-items: center;
+    color: var(--part-you-ink);
+    font-size: 12px;
+    font-weight: 600;
+  }
+  & .part-thread-note .part-icon {
+    width: 12px;
+    height: 12px;
+    align-self: center;
+  }
+  & [data-state='sending'] .part-thread-bubble {
+    opacity: 0.6;
+  }
+  & [data-state='failed'] .part-thread-bubble {
+    box-shadow: inset 0 0 0 1px var(--part-bad-ink);
+  }
+  & .part-thread-state {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    padding-top: 4px;
+    color: var(--part-mute);
+    font-size: 12px;
+  }
+  & .part-thread-state[data-bad] {
+    color: var(--part-bad-ink);
+  }
+  & .part-thread-state .part-icon {
+    width: 12px;
+    height: 12px;
+  }
+  & .part-thread-state i {
+    width: 8px;
+    height: 8px;
+    border: 1.5px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: part-turn 0.8s linear infinite;
+  }
+  & .part-thread-state button {
+    min-height: 24px;
+    padding: 0 6px;
+    border-radius: 6px;
+    color: var(--part-ink);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  & .part-thread-files {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-width: 0;
+  }
+  & .part-thread-files li {
+    min-width: 0;
+    max-width: 100%;
+  }
+  & .part-thread-file {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    min-width: 0;
+    padding: 8px 12px 8px 8px;
+    border-radius: 12px;
+    background: var(--part-face);
+    box-shadow: inset 0 0 0 1px var(--part-rim);
+  }
+  & .part-thread-file > span:nth-child(2) {
+    display: grid;
+    min-width: 0;
+  }
+  & .part-thread-file strong {
+    overflow: hidden;
+    font-size: 13px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  & .part-thread-file span span {
+    color: var(--part-mute);
+    font-size: 12px;
+  }
+  & .part-thread-file-mark {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: var(--part-soft);
+  }
+  & .part-thread-picture {
+    display: grid;
+    width: 200px;
+    max-width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--part-face);
+    box-shadow: inset 0 0 0 1px var(--part-rim);
+    cursor: zoom-in;
+  }
+  & .part-thread-picture img {
+    display: block;
+    width: 100%;
+    height: 128px;
+    object-fit: cover;
+  }
+  & .part-thread-picture span {
+    padding: 6px 12px;
+    overflow: hidden;
+    color: var(--part-mute);
+    font-size: 12px;
+    text-align: left;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  & .part-thread-end {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    min-height: 32px;
+    padding: 0 12px 0 8px;
+    border-radius: var(--part-radius-tag);
+    background: var(--part-face);
+    box-shadow: var(--part-shadow);
+    font-size: 13px;
+    font-weight: 500;
+    visibility: hidden;
+    opacity: 0;
+    transform: translate(-50%, 8px);
+    transition:
+      opacity 0.12s,
+      transform 0.12s var(--part-ease),
+      visibility 0.12s;
+  }
+  & .part-thread-end[data-shown] {
+    visibility: visible;
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  @container (max-width: 519px) {
+    & .part-thread-scroll > div {
+      padding: 12px 12px 16px;
+    }
+    & .part-thread-message {
+      gap: 8px;
+    }
+    & .part-thread-body {
+      max-width: calc(100% - 32px);
+    }
+    & [data-side='note'] .part-thread-body {
+      max-width: none;
+    }
+  }
+}
+.part-box.part-thread-view {
+  position: fixed;
+  z-index: 51;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  gap: 12px;
+  width: max-content;
+  min-width: min(320px, calc(100vw - 32px));
+  max-width: min(920px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 12px;
+  border-radius: 16px;
+  background: var(--part-face);
+  box-shadow: var(--part-shadow);
+  transform: translate(-50%, -50%);
+  transition:
+    opacity var(--part-fast),
+    transform var(--part-fast) var(--part-ease);
+
+  &:is([data-starting-style], [data-ending-style]) {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.97);
+  }
+  & header {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+  & h2 {
+    flex: 1;
+    min-width: 0;
+    padding-left: 4px;
+    overflow: hidden;
+    font-size: 14px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  & header a {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    font-weight: 500;
+  }
+  & > img {
+    display: block;
+    max-width: 100%;
+    max-height: calc(100dvh - 120px);
+    margin: 0 auto;
+    border-radius: 8px;
+    object-fit: contain;
+  }
+}
+@media (pointer: coarse) {
+  .part-box.part-thread .part-thread-older,
+  .part-box.part-thread .part-thread-end,
+  .part-box.part-thread .part-thread-state button {
+    min-height: 44px;
+  }
+}

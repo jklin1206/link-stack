@@ -1,0 +1,15 @@
+{
+  "id": "banner",
+  "name": "Banner",
+  "line": "One line about the whole app.",
+  "use": "It is true for every page, such as a trial that ends.",
+  "avoid": "It is about one thing. Use a notice there.",
+  "instead": ["notice"],
+  "rules": ["One at a time.", "One sentence and one link."],
+  "needs": [
+    "announcement at the top",
+    "maintenance message",
+    "you are in test mode",
+    "trial ends soon"
+  ]
+}

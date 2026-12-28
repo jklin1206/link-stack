@@ -1,0 +1,15 @@
+{
+  "id": "code-field",
+  "name": "Code field",
+  "line": "The short code from a message or an app.",
+  "use": "A person proves who they are with a one-time code.",
+  "avoid": "It is a password.",
+  "instead": ["password-field"],
+  "rules": ["A pasted code fills every box.", "It goes on by itself after the last digit."],
+  "needs": [
+    "one-time code",
+    "verification code from sms or email",
+    "two-factor authentication otp",
+    "six digit pin"
+  ]
+}

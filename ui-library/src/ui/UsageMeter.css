@@ -1,0 +1,43 @@
+.part-box.part-meter {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px 16px;
+  width: 100%;
+
+  & strong {
+    font-weight: 500;
+  }
+  & > span {
+    color: var(--part-mute);
+    font-variant-numeric: tabular-nums;
+  }
+  & .part-track {
+    grid-column: 1 / -1;
+    height: 8px;
+    border-radius: 4px;
+    overflow: hidden;
+    background: var(--part-line);
+  }
+  & .part-track div {
+    height: 100%;
+    border-radius: 4px;
+    background: var(--part-accent-line);
+  }
+  &[data-level='near'] .part-track div {
+    background: var(--part-you-ink);
+  }
+  &[data-level='full'] .part-track div {
+    background: var(--part-bad-ink);
+  }
+  & p {
+    grid-column: 1 / -1;
+    color: var(--part-mute);
+    font-size: 13px;
+  }
+  &[data-level='near'] p {
+    color: var(--part-you-ink);
+  }
+  &[data-level='full'] p {
+    color: var(--part-bad-ink);
+  }
+}

@@ -1,0 +1,68 @@
+.part-box.part-inline-edit {
+  display: inline-grid;
+  max-width: 100%;
+
+  & :is(button, input, .part-holds) {
+    min-height: 32px;
+    margin: 0 -8px;
+    padding: 0 8px;
+    border-radius: calc(var(--part-radius-control) - 4px);
+  }
+  & :is(input, .part-holds) {
+    grid-area: 1 / 1;
+  }
+  & .part-holds {
+    visibility: hidden;
+  }
+  & :is(button, .part-holds) {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    min-width: 0;
+    text-align: left;
+  }
+  & :is(button, .part-holds) > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  & [data-empty] {
+    color: var(--part-mute);
+  }
+  & :is(button, .part-holds) .part-icon {
+    width: 14px;
+    color: var(--part-mute);
+  }
+  & input {
+    field-sizing: content;
+    justify-self: stretch;
+    width: auto;
+    min-width: 120px;
+    max-width: calc(100% + 16px);
+    border: 0;
+    outline: 2px solid var(--part-accent-line);
+    outline-offset: 0;
+    background: var(--part-face);
+  }
+  & input[aria-busy='true'] {
+    opacity: 0.6;
+  }
+  & .part-problem {
+    color: var(--part-bad-ink);
+    font-size: 13px;
+  }
+  @media (hover: hover) {
+    & button .part-icon {
+      opacity: 0;
+    }
+    & button:is(:hover, :focus-visible) {
+      background: var(--part-soft);
+    }
+    & button:is(:hover, :focus-visible) .part-icon {
+      opacity: 1;
+    }
+  }
+}
+.part-box.part-inline-edit button:active:not(:disabled) {
+  background: var(--part-pressed);
+}

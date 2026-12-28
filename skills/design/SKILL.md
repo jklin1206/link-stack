@@ -1,6 +1,6 @@
 ---
 name: design
-description: "Everything that people see or do in an interface: design, build, change, fix or judge a screen, page, component or flow. Use before you answer or touch code when a UI is new or changes, when it looks dense, ugly, misaligned, too big or too small, feels clunky, slow or jumpy, or is hard to use on a phone, when the user asks where something should go, how it should show, for options or for how other apps do it, and for tables, charts, forms, dates, labels, loading and animation."
+description: "Trigger this if the user says 'design', 'prototype', 'UI' or 'options', or a screen is about to change."
 ---
 
 # Design
@@ -57,10 +57,10 @@ Done when every element traces to the list in 1.
 
 | Request | Show |
 | --- | --- |
-| A new screen or flow, or a change to the look or layout of more than one screen ("basic", "not elegant") | 2 to 4 directions of the 1 or 2 screens that show it most |
-| "3 options for this" | That number, or 3, of the one element |
+| A new screen or flow, or a change to the look or layout of more than one screen ("basic", "not elegant") | 4 directions, always, of the 1 or 2 screens that show it most |
+| Options for one element | 4, or the number the user named |
 
-Each is a clear choice on one axis: flow, layout, density, emphasis or tone, with a name of 2 or 3 words. Two that differ only in color are one. Build them as real code in the running app with real data, each at its own address, its code in one place. Show them with `show_versions`. For more than 4 of one element, use the picker in `~/.link-stack/skills/prototype/SKILL.md`.
+Each is a clear choice on one axis: flow, layout, density, emphasis or tone, with a name of 2 or 3 words. Two that differ only in color are one. Build them as real code in the running app with real data, each at its own address, its code in one place. Show them with `show_versions`. For versions of one element that the user flips through live, or when they say "prototype", follow [`prototype.md`](prototype.md).
 
 Done when the user picked. Delete the others and their addresses. What the user approved is now the rule for that app: write its differences and their reason in the app's `DESIGN.md`. When it fits every app, propose the line for the library's `DESIGN.md`.
 

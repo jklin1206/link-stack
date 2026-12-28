@@ -1,0 +1,15 @@
+.part-box.part-split-button {
+  display: inline-flex;
+  gap: 1px;
+
+  & button.part-button:first-child {
+    border-radius: var(--part-radius-control) 0 0 var(--part-radius-control);
+  }
+  & button.part-button:last-child {
+    padding: 0 8px;
+    border-radius: 0 var(--part-radius-control) var(--part-radius-control) 0;
+  }
+  & button.part-button:active {
+    transform: none;
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "id": "webhooks",
+  "name": "Webhooks",
+  "line": "Endpoints with their events and signing secret, and each delivery with its answer and a retry.",
+  "use": "A developer connects the app to another system.",
+  "avoid": "People connect a known service. Use a connection list.",
+  "instead": ["access-keys", "connection-list"],
+  "rules": [
+    "The secret shows one time.",
+    "A failed delivery says what came back and can be sent again.",
+    "Only https addresses."
+  ],
+  "needs": [
+    "webhook settings",
+    "api event delivery log",
+    "add an endpoint",
+    "retry a failed delivery",
+    "signing secret"
+  ]
+}

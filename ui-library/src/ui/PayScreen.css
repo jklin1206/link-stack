@@ -1,0 +1,178 @@
+.part-screen .part-pay {
+  display: grid;
+  grid-template-columns: minmax(320px, 400px) minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+
+  & .part-pay-side {
+    display: grid;
+    gap: 16px;
+    min-width: 0;
+  }
+  & header {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    font-size: 16px;
+  }
+  & .part-pay-mark {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--part-accent);
+    color: #fff;
+    font-weight: 600;
+  }
+  & .part-pay-mark > :is(img, svg) {
+    width: 100%;
+    height: 100%;
+  }
+  & .part-pay-form,
+  & .part-pay-done {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding: 24px;
+  }
+  & .part-pay-due {
+    display: grid;
+    gap: 4px;
+  }
+  & .part-pay-due h1 {
+    color: var(--part-mute);
+    font-size: 14px;
+    font-weight: 500;
+  }
+  & .part-pay-due p {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    color: var(--part-mute);
+  }
+  & p.part-pay-amount {
+    color: var(--part-ink);
+    font-size: 32px;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.025em;
+    font-variant-numeric: tabular-nums;
+  }
+  & .part-pay-due p.part-pay-part {
+    color: var(--part-ok-ink);
+  }
+  & button[type='submit'] {
+    min-height: 48px;
+    font-size: 16px;
+  }
+  & .part-pay-declined {
+    display: flex;
+    gap: 12px;
+    padding: 12px 16px;
+    border-radius: var(--part-radius-control);
+    background: var(--part-bad);
+    color: var(--part-bad-ink);
+  }
+  & .part-pay-declined > div {
+    display: grid;
+  }
+  & .part-pay-declined .part-icon {
+    margin-top: 2px;
+  }
+  & .part-pay-safe .part-icon {
+    display: inline;
+    margin-right: 6px;
+    vertical-align: -2px;
+    width: 14px;
+    height: 14px;
+  }
+  & .part-pay-safe {
+    color: var(--part-mute);
+    font-size: 12px;
+    text-align: center;
+  }
+  & .part-pay-help {
+    color: var(--part-mute);
+    text-align: center;
+  }
+  & .part-pay-done {
+    justify-items: center;
+    padding: 40px 24px;
+    text-align: center;
+  }
+  & .part-pay-done h1 {
+    font-size: 20px;
+    letter-spacing: -0.012em;
+  }
+  & .part-pay-done p:not(.part-pay-amount) {
+    color: var(--part-mute);
+  }
+  & .part-pay-tick {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--part-ok);
+    color: var(--part-ok-ink);
+  }
+  & .part-pay-tick .part-icon {
+    width: 24px;
+    height: 24px;
+  }
+  & .part-pay-paper {
+    min-width: 0;
+  }
+  & .part-pay-show {
+    display: none;
+  }
+  @container (max-width: 819px) {
+    grid-template-columns: minmax(0, 560px);
+    justify-content: center;
+    gap: 16px;
+    & .part-pay-show {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      width: 100%;
+      min-height: 48px;
+      padding: 0 16px;
+      border-radius: var(--part-radius-control);
+      background: var(--part-soft);
+      font-weight: 500;
+    }
+    & .part-pay-show > :last-child {
+      margin-left: auto;
+    }
+    & .part-pay-paper[data-shown] .part-invoice {
+      margin-top: 12px;
+    }
+    & .part-pay-paper:not([data-shown]) .part-invoice {
+      display: none;
+    }
+  }
+}
+.part-screen .part-pay-none {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  margin-top: 64px;
+  padding: 48px 24px;
+  text-align: center;
+
+  & > .part-icon {
+    width: 32px;
+    height: 32px;
+    color: var(--part-mute);
+  }
+  & h1 {
+    font-size: 20px;
+  }
+  & p {
+    color: var(--part-mute);
+  }
+}

@@ -1,0 +1,70 @@
+.part-field .part-radios {
+  display: grid;
+  gap: 8px;
+
+  & label {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    cursor: pointer;
+  }
+  & [data-off] {
+    opacity: 0.45;
+    cursor: default;
+  }
+  & .part-hint {
+    display: block;
+  }
+  & .part-radio {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+    margin-top: 1px;
+    border-radius: 50%;
+    background: var(--part-raise);
+    box-shadow: inset 0 0 0 1.5px var(--part-edge);
+  }
+  & .part-radio[data-checked] {
+    background: var(--part-accent);
+    box-shadow: none;
+  }
+  & .part-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--part-on-accent);
+  }
+  &[data-cards] label {
+    padding: 12px 16px;
+    border-radius: calc(var(--part-radius-control) + 4px);
+    background: var(--part-raise);
+    box-shadow: inset 0 0 0 1px var(--part-rim);
+    transition: transform var(--part-fast) var(--part-ease);
+  }
+  &[data-cards] label:active:not([data-off]) {
+    transform: scale(0.985);
+  }
+  &[data-cards] label:has([data-checked]) {
+    box-shadow: inset 0 0 0 2px var(--part-accent-line);
+  }
+  &[data-cards] label > span:last-child {
+    font-weight: 500;
+  }
+  &[data-cards] .part-hint {
+    font-weight: 400;
+  }
+  @media (pointer: coarse) {
+    &:not([data-cards]) label {
+      position: relative;
+      padding-block: 8px;
+    }
+    /* A line is 36 high. A finger gets 44: half of the gap above and below. */
+    &:not([data-cards]) label::after {
+      content: '';
+      position: absolute;
+      inset: -4px 0;
+    }
+  }
+}

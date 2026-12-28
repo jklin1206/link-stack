@@ -1,0 +1,13 @@
+{
+  "id": "calendar",
+  "name": "Calendar",
+  "line": "A month, one day at a time.",
+  "use": "The month itself matters, with marks on the days.",
+  "avoid": "People only fill in a date. Use the date field.",
+  "instead": ["date-field", "date-range"],
+  "rules": [
+    "Arrow keys move by day and week. Page keys move by month.",
+    "A dot marks a day with something on it."
+  ],
+  "needs": ["month view", "pick a day from a month grid", "days with deliveries"]
+}

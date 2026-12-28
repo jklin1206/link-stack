@@ -1,0 +1,67 @@
+.part-panel.part-keys {
+  & > :first-child {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: end;
+    padding: var(--part-pad);
+  }
+  & form .part-field {
+    flex: 1 1 200px;
+    width: auto;
+  }
+  & form .part-button {
+    min-height: 40px;
+  }
+  & .part-made {
+    flex-direction: column;
+    align-items: start;
+    border-radius: var(--part-radius) var(--part-radius) 0 0;
+    background: var(--part-you);
+  }
+  & .part-made strong {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    color: var(--part-you-ink);
+  }
+  & .part-made > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    width: 100%;
+  }
+  & .part-made code {
+    min-width: 0;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: var(--part-face);
+    overflow-wrap: anywhere;
+  }
+  & code {
+    font-family: ui-monospace, Menlo, monospace;
+    font-size: 13px;
+  }
+  & ul li {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    min-height: 64px;
+    padding: 8px var(--part-pad);
+    border-top: 1px solid var(--part-line);
+  }
+  & li > span {
+    flex: 1;
+    display: grid;
+    min-width: 0;
+  }
+  & li strong {
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+  & li strong + span,
+  & li > code,
+  & .part-none {
+    color: var(--part-mute);
+  }
+}

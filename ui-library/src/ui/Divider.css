@@ -1,0 +1,16 @@
+.part-box.part-divider {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  color: var(--part-mute);
+  font-size: 13px;
+
+  &::before,
+  &:not(:empty)::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--part-line);
+  }
+}

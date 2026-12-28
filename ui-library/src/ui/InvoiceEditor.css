@@ -1,0 +1,88 @@
+.part-screen:has(> .part-editor) {
+  max-width: 1400px;
+}
+.part-screen .part-editor {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  min-width: 0;
+
+  & .part-editor-saved {
+    display: inline-flex;
+    gap: 4px;
+    align-items: center;
+  }
+  & .part-editor-saved[data-state='failed'] {
+    color: var(--part-bad-ink);
+  }
+  & .part-editor-saved button {
+    font-weight: 500;
+    text-decoration: underline;
+  }
+  & .part-editor-switch {
+    display: none;
+  }
+  & .part-editor-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(360px, 0.8fr);
+    gap: 32px;
+    align-items: start;
+  }
+  & .part-editor-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    min-width: 0;
+  }
+  & .part-editor-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    align-items: start;
+  }
+  & .part-editor-wide {
+    grid-column: 1 / -1;
+  }
+  & .part-editor-kind {
+    align-self: end;
+    justify-self: start;
+    padding-bottom: 2px;
+  }
+  & section > h2 {
+    margin-bottom: 12px;
+  }
+  & .part-editor-preview {
+    position: sticky;
+    top: 0;
+    min-width: 0;
+    padding: 24px;
+    border-radius: var(--part-radius);
+    background: var(--part-soft);
+  }
+  & .part-editor-preview .part-invoice {
+    border-radius: 8px;
+  }
+  @container (max-width: 999px) {
+    & .part-editor-switch {
+      display: flex;
+    }
+    & .part-editor-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    & .part-editor-preview {
+      position: static;
+      padding: 0;
+      background: none;
+    }
+    &[data-view='edit'] .part-editor-preview,
+    &[data-view='preview'] .part-editor-form {
+      display: none;
+    }
+  }
+  @container (max-width: 439px) {
+    & .part-editor-fields {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}

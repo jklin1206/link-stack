@@ -1,0 +1,58 @@
+.part-box.part-search {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  min-height: 36px;
+  padding: 0 6px 0 12px;
+  border-radius: var(--part-radius-control);
+  background: var(--part-soft);
+
+  & > .part-icon,
+  & .part-count,
+  & button {
+    color: var(--part-mute);
+  }
+  & .part-count {
+    font-variant-numeric: tabular-nums;
+  }
+  & input {
+    flex: 1;
+    align-self: stretch;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: none;
+    appearance: none;
+  }
+  & input::placeholder {
+    color: var(--part-mute);
+    opacity: 1;
+  }
+  & input::-webkit-search-cancel-button {
+    display: none;
+  }
+  &:focus-within {
+    outline: 2px solid var(--part-focus);
+  }
+  & button {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: var(--part-radius-key);
+  }
+  @media (pointer: coarse) {
+    min-height: 44px;
+
+    & input {
+      font-size: 16px;
+    }
+    & button {
+      width: 36px;
+      height: 36px;
+    }
+  }
+}

@@ -1,0 +1,196 @@
+.part-box.part-tools-run {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+.part-box.part-tool {
+  width: 100%;
+  min-width: 0;
+
+  & > .part-line {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    max-width: 100%;
+    min-height: 28px;
+    margin: 0;
+    padding: 0;
+    border-radius: var(--part-radius-key);
+    color: var(--part-mute);
+    text-align: left;
+  }
+  & > .part-line > .part-icon {
+    width: 14px;
+    height: 14px;
+  }
+  & > .part-line > .part-spinner {
+    flex: none;
+    gap: 0;
+  }
+  & > .part-line > .part-spinner i {
+    width: 14px;
+    height: 14px;
+  }
+  & > .part-line > .part-icon:last-child {
+    transition: transform var(--part-fast) var(--part-ease);
+  }
+  & > [aria-expanded='true'] > .part-icon:last-child {
+    transform: rotate(90deg);
+  }
+  & .part-what {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  & .part-what b {
+    color: var(--part-ink);
+    font-weight: 500;
+  }
+  & .part-time {
+    flex: none;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  & .part-state {
+    flex: none;
+    font-size: 12px;
+    font-weight: 500;
+  }
+  &[data-state='failed'] > .part-line > .part-icon:first-child,
+  &[data-state='failed'] > .part-line .part-state {
+    color: var(--part-bad-ink);
+  }
+  &[data-state='approval'] > .part-line > .part-icon:first-child {
+    color: var(--part-you-ink);
+  }
+  & .part-why {
+    padding-left: 24px;
+    color: var(--part-bad-ink);
+    font-size: 13px;
+  }
+  &[data-state='rejected'] .part-why {
+    color: var(--part-mute);
+  }
+  & > ol {
+    display: grid;
+    margin: 4px 0 0 6px;
+    padding-left: 16px;
+    border-left: 1px solid var(--part-rim);
+  }
+  & .part-data {
+    display: grid;
+    gap: 12px;
+    margin: 4px 0 4px 24px;
+    padding: 12px 16px;
+    border-radius: var(--part-radius-control);
+    background: var(--part-fill);
+    font-size: 13px;
+  }
+  & section {
+    display: grid;
+    gap: 4px;
+    min-width: 0;
+  }
+  & section > strong {
+    color: var(--part-mute);
+    font-size: 12px;
+    font-weight: 500;
+  }
+  & dl {
+    display: grid;
+    gap: 4px;
+  }
+  & dl > div {
+    display: grid;
+    grid-template-columns: minmax(96px, 160px) minmax(0, 1fr);
+    gap: 12px;
+  }
+  & dl > div[data-wide] {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+  & dt {
+    color: var(--part-mute);
+  }
+  & dd {
+    max-height: 120px;
+    overflow: auto;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+  }
+  & dd dl {
+    padding-left: 12px;
+    border-left: 1px solid var(--part-rim);
+  }
+  & [data-wide] > dd {
+    max-height: none;
+    white-space: normal;
+  }
+  & code {
+    font-family: part-monospace, Menlo, monospace;
+    font-size: 12px;
+  }
+  & .part-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  & table {
+    width: 100%;
+  }
+  & :is(th, td) {
+    padding: 4px 16px 4px 0;
+    border-bottom: 1px solid var(--part-line);
+    text-align: left;
+    vertical-align: top;
+  }
+  & :is(th, td):last-child {
+    padding-right: 0;
+  }
+  & th {
+    color: var(--part-mute);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  & [data-number] {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  & .part-scroll p {
+    padding-top: 4px;
+    color: var(--part-mute);
+  }
+  & .part-raw {
+    justify-self: start;
+    min-height: 24px;
+    border-radius: var(--part-radius-key);
+    color: var(--part-mute);
+    font-size: 12px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  & .part-data .part-code-block {
+    border-radius: var(--part-radius-control);
+  }
+  & .part-more {
+    margin: 8px 0 4px;
+  }
+  @media (hover: hover) {
+    & > button.part-line:hover,
+    & > button.part-line:hover .part-what b,
+    & .part-raw:hover {
+      color: var(--part-ink);
+    }
+  }
+  @media (pointer: coarse) {
+    & > button.part-line {
+      min-height: 44px;
+    }
+    & .part-raw {
+      min-height: 44px;
+    }
+  }
+}

@@ -1,0 +1,56 @@
+.part-panel.part-document {
+  overflow: hidden;
+
+  & .part-top {
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    padding: 8px 12px 8px var(--part-pad);
+  }
+  & .part-top strong {
+    flex: 1 1 140px;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  & .part-top > div {
+    display: flex;
+    align-items: center;
+    color: var(--part-mute);
+    font-variant-numeric: tabular-nums;
+  }
+  & .part-top > div > span {
+    min-width: 44px;
+    text-align: center;
+  }
+  & .part-scroll {
+    max-height: min(70dvh, 640px);
+    padding: 16px;
+    overflow: auto;
+    outline-offset: -2px;
+    overscroll-behavior: contain;
+    background: var(--part-soft);
+  }
+  /* Paper stays white in the dark. */
+  & .part-sheet {
+    position: relative;
+    margin: 0 auto;
+    background: #fff;
+    color: #1c1c1f;
+    box-shadow: 0 1px 3px #0003;
+  }
+  & .part-sheet > :first-child {
+    display: block;
+    width: 100%;
+  }
+  & .part-spot {
+    position: absolute;
+    border-radius: 4px;
+    background: #ffd4004d;
+    box-shadow: 0 0 0 1px #b88a00;
+  }
+  & .part-spot[aria-pressed='true'] {
+    background: #2159d62e;
+    box-shadow: 0 0 0 2px #2159d6;
+  }
+}

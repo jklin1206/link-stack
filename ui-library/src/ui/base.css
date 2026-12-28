@@ -1,0 +1,720 @@
+:root,
+[data-part-theme='light'] {
+  color-scheme: light;
+  --part-page: #fff;
+  --part-face: #fff;
+  --part-raise: linear-gradient(#fff, #fafafc);
+  --part-ink: #1c1c1f;
+  --part-mute: #6b6b73;
+  --part-soft: #f0f0f3;
+  /* A line is a share of black or white, so it shows on any ground. */
+  --part-line: #1b203315;
+  --part-edge: #8a8a94;
+  --part-rim: #d2d2da;
+  --part-fill: #f5f5f7;
+  --part-veil: #1b203359;
+  --part-chart-1: #257de0;
+  --part-chart-2: #f47230;
+  --part-chart-3: #00b894;
+  --part-chart-4: #f2a600;
+  --part-chart-5: #ee7fac;
+  --part-chart-6: #008a17;
+  --part-accent: #1c1c1f;
+  --part-on-accent: #fff;
+  --part-accent-line: #1c1c1f;
+  --part-focus: #2159d6;
+  --part-you: #fff0d6;
+  --part-you-ink: #865000;
+  --part-ok: #def5e6;
+  --part-ok-ink: #17703f;
+  --part-busy: #e3edff;
+  --part-busy-ink: #2159d6;
+  --part-bad: #ffe6e3;
+  --part-bad-ink: #b3261a;
+  --part-side: #f7f7f9;
+  --part-link: #2159d6;
+  --part-chart-solo: #257de0;
+  /* A card at rest. */
+  --part-rest: 0 0 0 var(--part-hair) #1b203321, 0 1px 2px #1b20330a, 0 6px 16px -10px #1b203326;
+  /* What floats over the page: a menu, a dialog, a message box. */
+  --part-shadow:
+    0 0 0 0.5px #00000014, 0 1px 1px #0000000d, 0 8px 16px -8px #1b20331f,
+    0 32px 56px -24px #1b203347;
+}
+[data-part-theme='dark'] {
+  color-scheme: dark;
+  --part-page: #0f1012;
+  --part-face: #1f2024;
+  --part-raise: linear-gradient(#292a30, #26272c);
+  --part-ink: #f3f3f5;
+  --part-mute: #a5a6b0;
+  --part-soft: #303137;
+  --part-line: #ffffff17;
+  --part-edge: #80818c;
+  --part-rim: #4c4d56;
+  --part-fill: #28292e;
+  --part-veil: #0009;
+  --part-chart-1: #338ced;
+  --part-chart-2: #e76624;
+  --part-chart-3: #00a888;
+  --part-chart-4: #d28e05;
+  --part-chart-5: #e24d8b;
+  --part-chart-6: #0aac23;
+  --part-accent: #f3f3f5;
+  --part-on-accent: #1c1c1f;
+  --part-accent-line: #f3f3f5;
+  --part-focus: #8fb2ff;
+  --part-you: #453010;
+  --part-you-ink: #ffd28a;
+  --part-ok: #163b27;
+  --part-ok-ink: #86dfa9;
+  --part-busy: #1e3260;
+  --part-busy-ink: #a9c4ff;
+  --part-bad: #4c1f1d;
+  --part-bad-ink: #ffb0a8;
+  --part-side: #16171a;
+  --part-link: #8fb2ff;
+  --part-chart-solo: #338ced;
+  --part-rest: 0 0 0 var(--part-hair) #ffffff24, 0 1px 2px #0003;
+  --part-shadow: 0 0 0 0.5px #ffffff26, 0 8px 16px -8px #0006, 0 32px 56px -24px #000a;
+}
+:root,
+[data-part-theme] {
+  /* What is chosen shows by a fill and a soft line, never by a dark frame. */
+  --part-chosen: color-mix(in srgb, var(--part-accent-line) 7%, var(--part-face));
+  --part-chosen-line: color-mix(in srgb, var(--part-accent-line) 32%, transparent);
+  /* What a thing without a fill of its own shows while it is pressed. */
+  --part-pressed: color-mix(in srgb, var(--part-ink) 12%, transparent);
+}
+/* The person's settings win over a client's look, which is set on the element itself. */
+@media (prefers-contrast: more) {
+  :root,
+  [data-part-theme] {
+    --part-chosen-line: var(--part-accent-line) !important;
+    --part-accent-line: var(--part-ink) !important;
+    --part-focus: var(--part-ink) !important;
+    --part-hair: 1px !important;
+  }
+  :root,
+  [data-part-theme='light'] {
+    --part-ink: #000 !important;
+    --part-mute: #45454d !important;
+    --part-line: #8a8a94 !important;
+    --part-rim: #6b6b73 !important;
+    --part-edge: #45454d !important;
+    --part-link: #1746a8 !important;
+  }
+  [data-part-theme='dark'] {
+    --part-ink: #fff !important;
+    --part-mute: #d2d2da !important;
+    --part-line: #80818c !important;
+    --part-rim: #a5a6b0 !important;
+    --part-edge: #d2d2da !important;
+    --part-link: #b9ceff !important;
+  }
+}
+@media (forced-colors: active) {
+  :root,
+  [data-part-theme] {
+    --part-line: CanvasText !important;
+    --part-edge: CanvasText !important;
+    --part-accent-line: Highlight !important;
+    --part-focus: Highlight !important;
+    --part-link: LinkText !important;
+  }
+}
+:root {
+  --part-hair: 0.5px;
+  --part-font: -apple-system, BlinkMacSystemFont, Inter, system-ui, sans-serif;
+  --part-radius: 24px;
+  --part-radius-control: 12px;
+  --part-radius-key: 6px;
+  --part-radius-tag: 999px;
+  --part-pad: 20px;
+  --part-ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --part-fast: 0.14s;
+  /* A press goes down at once and comes back slowly. */
+  --part-press: 0.1s;
+  --part-release: 0.22s;
+  /* Things that change place. */
+  --part-move: 0.28s;
+  --part-glide: cubic-bezier(0.65, 0, 0.25, 1);
+}
+@media (max-resolution: 1.4dppx) {
+  :root {
+    --part-hair: 1px;
+  }
+}
+
+/* A part starts with .part-panel, a raised card, or .part-box, which has no surface. */
+.part-panel,
+.part-box {
+  box-sizing: border-box;
+  color: var(--part-ink);
+  font: 400 14px/calc(20 / 14) var(--part-font);
+  letter-spacing: normal;
+  text-align: left;
+  /* A long word breaks only when a line cannot hold it. */
+  overflow-wrap: break-word;
+}
+.part-panel {
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
+  border-radius: var(--part-radius);
+  background: var(--part-face);
+  box-shadow: var(--part-rest);
+}
+/* What the agent shows in a talk stands out from the page. */
+.part-panel:is(
+  .part-answer,
+  .part-sources,
+  .part-diff,
+  .part-question,
+  .part-approval,
+  .part-queue,
+  .part-run,
+  .part-plan,
+  .part-changes,
+  .part-agent-table,
+  .part-agent-status,
+  .part-jobs,
+  .part-suggestion,
+  .part-automation
+) {
+  box-shadow: var(--part-shadow);
+}
+:is(.part-panel, .part-box) :where(*) {
+  box-sizing: border-box;
+}
+:is(.part-panel, .part-box)
+  :where(
+    p,
+    ul,
+    ol,
+    li,
+    dl,
+    dt,
+    dd,
+    fieldset,
+    legend,
+    label,
+    span,
+    strong,
+    del,
+    kbd,
+    h1,
+    h2,
+    h3,
+    table,
+    caption,
+    th,
+    td,
+    pre,
+    code,
+    a,
+    button,
+    nav,
+    header,
+    section,
+    form
+  ) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: inherit;
+}
+:is(.part-panel, .part-box) :where(button) {
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+:is(.part-panel, .part-box) :where(a) {
+  text-decoration: none;
+}
+:is(.part-panel, .part-box) :where(textarea, input) {
+  margin: 0;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+}
+:is(.part-panel, .part-box) :where(table) {
+  border-collapse: collapse;
+}
+:is(.part-panel, .part-box) :where(strong, th, h1, h2, h3) {
+  font-weight: 600;
+}
+:is(.part-panel, .part-box) :where(h1, h2, h3) {
+  text-wrap: balance;
+}
+:is(.part-panel, .part-box) :where(p, dd) {
+  text-wrap: pretty;
+}
+/* Fixed at the corner, so it never makes a page or a list that scrolls any longer. */
+.part-hidden {
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.part-icon {
+  display: block;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+button.part-button {
+  position: relative;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 32px;
+  margin: 0;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--part-radius-control);
+  background: var(--part-accent);
+  box-shadow:
+    inset 0 1px 0 #ffffff38,
+    0 1px 2px #0003;
+  color: var(--part-on-accent);
+  font: 500 14px/1.45 var(--part-font);
+  letter-spacing: normal;
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    transform var(--part-fast) var(--part-ease),
+    filter var(--part-fast);
+}
+/* The longest words hold the width, unseen, while the real ones are worked out. */
+button.part-button .part-room {
+  display: inline-grid;
+  font-variant-numeric: tabular-nums;
+
+  & > span,
+  &::after {
+    grid-area: 1 / 1;
+  }
+  &::after {
+    content: attr(data-room);
+    visibility: hidden;
+  }
+}
+button.part-button[data-quiet] {
+  background: var(--part-soft);
+  box-shadow: none;
+  color: var(--part-ink);
+}
+button.part-button[data-danger] {
+  background: var(--part-bad-ink);
+  color: var(--part-face);
+}
+button.part-button:has(> .part-icon) {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+}
+button.part-button:has(> .part-icon:first-child:not(:last-child)) {
+  padding-left: 12px;
+}
+button.part-button:active:not(:disabled, [aria-disabled='true']) {
+  transform: scale(0.97);
+}
+button.part-button:is(:disabled, [aria-disabled='true']:not([aria-busy='true'])) {
+  opacity: 0.35;
+  cursor: default;
+}
+button.part-button[aria-disabled='true']:not([aria-busy='true']):focus-visible {
+  opacity: 0.6;
+}
+button.part-button[aria-busy='true'] {
+  color: transparent;
+  cursor: default;
+  transition: color 0s 0.15s;
+}
+button.part-button[aria-busy='true']::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 14px;
+  height: 14px;
+  margin: auto;
+  border: 2px solid var(--part-on-accent);
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation:
+    part-turn 0.8s linear infinite,
+    part-spinner-delay 0s 0.15s backwards;
+}
+button.part-button[data-quiet][aria-busy='true']::after {
+  border-color: var(--part-ink);
+  border-right-color: transparent;
+}
+:is(.part-panel, .part-box, .part-message) :focus-visible,
+:is(.part-panel, .part-box):focus-visible,
+button.part-button:focus-visible {
+  outline: 2px solid var(--part-focus);
+  outline-offset: 2px;
+}
+
+/* A title that code moved the focus to is not something a mouse user can press. */
+:root:not([data-part-keyboard])
+  :is(.part-panel, .part-box)
+  :is(h1, h2, h3)[tabindex='-1']:focus-visible {
+  outline: 0;
+}
+
+.part-tag {
+  justify-self: start;
+  padding: 2px 8px;
+  border-radius: var(--part-radius-tag);
+  background: var(--part-soft);
+  color: var(--part-ink);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.part-tag[data-tone='you'] {
+  background: var(--part-you);
+  color: var(--part-you-ink);
+}
+.part-tag[data-tone='ok'] {
+  background: var(--part-ok);
+  color: var(--part-ok-ink);
+}
+.part-tag[data-tone='busy'] {
+  background: var(--part-busy);
+  color: var(--part-busy-ink);
+}
+.part-tag[data-tone='bad'] {
+  background: var(--part-bad);
+  color: var(--part-bad-ink);
+}
+
+.part-panel .part-top,
+.part-panel .part-end {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: var(--part-pad);
+}
+.part-panel .part-end {
+  min-height: 56px;
+  color: var(--part-mute);
+}
+.part-panel .part-end button.part-button {
+  flex: none;
+  min-width: 84px;
+}
+.part-panel .part-problem {
+  color: var(--part-bad-ink);
+}
+
+.part-box.part-field {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+}
+.part-field .part-label {
+  font-weight: 500;
+}
+.part-field .part-hint {
+  color: var(--part-mute);
+  font-size: 13px;
+}
+.part-field .part-problem {
+  color: var(--part-bad-ink);
+  font-size: 13px;
+}
+.part-field .part-input {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--part-radius-control);
+  background: var(--part-raise);
+  box-shadow:
+    inset 0 0 0 1px var(--part-rim),
+    0 1px 2px #0000000a;
+  color: var(--part-ink);
+  text-align: left;
+  transition: box-shadow var(--part-fast);
+}
+.part-field .part-input > .part-icon {
+  color: var(--part-mute);
+}
+.part-field :is(input, textarea):focus-visible {
+  outline: 0;
+}
+.part-field .part-input input {
+  flex: 1;
+  align-self: stretch;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.part-field ::placeholder {
+  color: var(--part-mute);
+  opacity: 1;
+}
+.part-field .part-input:is(:focus-visible, :focus-within, [data-popup-open]) {
+  outline: 0;
+  box-shadow: inset 0 0 0 2px var(--part-accent-line);
+}
+.part-field[data-invalid] .part-input {
+  box-shadow: inset 0 0 0 1.5px var(--part-bad-ink);
+}
+.part-field .part-input[data-read-only] {
+  background: var(--part-soft);
+  box-shadow: none;
+}
+.part-field .part-input[data-read-only]:focus-within {
+  box-shadow: inset 0 0 0 2px var(--part-accent-line);
+}
+.part-field[data-disabled] {
+  opacity: 0.45;
+}
+
+.part-positioner {
+  z-index: 60;
+  outline: 0;
+}
+.part-box.part-popup {
+  max-width: var(--available-width);
+  max-height: min(var(--available-height), 380px);
+  padding: 4px;
+  border-radius: calc(var(--part-radius-control) + 4px);
+  outline: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--part-face);
+  box-shadow: var(--part-shadow);
+  transform-origin: var(--transform-origin);
+  transition:
+    opacity var(--part-fast),
+    transform var(--part-fast) var(--part-ease);
+}
+.part-box.part-popup:is([data-starting-style], [data-ending-style]) {
+  opacity: 0;
+  transform: scale(0.96);
+}
+.part-box.part-popup[data-instant] {
+  transition: none;
+}
+.part-popup .part-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: calc(var(--part-radius-control) - 1px);
+  outline: 0;
+  cursor: default;
+  user-select: none;
+}
+.part-popup .part-item > .part-icon {
+  color: var(--part-mute);
+}
+.part-popup .part-item[data-highlighted] {
+  background: var(--part-soft);
+}
+.part-popup .part-item[data-disabled] {
+  opacity: 0.4;
+}
+.part-popup .part-item[data-danger],
+.part-popup .part-item[data-danger] > .part-icon {
+  color: var(--part-bad-ink);
+}
+.part-popup .part-item > .part-last {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-left: auto;
+  padding-left: 16px;
+  color: var(--part-mute);
+}
+.part-popup .part-group {
+  padding: 8px 12px 4px;
+  color: var(--part-mute);
+  font-size: 12px;
+  font-weight: 500;
+}
+.part-popup .part-rule {
+  height: 1px;
+  margin: 4px 12px;
+  background: var(--part-line);
+}
+.part-popup .part-none {
+  padding: 12px 12px;
+  color: var(--part-mute);
+}
+.part-popup .part-none:empty {
+  display: none;
+}
+.part-veil {
+  position: fixed;
+  z-index: 50;
+  inset: 0;
+  background: var(--part-veil);
+  transition: opacity 0.2s;
+}
+.part-veil:is([data-starting-style], [data-ending-style]) {
+  opacity: 0;
+}
+
+@keyframes part-spinner-delay {
+  from {
+    visibility: hidden;
+  }
+}
+@keyframes part-turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+:root[data-part-keyboard] :is(.part-panel, .part-box, .part-message, .part-button),
+:root[data-part-keyboard] :is(.part-panel, .part-box, .part-message) * {
+  transition: none !important;
+}
+@media (hover: hover) {
+  button.part-button:hover:not(:disabled, [aria-disabled='true']) {
+    filter: brightness(0.96);
+  }
+}
+/* Windows high contrast takes shadows and fills away, so the edges come back as lines. */
+@media (forced-colors: active) {
+  :is(.part-panel, .part-popup, .part-dialog, .part-drawer, .part-toast, .part-tooltip),
+  .part-field .part-input,
+  :is(.part-panel, .part-box) :is(button, .part-tickbox, .part-radio, .part-track),
+  button.part-button {
+    outline: 1px solid ButtonBorder;
+  }
+  .part-field .part-input:focus-within,
+  :is(.part-panel, .part-box, .part-message) :focus-visible,
+  button.part-button:focus-visible {
+    outline: 2px solid Highlight;
+  }
+  :is([data-checked], [data-selected], [aria-pressed='true'], [data-pressed], [data-chosen]) {
+    outline: 2px solid Highlight;
+  }
+  .part-icon {
+    stroke: CanvasText;
+  }
+}
+@media (pointer: coarse) {
+  /* A link in a table, a figure or a list is pressed on more than its words. */
+  :is(.part-panel, .part-box)
+    :where(td, th, dd, .part-fact-read, .part-person-contacts li)
+    > a[href],
+  a.part-figure-link {
+    padding-block: 12px;
+    margin-block: -12px;
+  }
+  button.part-button {
+    min-height: 44px;
+  }
+  .part-field .part-input,
+  .part-popup .part-item {
+    min-height: 44px;
+  }
+  .part-field :is(input, textarea) {
+    font-size: 16px;
+  }
+}
+:root[data-part-keyboard] .part-veil {
+  transition: none;
+}
+/* What scrolls on fades out at an edge, only while there is more behind that edge. A browser without this cuts it off. */
+@property --part-more-above {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@property --part-more-below {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@property --part-scrolls {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+@supports (animation-timeline: scroll()) {
+  .part-soft-edge {
+    mask-image: linear-gradient(
+      transparent,
+      #000 calc(var(--part-scrolls) * var(--part-more-above)),
+      #000 calc(100% - var(--part-scrolls) * var(--part-more-below)),
+      transparent
+    );
+    animation:
+      part-more-above 1ms linear both,
+      part-more-below 1ms linear both,
+      part-scrolls 1ms linear both;
+    animation-timeline: scroll(self);
+    /* Chromium keeps the end of a finished range when a box stops scrolling. The last one never finishes, so it lets go. */
+    animation-range:
+      0 40px,
+      calc(100% - 40px) 100%,
+      0 calc(100% + 100px);
+  }
+}
+@keyframes part-more-above {
+  to {
+    --part-more-above: 24px;
+  }
+}
+@keyframes part-more-below {
+  from {
+    --part-more-below: 24px;
+  }
+}
+@keyframes part-scrolls {
+  from,
+  to {
+    --part-scrolls: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .part-veil {
+    transition: none;
+  }
+  :is(.part-panel, .part-box, .part-message, .part-button),
+  :is(.part-panel, .part-box, .part-message, .part-button) *,
+  :is(.part-panel, .part-box, .part-message, .part-button)::after,
+  :is(.part-panel, .part-box, .part-message) ::after {
+    animation-duration: 0.01ms !important;
+    transition: none !important;
+  }
+  button.part-button[aria-busy='true']::after,
+  .part-panel .part-mark::after {
+    animation-duration: 2.4s, 0s !important;
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "stat-row",
+  "name": "Stat row",
+  "line": "Two to four numbers side by side.",
+  "use": "A page starts with the numbers that people check.",
+  "avoid": "There are more than four. Leave some out.",
+  "instead": ["stat", "dashboard-screen"],
+  "rules": [
+    "The most important is on the left.",
+    "They have the same period.",
+    "The numbers are one strip with dividers. `apart` gives each its own box.",
+    "Four stand two by two when they do not fit in one line."
+  ],
+  "needs": ["row of kpis", "summary numbers at the top", "metric cards"]
+}

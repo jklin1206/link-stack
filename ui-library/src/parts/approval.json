@@ -1,0 +1,23 @@
+{
+  "id": "approval",
+  "name": "Approval",
+  "line": "One yes or no, with the facts that decide it.",
+  "use": "The agent wants to pay, send or delete.",
+  "avoid": "It can be undone. Do it, then offer Undo.",
+  "instead": ["question", "confirm-dialog", "review-screen"],
+  "rules": [
+    "The title says what happens on yes, with the amount and the name.",
+    "Show what changes as before and after. Three to five rows, and no more.",
+    "Give `fields` for values a person may correct, with `validate`.",
+    "The answer stays in view with who and when. Give `onUndo` only when it can be undone."
+  ],
+  "needs": [
+    "human in the loop",
+    "allow or deny an agent action",
+    "approve a payment request",
+    "authorize a purchase",
+    "review a proposed change before it runs",
+    "edit the values then approve",
+    "reject with a reason"
+  ]
+}

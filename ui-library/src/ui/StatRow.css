@@ -1,0 +1,74 @@
+.part-box.part-stat-row {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 16px;
+  row-gap: 16px;
+  width: 100%;
+
+  & > .part-stat {
+    /* A card that is its own container cannot share rows with its neighbor. */
+    container-type: normal;
+    grid-column: span 12;
+    /* Stats side by side share their rows, so labels, values and changes line up. */
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    row-gap: 2px;
+    width: auto;
+    min-width: 0;
+  }
+  & > .part-stat > p:first-child {
+    grid-row: 1;
+  }
+  & > .part-stat > strong,
+  & > .part-stat > .part-sparkline {
+    grid-row: 2;
+  }
+  & > .part-stat > span:not(.part-sparkline) {
+    grid-row: 3;
+    align-content: start;
+  }
+  & > .part-stat > .part-stat-line {
+    grid-row: 4;
+  }
+  /* Two side by side from a phone on. Four stand two by two until all four fit. */
+  @container (min-width: 300px) {
+    & > .part-stat {
+      grid-column: span 6;
+    }
+  }
+  &[data-count='1'] > .part-stat {
+    grid-column: span 12;
+  }
+  @container (max-width: 539px) {
+    & > .part-stat > strong {
+      font-size: 24px;
+    }
+    &[data-count='3'] > .part-stat:last-child {
+      grid-column: span 12;
+    }
+  }
+  @container (min-width: 540px) {
+    &[data-count='3'] > .part-stat {
+      grid-column: span 4;
+    }
+  }
+  @container (min-width: 720px) {
+    &[data-count='4'] > .part-stat {
+      grid-column: span 3;
+    }
+  }
+
+  &.part-stat-joined {
+    gap: 1px;
+    border-radius: var(--part-radius);
+    overflow: hidden;
+    background: var(--part-line);
+    box-shadow: var(--part-rest);
+  }
+  &.part-stat-joined > .part-stat {
+    row-gap: 2px;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}

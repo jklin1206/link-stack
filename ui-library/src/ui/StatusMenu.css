@@ -1,0 +1,21 @@
+.part-status-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin: 0 4px;
+  border-radius: 50%;
+  background: var(--part-edge);
+
+  &[data-tone='you'] {
+    background: var(--part-you-ink);
+  }
+  &[data-tone='ok'] {
+    background: var(--part-ok-ink);
+  }
+  &[data-tone='busy'] {
+    background: var(--part-busy-ink);
+  }
+  &[data-tone='bad'] {
+    background: var(--part-bad-ink);
+  }
+}

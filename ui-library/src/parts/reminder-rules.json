@@ -1,0 +1,21 @@
+{
+  "id": "reminder-rules",
+  "name": "Reminder rules",
+  "line": "Reminders on a timeline around the due date, each with its text, a preview, and what goes out next.",
+  "use": "Someone sets when customers are chased.",
+  "avoid": "A rule starts other work on an event. Use automation.",
+  "instead": ["automation", "schedule"],
+  "rules": [
+    "The order is the order in time.",
+    "Each rule can be off without being lost.",
+    "The preview uses a real customer.",
+    "A deleted rule comes back with Undo."
+  ],
+  "needs": [
+    "payment reminders",
+    "dunning schedule",
+    "chase late invoices automatically",
+    "email sequence before and after due date",
+    "overdue follow up rules"
+  ]
+}

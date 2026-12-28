@@ -1,0 +1,16 @@
+{
+  "id": "notifications",
+  "name": "Notifications",
+  "line": "The bell with a count, and the list behind it.",
+  "use": "News must reach the person on any page.",
+  "avoid": "The list is the page itself. Use the notification list.",
+  "instead": ["notification-list", "inbox-screen"],
+  "rules": ["The count is what is not read.", "A press on one closes the box and opens the thing."],
+  "needs": [
+    "bell icon with badge",
+    "notification popover",
+    "header notifications dropdown",
+    "unread count in the top bar",
+    "notification bell"
+  ]
+}

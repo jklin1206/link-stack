@@ -1,0 +1,29 @@
+.part-box.part-tooltip {
+  max-width: 260px;
+  text-wrap: balance;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: var(--part-ink);
+  color: var(--part-face);
+  font-size: 13px;
+  font-weight: 500;
+  transform-origin: var(--transform-origin);
+  transition:
+    opacity 0.12s,
+    transform 0.12s var(--part-ease);
+
+  &:is([data-starting-style], [data-ending-style]) {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  &[data-ending-style] {
+    transition-duration: 0.08s;
+  }
+  &[data-instant] {
+    transition: none;
+  }
+  & kbd {
+    margin-left: 8px;
+    opacity: 0.7;
+  }
+}

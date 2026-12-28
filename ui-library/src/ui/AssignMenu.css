@@ -1,0 +1,8 @@
+.part-unassigned {
+  box-sizing: border-box;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border: 1.5px dashed var(--part-edge);
+  border-radius: 50%;
+}

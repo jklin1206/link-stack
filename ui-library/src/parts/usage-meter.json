@@ -1,0 +1,10 @@
+{
+  "id": "usage-meter",
+  "name": "Usage meter",
+  "line": "How much of a limit is used.",
+  "use": "People pay for or run out of something.",
+  "avoid": "There is no limit. Use a stat.",
+  "instead": ["progress-bar", "stat"],
+  "rules": ["It warns before the limit, not at it.", "It says when it starts again."],
+  "needs": ["quota", "seats used of a plan", "storage left", "credits used this month"]
+}

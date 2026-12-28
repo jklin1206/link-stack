@@ -1,0 +1,36 @@
+.part-panel.part-next {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  padding: 16px 16px 16px 20px;
+
+  &::before {
+    content: '';
+    align-self: start;
+    width: 9px;
+    height: 9px;
+    margin-top: 8px;
+    border-radius: 50%;
+    background: #e89a1c;
+  }
+  &[data-tone='busy']::before {
+    background: var(--part-busy-ink);
+  }
+  &[data-tone='ok']::before {
+    background: var(--part-ok-ink);
+  }
+  &[data-tone='bad']::before {
+    background: var(--part-bad-ink);
+  }
+  & > div {
+    flex: 1 1 200px;
+  }
+  & strong {
+    font-size: 16px;
+  }
+  & p {
+    color: var(--part-mute);
+    text-wrap: pretty;
+  }
+}

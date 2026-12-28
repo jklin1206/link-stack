@@ -1,0 +1,66 @@
+.part-panel.part-sign-in {
+  display: grid;
+  gap: 16px;
+  max-width: 380px;
+  padding: 24px;
+
+  & h1 {
+    font-size: 24px;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  & button.part-button {
+    min-height: 40px;
+  }
+  & .part-sign-in-bad {
+    display: flex;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: var(--part-radius-control);
+    background: var(--part-bad);
+    color: var(--part-bad-ink);
+  }
+  & .part-sign-in-bad .part-icon {
+    margin-top: 2px;
+  }
+  & .part-sign-in-options {
+    display: grid;
+    gap: 8px;
+  }
+  & .part-sign-in-options button {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 48px;
+    padding: 8px 12px;
+    border-radius: var(--part-radius-control);
+    box-shadow: inset 0 0 0 1px var(--part-rim);
+    text-align: left;
+  }
+  & .part-sign-in-options button > span {
+    display: grid;
+  }
+  & .part-sign-in-options strong {
+    font-weight: 500;
+  }
+  & .part-sign-in-options span span {
+    color: var(--part-mute);
+    font-size: 13px;
+  }
+  @media (hover: hover) {
+    & .part-sign-in-options button:hover {
+      background: var(--part-soft);
+    }
+  }
+  & .part-forgot {
+    justify-self: center;
+    color: var(--part-mute);
+  }
+  @media (hover: hover) {
+    & .part-forgot:hover {
+      color: var(--part-ink);
+    }
+  }
+}

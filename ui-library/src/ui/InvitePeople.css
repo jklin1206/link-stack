@@ -1,0 +1,13 @@
+.part-panel.part-invite {
+  display: grid;
+  gap: 16px;
+  padding: var(--part-pad);
+
+  & .part-foot {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--part-mute);
+  }
+}

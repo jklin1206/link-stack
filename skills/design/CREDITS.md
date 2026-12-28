@@ -4,7 +4,7 @@ This skill holds adapted text and unchanged code from others. Keep this file and
 
 | What | From | License |
 | --- | --- | --- |
-| `motion.md`, `research.md`, parts of `SKILL.md` | [emilkowalski/skills](https://github.com/emilkowalski/skills): emil-design-eng, find-animation-opportunities, improve-animations, ui-research, apple-design | MIT, Copyright (c) 2026 Emil Kowalski |
+| `motion.md`, `research.md`, `prototype.md`, `picker.md`, parts of `SKILL.md` | [emilkowalski/skills](https://github.com/emilkowalski/skills): emil-design-eng, find-animation-opportunities, improve-animations, ui-research, apple-design, prototype | MIT, Copyright (c) 2026 Emil Kowalski |
 | `motion.md`, `controls.md`, `tables-charts.md`, `sizes.md`, `words-numbers.md`, and `scripts/` except `check-layout.mjs` | [batuhankarasakal/Skills](https://github.com/batuhankarasakal/Skills), commit 63f63a8. Two messages in `check-data-formatting.mjs` were changed | MIT, Copyright (c) 2026 Batuhan Karasakal |
 | "Everyone can use it" in the library's `DESIGN.md`, fields in `controls.md` | better-accessibility | MIT, Copyright (c) 2026 Jakub Krehel |
 | `detect/` | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) 4.8.1, engine 0.1.19, unchanged | Apache 2.0, `detect/LICENSE` |

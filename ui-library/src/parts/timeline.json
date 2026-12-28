@@ -1,0 +1,19 @@
+{
+  "id": "timeline",
+  "name": "Timeline",
+  "line": "What happened, in order.",
+  "use": "People ask when and in what order.",
+  "avoid": "They ask who said what. Use the activity feed.",
+  "instead": ["activity-feed", "stage-tracker"],
+  "rules": [
+    "Newest first for history. Start first for a plan.",
+    "Color only for a state that matters.",
+    "It says which end is the newest. With `day` the events stand under their day."
+  ],
+  "needs": [
+    "history of an order",
+    "tracking events",
+    "log of changes over time",
+    "chronological events"
+  ]
+}

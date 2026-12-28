@@ -1,0 +1,15 @@
+{
+  "id": "side-menu",
+  "name": "Side menu",
+  "line": "The main places of the app.",
+  "use": "The app has three to fifteen places.",
+  "avoid": "It has one or two. Use a top bar.",
+  "instead": ["top-bar", "command-palette", "app-frame"],
+  "rules": [
+    "Pale and quiet. The page is the main thing.",
+    "A count means that something waits for the person.",
+    "Each place has a real address.",
+    "`urgent` makes a count red, only for what needs the person now."
+  ],
+  "needs": ["sidebar navigation", "left menu", "app navigation with sections"]
+}

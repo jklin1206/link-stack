@@ -1,0 +1,151 @@
+.part-box.part-composer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  width: 100%;
+  padding: 8px;
+  border-radius: 16px;
+  background: var(--part-face);
+  box-shadow: var(--part-rest);
+
+  &:has(:is(textarea, .part-composer-title):focus) {
+    box-shadow:
+      var(--part-rest),
+      0 0 0 1px var(--part-edge);
+  }
+  & .part-composer-kinds {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px;
+    min-width: 0;
+  }
+  & .part-composer-kinds button {
+    display: inline-flex;
+    flex: none;
+    gap: 6px;
+    align-items: center;
+    min-height: 32px;
+    padding: 0 12px 0 8px;
+    border-radius: var(--part-radius-control);
+    color: var(--part-mute);
+    font-weight: 500;
+    outline-offset: -2px;
+  }
+  & .part-composer-kinds [aria-pressed='true'] {
+    background: var(--part-soft);
+    color: var(--part-ink);
+  }
+  & .part-composer-title,
+  & textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 4px 8px;
+    border: 0;
+    outline: 0;
+    background: none;
+  }
+  & .part-composer-title {
+    font-weight: 600;
+  }
+  & textarea {
+    field-sizing: content;
+    min-height: 44px;
+    max-height: calc(10lh + 4px);
+    margin-bottom: 4px;
+    padding-bottom: 0;
+    line-height: 1.55;
+    resize: none;
+  }
+  & :is(input, textarea)::placeholder {
+    color: var(--part-mute);
+    font-weight: 400;
+    opacity: 1;
+  }
+  & textarea:focus-visible,
+  & .part-composer-title:focus-visible {
+    outline: 0;
+  }
+  & .part-problem {
+    padding: 0 8px;
+    color: var(--part-bad-ink);
+  }
+  & .part-composer-foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    min-width: 0;
+  }
+  & :is(.part-composer-day, .part-composer-time, .part-composer-minutes) {
+    height: 32px;
+    padding: 0 8px;
+    border: 0;
+    border-radius: var(--part-radius-control);
+    background: var(--part-raise);
+    box-shadow:
+      inset 0 0 0 1px var(--part-rim),
+      0 1px 2px #0000000a;
+  }
+  & .part-composer-day {
+    width: 128px;
+  }
+  & .part-composer-minutes {
+    display: inline-flex;
+    gap: 4px;
+    align-items: center;
+    color: var(--part-mute);
+  }
+  & .part-composer-minutes input {
+    width: 32px;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: none;
+    color: var(--part-ink);
+    text-align: right;
+  }
+  & .part-composer-remind {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    min-height: 32px;
+    accent-color: var(--part-accent);
+  }
+  & .part-composer-read {
+    color: var(--part-mute);
+    font-size: 13px;
+  }
+  & .part-composer-foot > button.part-button {
+    margin-left: auto;
+  }
+}
+@media (pointer: coarse) {
+  .part-box.part-composer
+    :is(
+      .part-composer-kinds button,
+      .part-composer-day,
+      .part-composer-time,
+      .part-composer-minutes
+    ) {
+    height: 44px;
+    min-height: 44px;
+  }
+  .part-box.part-composer :is(input, textarea) {
+    font-size: 16px;
+  }
+}
+/* On a phone the five kinds stay on one line. */
+@media (max-width: 479px) {
+  .part-box.part-composer .part-composer-kinds button {
+    padding: 0 8px;
+  }
+  .part-box.part-composer .part-composer-kinds .part-icon {
+    display: none;
+  }
+}
+.part-box.part-composer .part-composer-to {
+  padding: 0 12px 4px;
+  color: var(--part-mute);
+  font-size: 13px;
+}

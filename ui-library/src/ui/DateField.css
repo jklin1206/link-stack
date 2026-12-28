@@ -1,0 +1,64 @@
+.part-field [data-empty] {
+  color: var(--part-mute);
+}
+.part-box.part-popup.part-date-popup {
+  max-height: var(--available-height);
+  padding: 12px;
+  border-radius: var(--part-radius);
+
+  & .part-shortcuts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    max-width: 280px;
+    margin-bottom: 12px;
+  }
+  & .part-shortcuts button {
+    padding: 4px 12px;
+    border-radius: var(--part-radius-tag);
+    background: var(--part-soft);
+    font-size: 13px;
+    font-weight: 500;
+  }
+  & .part-shortcuts [aria-pressed='true'] {
+    background: var(--part-accent);
+    color: var(--part-on-accent);
+  }
+  & .part-hint {
+    padding: 8px 12px 0;
+    color: var(--part-mute);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+  }
+  & .part-typed {
+    width: 280px;
+    max-width: 100%;
+    margin-bottom: 12px;
+  }
+  & .part-typed input {
+    width: 100%;
+    min-height: 36px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: var(--part-radius-control);
+    outline: 0;
+    background: var(--part-raise);
+    box-shadow:
+      inset 0 0 0 1px var(--part-rim),
+      0 1px 2px #0000000a;
+  }
+  & .part-typed input:focus {
+    background: var(--part-face);
+    box-shadow: inset 0 0 0 2px var(--part-accent-line);
+  }
+  & .part-typed input::placeholder {
+    color: var(--part-mute);
+    opacity: 1;
+  }
+  @media (pointer: coarse) {
+    & .part-typed input {
+      min-height: 44px;
+      font-size: 16px;
+    }
+  }
+}

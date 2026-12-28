@@ -1,0 +1,13 @@
+{
+  "id": "accordion",
+  "name": "Accordion",
+  "line": "Titles that open to show more.",
+  "use": "People need one or two of many answers.",
+  "avoid": "They need to read it all. Show it.",
+  "instead": ["tabs", "tree"],
+  "rules": [
+    "The title alone says what is inside.",
+    "Never put something that must be read inside."
+  ],
+  "needs": ["faq", "expandable sections", "collapse and expand"]
+}

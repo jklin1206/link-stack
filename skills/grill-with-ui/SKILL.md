@@ -1,6 +1,6 @@
 ---
 name: grill-with-ui
-description: "Run a local browser interview with recommendations and per-question discussion. Use for “grill with ui”, /grill-with-ui with a topic or /grill-with-ui resume."
+description: "Trigger this if the user says 'grill me' or 'grill with ui'."
 ---
 
 # grill-with-ui

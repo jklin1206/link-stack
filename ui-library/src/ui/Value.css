@@ -1,0 +1,45 @@
+.part-figure-link {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+
+  & .part-icon {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    color: var(--part-mute);
+  }
+  /* The whole card takes the press. */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+  &:focus-visible {
+    outline: 0;
+  }
+  &:focus-visible::after {
+    outline: 2px solid var(--part-focus);
+    outline-offset: -2px;
+    border-radius: var(--part-radius-control);
+  }
+  &:active::after {
+    background: color-mix(in srgb, var(--part-ink) 8%, transparent);
+  }
+  @media (hover: hover) {
+    &:hover::after {
+      background: color-mix(in srgb, var(--part-ink) 4%, transparent);
+    }
+  }
+}

@@ -1,0 +1,88 @@
+.part-box.part-breadcrumb {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+
+  & ol {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    color: var(--part-mute);
+  }
+  & li {
+    display: flex;
+    flex: none;
+    align-items: center;
+    white-space: nowrap;
+  }
+  /* Only the page on screen may be cut. */
+  & li[data-page] {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+  & li > .part-icon {
+    width: 12px;
+    margin: 0 6px;
+    opacity: 0.6;
+  }
+  & [aria-current] {
+    overflow: hidden;
+    color: var(--part-ink);
+    font-weight: 500;
+    text-overflow: ellipsis;
+  }
+  & :is(a, button) {
+    border-radius: var(--part-radius-key);
+    outline-offset: 2px;
+  }
+  & :is(a, button):active {
+    background: var(--part-soft);
+    color: var(--part-ink);
+  }
+  & button {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 24px;
+    margin: 0 -4px;
+  }
+  & .part-ruler {
+    position: absolute;
+    visibility: hidden;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  & .part-ruler > span {
+    display: inline-block;
+  }
+  @media (hover: hover) {
+    & a:hover {
+      color: var(--part-ink);
+    }
+    & button:hover {
+      background: var(--part-soft);
+      color: var(--part-ink);
+    }
+  }
+  @media (pointer: coarse) {
+    & :is(a, button) {
+      min-height: 44px;
+      margin-block: -12px;
+      align-content: center;
+      position: relative;
+    }
+    /* A short word is as easy to press as a long one. */
+    & :is(a, button)::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: max(100%, 44px);
+      transform: translateX(-50%);
+    }
+  }
+}

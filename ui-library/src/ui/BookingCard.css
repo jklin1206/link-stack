@@ -1,0 +1,73 @@
+.part-box.part-booking-card {
+  display: flex;
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+  padding: 16px;
+  border-radius: min(var(--part-radius), 16px);
+  background: var(--part-face);
+  box-shadow: var(--part-rest);
+
+  & time {
+    display: grid;
+    flex: none;
+    align-content: start;
+    justify-items: center;
+    width: 56px;
+    height: max-content;
+    padding: 8px 0;
+    border-radius: var(--part-radius-control);
+    background: var(--part-soft);
+    color: var(--part-mute);
+    font-size: 12px;
+    line-height: 16px;
+  }
+  & time strong {
+    color: var(--part-ink);
+    font-size: 24px;
+    line-height: 32px;
+    font-variant-numeric: tabular-nums;
+  }
+  & .part-about {
+    display: grid;
+    flex: 1;
+    gap: 4px;
+    align-content: start;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  & .part-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  & h3 {
+    font-size: 16px;
+  }
+  & p {
+    color: var(--part-mute);
+    font-variant-numeric: tabular-nums;
+  }
+  & .part-who {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    padding-top: 4px;
+    color: var(--part-ink);
+  }
+  & .part-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 8px;
+  }
+  &[data-past] {
+    background: var(--part-fill);
+    box-shadow: none;
+  }
+  &[data-past] h3 {
+    color: var(--part-mute);
+  }
+}

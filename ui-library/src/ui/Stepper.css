@@ -1,0 +1,75 @@
+.part-box.part-stepper {
+  container-type: inline-size;
+  display: flex;
+  gap: 8px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  & li {
+    position: relative;
+    display: flex;
+    flex: 1 1 auto;
+    gap: 8px;
+    align-items: center;
+    color: var(--part-mute);
+  }
+  & li:last-child {
+    flex: none;
+  }
+  & li:not(:last-child)::after {
+    content: '';
+    flex: 1;
+    min-width: 8px;
+    height: 1px;
+    background: var(--part-rim);
+  }
+  & li > * {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  & [data-state='now'] {
+    color: var(--part-ink);
+  }
+  & .part-mark {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--part-soft);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+  & [data-state='now'] .part-mark {
+    background: var(--part-accent);
+    color: var(--part-on-accent);
+  }
+  & [data-state='done'] .part-mark {
+    background: var(--part-ok);
+    color: var(--part-ok-ink);
+  }
+  & .part-icon {
+    width: 13px;
+    height: 13px;
+    stroke-width: 2.2;
+  }
+  @container (max-width: 219px) {
+    & li:not(:last-child)::after {
+      display: none;
+    }
+  }
+  @container (max-width: 519px) {
+    & li:not([data-state='now']) .part-name {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+}

@@ -1,0 +1,240 @@
+.part-box.part-public {
+  container: part-public / inline-size;
+  --part-public-width: 1120px;
+  /* What stays at the top. Sticky parts of a page start below it. */
+  --part-frame-top: 64px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  max-height: 100dvh;
+  overflow: hidden auto;
+  background: var(--part-page);
+  scroll-padding-top: var(--part-frame-top);
+
+  &[data-width='narrow'] {
+    --part-public-width: 760px;
+  }
+  &[data-width='wide'] {
+    --part-public-width: 1248px;
+  }
+  &[data-brand] {
+    --part-accent: var(--part-brand-light-accent);
+    --part-on-accent: var(--part-brand-light-on-accent);
+    --part-accent-line: var(--part-brand-light-accent-line);
+    --part-focus: var(--part-brand-light-focus);
+    --part-link: var(--part-brand-light-link);
+    --part-chart-solo: var(--part-brand-light-chart-solo);
+    --part-chosen: color-mix(in srgb, var(--part-accent-line) 7%, var(--part-face));
+    --part-chosen-line: color-mix(in srgb, var(--part-accent-line) 32%, transparent);
+  }
+  [data-part-theme='dark'] &[data-brand] {
+    --part-accent: var(--part-brand-dark-accent);
+    --part-on-accent: var(--part-brand-dark-on-accent);
+    --part-accent-line: var(--part-brand-dark-accent-line);
+    --part-focus: var(--part-brand-dark-focus);
+    --part-link: var(--part-brand-dark-link);
+    --part-chart-solo: var(--part-brand-dark-chart-solo);
+  }
+  & .part-public-column {
+    width: 100%;
+    max-width: calc(var(--part-public-width) + 64px);
+    margin: 0 auto;
+    padding-inline: 32px;
+  }
+  & > header {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    flex: none;
+    padding-top: env(safe-area-inset-top);
+    background: var(--part-page);
+    box-shadow: inset 0 -1px 0 var(--part-line);
+  }
+  & > header > div {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    height: 64px;
+  }
+  & .part-public-brand {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    min-width: 0;
+    min-height: 40px;
+    font-size: 16px;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+  }
+  & .part-public-brand > i {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: calc(var(--part-radius-control) * 0.66);
+    background: var(--part-accent);
+    color: var(--part-on-accent);
+    font-size: 14px;
+    font-style: normal;
+  }
+  & .part-public-brand > span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  & > header nav {
+    min-width: 0;
+  }
+  & > header nav .part-strip-scroll {
+    width: auto;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+  }
+  & > header nav button {
+    outline-offset: -2px;
+  }
+  & > header nav ul {
+    display: flex;
+    gap: 4px;
+  }
+  & > header nav button {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    min-height: 36px;
+    padding: 0 12px;
+    border-radius: var(--part-radius-control);
+    color: var(--part-mute);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  /* The heavier word holds the width, so nothing shifts when the page changes. */
+  & > header nav button::after {
+    content: attr(data-keep) / '';
+    height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    font-weight: 600;
+  }
+  & > header nav button[aria-current] {
+    background: var(--part-soft);
+    color: var(--part-ink);
+    font-weight: 600;
+  }
+  & .part-public-search {
+    flex: 0 1 240px;
+    min-width: 0;
+    margin-left: auto;
+  }
+  & .part-public-actions {
+    display: flex;
+    flex: none;
+    gap: 8px;
+    align-items: center;
+    margin-left: auto;
+  }
+  & .part-public-search + .part-public-actions {
+    margin-left: 0;
+  }
+  & > main {
+    flex: 1 0 auto;
+    padding-block: 32px 64px;
+  }
+  & > footer {
+    flex: none;
+    box-shadow: inset 0 1px 0 var(--part-line);
+    color: var(--part-mute);
+    font-size: 13px;
+  }
+  & > footer > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    justify-content: space-between;
+    align-items: center;
+    padding-block: 20px max(20px, env(safe-area-inset-bottom));
+  }
+  & > footer ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+  }
+  & > footer :is(a, button) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+    text-decoration: none;
+  }
+  & > header nav button:active,
+  & > footer :is(a, button):active {
+    color: var(--part-ink);
+    opacity: 0.6;
+  }
+  @media (hover: hover) {
+    & > header nav button:hover,
+    & > footer :is(a, button):hover {
+      color: var(--part-ink);
+    }
+  }
+  @media (pointer: coarse) {
+    & > header nav button,
+    & > footer :is(a, button),
+    & .part-public-brand {
+      min-width: 44px;
+      min-height: 44px;
+    }
+  }
+  /* A phone header is taller, so it scrolls away with the page. */
+  @container part-public (max-width: 760px) {
+    & > header {
+      position: static;
+    }
+    & > main {
+      --part-frame-top: 0px;
+    }
+    & .part-public-column {
+      padding-inline: 16px;
+    }
+    & > header > div {
+      flex-wrap: wrap;
+      gap: 0 12px;
+      height: auto;
+      padding-top: 8px;
+    }
+    & .part-public-brand {
+      flex: 1;
+    }
+    & .part-public-actions {
+      order: 1;
+    }
+    & .part-public-search {
+      order: 2;
+      flex: 1 0 100%;
+      padding-block: 4px;
+    }
+    & > header nav {
+      order: 3;
+      /* Wider than the line by its own margins, so it never shares one with the name. */
+      flex: 1 0 calc(100% + 16px);
+      margin-inline: -8px;
+    }
+    & > header nav ul {
+      gap: 0;
+    }
+    & > header nav button {
+      min-height: 44px;
+      padding: 0 8px;
+      border-radius: 0;
+    }
+    & > header nav button[aria-current] {
+      background: none;
+      box-shadow: inset 0 -2px 0 var(--part-accent-line);
+    }
+    & > main {
+      padding-block: 20px 48px;
+    }
+  }
+}

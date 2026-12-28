@@ -1,0 +1,10 @@
+{
+  "id": "progress-ring",
+  "name": "Progress ring",
+  "line": "How far, in a small round space.",
+  "use": "A card or a row has no room for a bar.",
+  "avoid": "There is room. Use a progress bar.",
+  "instead": ["progress-bar"],
+  "rules": ["The number sits in the middle."],
+  "needs": ["circular progress", "completion in a circle", "donut percent"]
+}

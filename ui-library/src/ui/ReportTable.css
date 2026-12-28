@@ -1,0 +1,55 @@
+.part-panel.part-table.part-report {
+  & tbody th,
+  & tfoot th {
+    border-top: 1px solid var(--part-line);
+    color: var(--part-ink);
+    font-size: 14px;
+    font-weight: 400;
+    text-align: left;
+  }
+  & thead th:first-child {
+    text-align: left;
+  }
+  & .part-report-group th {
+    height: 40px;
+    padding-top: 8px;
+    font-weight: 600;
+  }
+  /* The name of a group stays in view while the numbers scroll under it. */
+  & .part-report-group span {
+    position: sticky;
+    left: var(--part-pad);
+  }
+  & .part-report-sub > * {
+    font-weight: 600;
+  }
+  & tfoot > tr > * {
+    border-top: 1px solid var(--part-edge);
+    font-weight: 600;
+  }
+  @container (max-width: 519px) {
+    & .part-report-group th {
+      flex: 1;
+      height: auto;
+    }
+    & .part-report-group::after {
+      content: none;
+    }
+    & .part-report-group span {
+      position: static;
+    }
+    & .part-report-group {
+      min-height: 36px;
+      padding-block: 12px 4px;
+    }
+    & tfoot > tr {
+      border-top-color: var(--part-edge);
+    }
+    & :is(.part-report-sub, tfoot tr) [data-narrow] {
+      font-weight: 600;
+    }
+    & :is(.part-report-sub, tfoot tr) [data-narrow='fact'] {
+      font-weight: 500;
+    }
+  }
+}

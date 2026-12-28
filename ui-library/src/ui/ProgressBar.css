@@ -1,0 +1,30 @@
+.part-box.part-progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px 16px;
+  width: 100%;
+
+  & .part-amount {
+    color: var(--part-mute);
+    font-variant-numeric: tabular-nums;
+  }
+  & .part-track {
+    grid-column: 1 / -1;
+    height: 6px;
+    border-radius: 4px;
+    overflow: hidden;
+    background: var(--part-line);
+  }
+  & .part-problem {
+    grid-column: 1 / -1;
+    color: var(--part-bad-ink);
+  }
+  &[data-bad] .part-fill {
+    background: var(--part-bad-ink);
+  }
+  & .part-fill {
+    border-radius: 4px;
+    background: var(--part-accent-line);
+    transition: width 0.28s var(--part-ease);
+  }
+}

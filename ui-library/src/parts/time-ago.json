@@ -1,0 +1,14 @@
+{
+  "id": "time-ago",
+  "name": "Time ago",
+  "line": "How long ago something happened.",
+  "use": "People need to know how fresh something is.",
+  "avoid": "The exact day matters, such as when a payment is due. Show the date.",
+  "instead": ["timeline", "activity-feed"],
+  "rules": [
+    "After a week it shows the date, with the month as a word.",
+    "A press shows the full time, and a screen reader says it.",
+    "It counts on by itself."
+  ],
+  "needs": ["last updated 5 minutes ago", "relative time", "timestamp", "how fresh is this data"]
+}

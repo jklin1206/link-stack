@@ -1,0 +1,19 @@
+{
+  "id": "idea-form",
+  "name": "Idea form",
+  "line": "A new idea, with the ones that look the same while the person types.",
+  "use": "People post ideas, bugs or requests.",
+  "avoid": "It is a long form with many fields. Use a form screen.",
+  "instead": ["feedback-screen", "text-area"],
+  "rules": [
+    "Similar ideas show while the person types, so they vote and do not post twice.",
+    "Nothing typed is lost when the post fails."
+  ],
+  "needs": [
+    "submit a feature request",
+    "share an idea form",
+    "duplicate detection while typing",
+    "new post form",
+    "suggest a feature box"
+  ]
+}

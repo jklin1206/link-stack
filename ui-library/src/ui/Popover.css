@@ -1,0 +1,8 @@
+.part-box.part-popup.part-popover {
+  display: grid;
+  gap: 12px;
+  width: 300px;
+  max-height: var(--available-height);
+  padding: 16px;
+  border-radius: var(--part-radius);
+}

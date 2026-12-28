@@ -1,0 +1,13 @@
+{
+  "id": "share-bar",
+  "name": "Share bar",
+  "line": "What a whole is made of.",
+  "use": "People ask how a total splits up.",
+  "avoid": "The parts change over time. Use stacked bars.",
+  "instead": ["bar-chart"],
+  "rules": [
+    "Two to six parts. Put the rest in \"Other\".",
+    "Every part has its name, amount and share."
+  ],
+  "needs": ["pie chart", "donut", "breakdown of cost", "share of total", "proportion"]
+}

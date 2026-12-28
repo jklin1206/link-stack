@@ -1,0 +1,77 @@
+.part-box.part-usage-list {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(96px, 1fr) minmax(120px, 2fr) auto;
+  column-gap: 24px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-variant-numeric: tabular-nums;
+
+  & li {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    align-items: center;
+    padding: 12px 0;
+    border-top: 1px solid var(--part-line);
+  }
+  & li:first-child {
+    border-top: 0;
+  }
+  & li > div:first-child {
+    display: grid;
+    min-width: 0;
+  }
+  & strong {
+    font-weight: 500;
+  }
+  & li > div > span {
+    color: var(--part-mute);
+    font-size: 13px;
+  }
+  & li > span {
+    grid-column: 3;
+    color: var(--part-mute);
+    text-align: right;
+  }
+  & .part-track {
+    height: 8px;
+    border-radius: 4px;
+    overflow: hidden;
+    background: var(--part-soft);
+  }
+  & .part-track div {
+    height: 100%;
+    border-radius: 4px;
+    background: var(--part-accent-line);
+  }
+  & [data-level='near'] .part-track div {
+    background: var(--part-you-ink);
+  }
+  & [data-level='full'] .part-track div {
+    background: var(--part-bad-ink);
+  }
+  & [data-level='near'] > div > span {
+    color: var(--part-you-ink);
+  }
+  & [data-level='full'] > div > span {
+    color: var(--part-bad-ink);
+  }
+  @container (max-width: 479px) {
+    & li {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 8px 16px;
+    }
+    & li > div:first-child {
+      grid-area: 1 / 1;
+    }
+    & li > span {
+      grid-area: 1 / 2;
+    }
+    & .part-track {
+      grid-column: 1 / -1;
+    }
+  }
+}

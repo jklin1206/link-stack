@@ -1,0 +1,28 @@
+.part-box.part-file-drop {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  width: 100%;
+  padding: 24px 20px;
+  border-radius: var(--part-radius);
+  background: var(--part-face);
+  outline: 1.5px dashed var(--part-rim);
+  outline-offset: -1.5px;
+  color: var(--part-mute);
+  text-align: center;
+
+  &[data-over] {
+    background: var(--part-busy);
+    outline-color: var(--part-busy-ink);
+  }
+  & strong {
+    margin-top: 6px;
+    color: var(--part-ink);
+  }
+  & button.part-button {
+    margin-top: 12px;
+  }
+  & .part-problem {
+    color: var(--part-bad-ink);
+  }
+}

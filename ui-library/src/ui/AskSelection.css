@@ -1,0 +1,56 @@
+.part-box.part-ask-selection {
+  position: relative;
+  width: 100%;
+  font-size: 16px;
+  line-height: 1.65;
+
+  & p + p {
+    margin-top: 12px;
+  }
+  & .part-bar {
+    position: absolute;
+    z-index: 5;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    width: min(300px, 100%);
+    padding: 8px;
+    border-radius: calc(var(--part-radius-control) + 6px);
+    background: var(--part-face);
+    box-shadow: var(--part-shadow);
+    font-size: 14px;
+    line-height: 1.45;
+    animation: part-ask-in 0.14s var(--part-ease);
+  }
+  & input {
+    flex: 1;
+    min-width: 0;
+    padding: 0 8px;
+    border: 0;
+    outline: 0;
+    background: none;
+  }
+  & input::placeholder {
+    color: var(--part-mute);
+    opacity: 1;
+  }
+  & .part-bar > button:not(.part-button) {
+    padding: 4px 12px;
+    border-radius: var(--part-radius-tag);
+    background: var(--part-soft);
+    font-size: 13px;
+    font-weight: 500;
+  }
+  & button.part-button {
+    padding: 0 8px;
+  }
+  & [role='alert'] {
+    color: var(--part-bad-ink);
+  }
+}
+@keyframes part-ask-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}

@@ -1,0 +1,78 @@
+.part-field .part-phone {
+  padding-left: 4px;
+
+  & .part-country button {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    min-height: 32px;
+    padding: 0 8px;
+    border-radius: calc(var(--part-radius-control) - 4px);
+    font-variant-numeric: tabular-nums;
+  }
+  & .part-country :is(span + span, .part-icon) {
+    color: var(--part-mute);
+  }
+  & .part-country button:is(:active, [data-popup-open]) {
+    background: var(--part-soft);
+  }
+  & input {
+    font-variant-numeric: tabular-nums;
+  }
+  @media (hover: hover) {
+    & .part-country button:hover {
+      background: var(--part-soft);
+    }
+  }
+  @media (pointer: coarse) {
+    padding-left: 0;
+
+    & .part-country button {
+      min-height: 44px;
+      border-radius: var(--part-radius-control);
+    }
+  }
+}
+.part-box.part-popup.part-countries {
+  width: 300px;
+  padding-top: 0;
+
+  & .part-find {
+    position: sticky;
+    z-index: 1;
+    top: 0;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin: 0 -4px 4px;
+    padding: 0 16px;
+    background: var(--part-face);
+    box-shadow: 0 1px 0 var(--part-line);
+    color: var(--part-mute);
+  }
+  & .part-find input {
+    flex: 1;
+    min-width: 0;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: none;
+    color: var(--part-ink);
+  }
+  & .part-find ::placeholder {
+    color: var(--part-mute);
+    opacity: 1;
+  }
+  & .part-item {
+    scroll-margin-top: 52px;
+  }
+  & .part-last {
+    font-variant-numeric: tabular-nums;
+  }
+  @media (pointer: coarse) {
+    & .part-find input {
+      font-size: 16px;
+    }
+  }
+}

@@ -1,0 +1,114 @@
+.part-box.part-side-menu {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 16px 12px;
+
+  & .part-title {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    min-height: 32px;
+    margin-bottom: 12px;
+    padding: 0 12px;
+    font-size: 16px;
+    letter-spacing: -0.01em;
+  }
+  & .part-title > span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  & .part-title > :is(img, svg) {
+    flex: none;
+    height: 24px;
+  }
+  & .part-start {
+    display: grid;
+    gap: 8px;
+    margin-bottom: 16px;
+    padding: 0 4px;
+  }
+  & .part-groups {
+    flex: 1;
+    display: grid;
+    gap: 20px;
+    align-content: start;
+    overflow-y: auto;
+  }
+  & p {
+    padding: 0 12px 4px;
+    color: var(--part-mute);
+    font-size: 12px;
+    font-weight: 500;
+  }
+  & a {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    min-height: 36px;
+    padding: 0 12px;
+    border-radius: calc(var(--part-radius-control) - 1px);
+    outline-offset: -2px;
+    -webkit-tap-highlight-color: transparent;
+  }
+  & a > span:first-of-type {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  & a .part-icon,
+  & .part-count {
+    color: var(--part-mute);
+    font-variant-numeric: tabular-nums;
+  }
+  & [aria-current] {
+    background: color-mix(in srgb, var(--part-ink) 7%, transparent);
+    font-weight: 600;
+  }
+  & a .part-count {
+    font-weight: 400;
+  }
+  & a .part-count[data-urgent] {
+    flex: none;
+    min-width: 20px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: var(--part-bad-ink);
+    color: var(--part-face);
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+  }
+  & [aria-current] .part-icon {
+    color: var(--part-ink);
+  }
+  & i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--part-busy-ink);
+  }
+  & .part-foot {
+    padding: 12px 4px 0;
+  }
+  & .part-foot > span {
+    padding: 0 8px;
+  }
+  @media (hover: hover) {
+    & a:not([aria-current]):hover {
+      background: color-mix(in srgb, var(--part-ink) 4%, transparent);
+    }
+  }
+  /* After hover, or a mouse press shows nothing. */
+  & a:active:not([hidden]) {
+    background: var(--part-pressed);
+  }
+  @media (pointer: coarse) {
+    & a {
+      min-height: 44px;
+    }
+  }
+}

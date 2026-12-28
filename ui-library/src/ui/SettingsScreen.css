@@ -1,0 +1,11 @@
+.part-app .part-settings-page {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+
+  & .part-settings-body {
+    display: grid;
+    gap: 32px;
+    padding-top: 12px;
+  }
+}

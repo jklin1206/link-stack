@@ -1,0 +1,59 @@
+.part-panel.part-notifications {
+  overflow: hidden;
+
+  & .part-top {
+    min-height: 60px;
+    padding-block: 12px;
+  }
+  & > p {
+    padding: 16px var(--part-pad) 32px;
+    color: var(--part-mute);
+    text-align: center;
+  }
+  & li button {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    width: 100%;
+    padding: 12px var(--part-pad);
+    border-top: 1px solid var(--part-line);
+    outline-offset: -2px;
+  }
+  & li button {
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+  & .part-skeleton {
+    padding: 0 var(--part-pad) 16px;
+  }
+  & .part-notifications-all {
+    width: 100%;
+    min-height: 44px;
+    border-top: 1px solid var(--part-line);
+    color: var(--part-link);
+    font-weight: 500;
+    text-align: center;
+    outline-offset: -2px;
+  }
+  & li button > span:nth-child(2) {
+    flex: 1;
+    text-wrap: pretty;
+  }
+  & li button > span > span {
+    display: block;
+    color: var(--part-mute);
+    font-size: 13px;
+  }
+  & i {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--part-busy-ink);
+  }
+  @media (hover: hover) {
+    & li button:hover {
+      background: color-mix(in srgb, var(--part-soft) 60%, transparent);
+    }
+  }
+}

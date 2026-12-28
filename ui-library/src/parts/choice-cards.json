@@ -1,0 +1,10 @@
+{
+  "id": "choice-cards",
+  "name": "Choice cards",
+  "line": "One choice where each needs a line of help.",
+  "use": "The choices need a short explanation, such as plans or roles.",
+  "avoid": "The words explain themselves. Use a radio group.",
+  "instead": ["radio-group"],
+  "rules": ["One line of help for each.", "The whole card takes the press."],
+  "needs": ["choose a plan", "pick a role with a description", "option cards"]
+}

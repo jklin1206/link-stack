@@ -1,0 +1,75 @@
+---
+name: verify-library
+description: Check the home, search, one item of each level and dark mode on the library site.
+---
+
+Start the site with `npm start` (http://127.0.0.1:48796). The data is invented and lives in the page, so nothing is stored but the theme.
+
+It walks through finding a part, using a screen, a flow, a block and a control, and the three views. `npm run e2e` covers every other part, each control by keyboard, phones and failures.
+
+```link-browser
+{"path":"","sideways":".menu, .part-board","steps":[
+  {"see":"Everything a work app needs"},
+  {"click":"Queue screen"},
+  {"see":"The whole page for work that waits for a person."},
+  {"click":"Approve Harbor Tooling, INV-2207"},
+  {"keyboard":"Undo Harbor Tooling, INV-2207","value":"Enter"},
+  {"click":"Code"},
+  {"hidden":"Approved today"},
+  {"click":"For agents"},
+  {"hidden":"Approved today"},
+  {"click":"Preview"},
+  {"click":"Approve many"},
+  {"click":"Approve 3"},
+  {"click":"Undo"},
+  {"see":"Kestrel Supply"},
+  {"fill":"Search the library","value":"date picker"},
+  {"click":"Date field"},
+  {"see":"Trucks leave every weekday."},
+  {"fill":"Search the library","value":"suggested edits"},
+  {"click":"Changes"},
+  {"click":"Apply"},
+  {"see":"3 applied"},
+  {"fill":"Search the library","value":"kanban"},
+  {"click":"Board"},
+  {"click":"Move Winter gloves"},
+  {"click":"Quoted"},
+  {"see":"400 pairs, by Jan 28"},
+  {"fill":"Search the library","value":"review screen"},
+  {"click":"Review screen"},
+  {"click":"Reject"},
+  {"see":"Rejected: Pay Harbor Tooling $1,556"},
+  {"click":"Undo"},
+  {"see":"1 of 3"},
+  {"fill":"Search the library","value":"some rows failed"},
+  {"click":"Bulk result"},
+  {"click":"Try 2 again"},
+  {"see":"39 orders sent, 1 not"},
+  {"fill":"Search the library","value":"errors in a form"},
+  {"click":"Form problems"},
+  {"click":"Add supplier"},
+  {"see":"3 fields need a change"},
+  {"fill":"Search the library","value":"new order form"},
+  {"click":"Form screen"},
+  {"click":"Create order"},
+  {"see":"2 fields need a change"},
+  {"fill":"Search the library","value":"pricing table"},
+  {"click":"Plan cards"},
+  {"click":"Choose Company"},
+  {"see":"$900 a month for 12 people, from today. The rest of this month is taken off."},
+  {"click":"Cancel"},
+  {"fill":"Search the library","value":"model writes the answer"},
+  {"click":"Streamed text"},
+  {"click":"Write it again"},
+  {"see":"Northline costs $160 less, but it would be four days late. The Dayton line would stand still from January 2."},
+  {"fill":"Search the library","value":"toast"},
+  {"click":"Toast"},
+  {"click":"Send all"},
+  {"see":"12 orders sent"},
+  {"click":"Dark"},
+  {"reload":true},
+  {"see":"Light"},
+  {"click":"Light"},
+  {"see":"Dark"}
+]}
+```

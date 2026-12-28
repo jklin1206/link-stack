@@ -1,0 +1,14 @@
+{
+  "id": "tag",
+  "name": "Tag",
+  "file": "Controls",
+  "line": "The state of a thing, in one or two words.",
+  "use": "A row or a page has a state.",
+  "avoid": "It can be pressed. Use a filter chip.",
+  "instead": ["filter-chips"],
+  "rules": [
+    "The word says the state. The color only repeats it.",
+    "The same state has the same color everywhere."
+  ],
+  "needs": ["status label", "badge", "pill that shows late or done"]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "source-list",
+  "name": "Source list",
+  "line": "What the agent read, word for word.",
+  "use": "People must be able to check an answer.",
+  "avoid": "One source is enough. Put it in the sentence.",
+  "instead": ["answer"],
+  "rules": ["It shows the lines that were used, not only the name.", "The name opens the source."],
+  "needs": ["list of references", "documents used for an answer", "evidence", "passages"]
+}

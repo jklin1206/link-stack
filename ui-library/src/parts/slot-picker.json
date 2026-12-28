@@ -1,0 +1,22 @@
+{
+  "id": "slot-picker",
+  "name": "Slot picker",
+  "line": "Choose a day, then a free time.",
+  "use": "People book a time: a visit, a table, a call.",
+  "avoid": "People set any time they like. Use the time field.",
+  "instead": ["week-strip", "time-field", "booking-screen", "day-calendar"],
+  "rules": [
+    "Times outside working hours are folded behind one entry, and a taken time says why when it can.",
+    "Times stand under morning, afternoon and evening.",
+    "A time that was just taken stays in place, struck out.",
+    "A full day offers the waitlist and the next free day.",
+    "The time zone is named."
+  ],
+  "needs": [
+    "appointment time slot picker",
+    "pick a free time to book",
+    "available times for a day",
+    "book a slot with time zone",
+    "waitlist when fully booked"
+  ]
+}

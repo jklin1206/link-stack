@@ -1,0 +1,63 @@
+.part-panel.part-ranked {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  padding: var(--part-pad);
+
+  & h2 {
+    font-size: 16px;
+  }
+  & > p {
+    color: var(--part-mute);
+  }
+  & ol {
+    display: grid;
+    gap: 4px;
+    margin: 0 -8px;
+  }
+  & li > * {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px 16px;
+    width: 100%;
+    padding: 8px;
+    border-radius: var(--part-radius-control);
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+  & li > * > span:first-child {
+    font-weight: 500;
+  }
+  & li > * > span:first-child > span {
+    display: block;
+    color: var(--part-mute);
+    font-size: 13px;
+    font-weight: 400;
+  }
+  & li > * > span:nth-child(2) {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  & li > * > i {
+    grid-column: 1 / -1;
+    display: block;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--part-soft);
+  }
+  & i > i {
+    display: block;
+    height: 100%;
+    border-radius: 2px;
+    background: var(--part-chart-solo);
+    transition: width var(--part-move) var(--part-glide);
+  }
+  @media (hover: hover) {
+    & li > button:hover {
+      background: var(--part-fill);
+    }
+  }
+}
+.part-panel.part-ranked li > button:active:not(:disabled) {
+  background: var(--part-pressed);
+}

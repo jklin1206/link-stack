@@ -1,0 +1,23 @@
+svg.part-sparkline {
+  display: inline-block;
+  width: 96px;
+  height: 28px;
+  vertical-align: middle;
+
+  & polyline {
+    fill: none;
+    stroke: var(--part-chart-solo);
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  & circle {
+    fill: var(--part-chart-solo);
+  }
+}
+span.part-sparkline {
+  display: inline-block;
+  width: 96px;
+  color: var(--part-mute);
+  text-align: center;
+}

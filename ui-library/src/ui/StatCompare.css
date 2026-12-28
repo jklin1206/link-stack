@@ -1,0 +1,44 @@
+.part-panel.part-stat-compare {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  padding: 16px var(--part-pad);
+
+  & > p:first-child {
+    color: var(--part-mute);
+  }
+  /* The two stand side by side, and go under each other only when they do not fit. */
+  & dl {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 32px;
+    align-items: flex-end;
+    margin: 0;
+  }
+  & dl > div {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+  & dt {
+    color: var(--part-mute);
+    font-size: 13px;
+  }
+  & dd {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.022em;
+  }
+  & dl > div + div dd {
+    color: var(--part-mute);
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+  & .part-stat-compare-change {
+    font-size: 13px;
+  }
+}

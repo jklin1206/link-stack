@@ -1,0 +1,54 @@
+.part-tour {
+  & .part-tour-spot {
+    position: fixed;
+    z-index: 70;
+    border-radius: var(--part-radius-control);
+    box-shadow:
+      0 0 0 2px var(--part-accent-line),
+      0 0 0 100vmax #1b203340;
+    pointer-events: none;
+    transition:
+      top 0.2s var(--part-ease),
+      left 0.2s var(--part-ease),
+      width 0.2s var(--part-ease),
+      height 0.2s var(--part-ease);
+  }
+  & .part-box.part-tour-card {
+    position: fixed;
+    z-index: 71;
+    display: grid;
+    gap: 8px;
+    width: min(320px, calc(100vw - 24px));
+    padding: 16px;
+    border-radius: var(--part-radius);
+    background: var(--part-face);
+    box-shadow: var(--part-shadow);
+    outline-offset: 2px;
+  }
+  & .part-tour-card > div {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  & .part-tour-card strong {
+    flex: 1;
+    font-size: 16px;
+  }
+  & .part-tour-card p {
+    color: var(--part-mute);
+  }
+  & .part-tour-card > div:last-child {
+    margin-top: 8px;
+  }
+  & .part-tour-card > div:last-child > span {
+    flex: 1;
+    color: var(--part-mute);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .part-tour .part-tour-spot {
+    transition: none;
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "id": "divider",
+  "name": "Divider",
+  "line": "A line between two groups.",
+  "use": "Space alone does not separate them.",
+  "avoid": "A heading or space is enough.",
+  "instead": [],
+  "rules": ["Try space first.", "A word in the middle names what follows."],
+  "needs": ["separator line", "or between two choices", "date heading in a chat"]
+}

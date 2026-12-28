@@ -1,0 +1,10 @@
+{
+  "id": "segmented-control",
+  "name": "Segmented control",
+  "line": "Shows the same thing in another way.",
+  "use": "There are two to five views of the same data.",
+  "avoid": "The parts are different content. Use tabs.",
+  "instead": ["tabs", "radio-group"],
+  "rules": ["Two to five short words.", "It changes the view at once."],
+  "needs": ["switch between week and month", "list or board view", "toggle between two views"]
+}

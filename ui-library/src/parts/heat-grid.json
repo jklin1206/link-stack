@@ -1,0 +1,21 @@
+{
+  "id": "heat-grid",
+  "name": "Heat grid",
+  "line": "How busy each hour of each day is.",
+  "use": "You show a pattern by weekday and hour, to plan staff or slots.",
+  "avoid": "You show a change over time. Use the line chart.",
+  "instead": ["bar-chart", "line-chart", "day-calendar"],
+  "rules": [
+    "The peak is said in words.",
+    "A hover, the focus or a press says the value.",
+    "A table holds every number for screen readers.",
+    "Each hour shows its number, so color is not the only sign."
+  ],
+  "needs": [
+    "busiest hours heatmap",
+    "activity by weekday and hour",
+    "when are we busy",
+    "punch card chart",
+    "peak times grid"
+  ]
+}

@@ -1,0 +1,114 @@
+.part-box.part-facts {
+  display: grid;
+  gap: 2px;
+  width: 100%;
+  margin: 0;
+
+  & > div {
+    display: grid;
+    /* One width for every list on a page. An app sets another with `--part-label-width`. */
+    grid-template-columns: min(var(--part-label-width, 144px), 50%) minmax(0, 1fr);
+    gap: 8px;
+    align-items: center;
+    min-height: 32px;
+  }
+  & dt {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    color: var(--part-mute);
+    font-size: 13px;
+  }
+  & dd {
+    min-width: 0;
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+  /* The copy button stands right after the value. */
+  & dd:has(> .part-copy-button) {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  & dd:has(> .part-copy-button) > .part-inline-edit {
+    flex: 1;
+  }
+  & .part-fact-read {
+    min-width: 0;
+    font-variant-numeric: tabular-nums;
+  }
+  & .part-fact-read a {
+    color: var(--part-link);
+  }
+  & .part-fact-button,
+  & .part-inline-edit > button {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    max-width: 100%;
+    min-height: 32px;
+    margin: 0 0 0 -8px;
+    padding: 0 8px;
+    border-radius: var(--part-radius-control);
+    font-variant-numeric: tabular-nums;
+    text-align: left;
+    cursor: pointer;
+  }
+  & .part-fact-button > span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  & .part-fact-button > .part-icon {
+    width: 12px;
+    height: 12px;
+    color: var(--part-mute);
+    opacity: 0;
+  }
+  & .part-fact-button:is(:focus-visible, [data-popup-open]) {
+    background: var(--part-soft);
+  }
+  & .part-fact-button:is(:focus-visible, [data-popup-open]) > .part-icon {
+    opacity: 1;
+  }
+  @media (hover: hover) {
+    & .part-fact-button:hover {
+      background: var(--part-soft);
+    }
+    & .part-fact-button:hover > .part-icon {
+      opacity: 1;
+    }
+  }
+  & .part-inline-edit {
+    display: flex;
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+  & .part-inline-edit input {
+    width: 100%;
+  }
+  & .part-fact-date {
+    width: 100%;
+    max-width: 176px;
+    height: 32px;
+    padding: 0 8px;
+    border: 0;
+    border-radius: var(--part-radius-control);
+    background: var(--part-fill);
+    box-shadow: inset 0 0 0 1.5px var(--part-focus);
+  }
+  &[data-look='stacked'] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 40px;
+  }
+  &[data-look='stacked'] > div {
+    display: grid;
+    grid-template-columns: minmax(0, auto);
+    gap: 0;
+    align-content: start;
+  }
+}
+@media (pointer: coarse) {
+  .part-box.part-facts :is(.part-fact-button, .part-inline-edit > button) {
+    min-height: 44px;
+  }
+}

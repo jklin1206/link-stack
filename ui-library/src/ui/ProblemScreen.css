@@ -1,0 +1,35 @@
+.part-box.part-problem-screen {
+  display: grid;
+  place-content: safe center;
+  place-items: center;
+  width: 100%;
+  height: 100dvh;
+  max-height: 100%;
+  overflow-y: auto;
+  padding: 32px 20px;
+  background: var(--part-page);
+  text-align: center;
+
+  & h1 {
+    font-size: 28px;
+    line-height: 1.2;
+    letter-spacing: -0.028em;
+    text-wrap: balance;
+  }
+  & p {
+    max-width: 44ch;
+    margin-top: 12px;
+    color: var(--part-mute);
+    font-size: 16px;
+    text-wrap: balance;
+  }
+  & > div {
+    display: flex;
+    gap: 8px;
+    margin-top: 24px;
+  }
+  & div + p {
+    margin-top: 32px;
+    font-size: 13px;
+  }
+}

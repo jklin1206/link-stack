@@ -1,0 +1,65 @@
+.part-box.part-segments {
+  position: relative;
+  display: inline-flex;
+  max-width: 100%;
+  padding: 4px;
+  border-radius: calc(var(--part-radius-control) + 1px);
+  background: var(--part-soft);
+
+  & .part-slide {
+    position: absolute;
+    top: 3px;
+    bottom: 3px;
+    left: 0;
+    border-radius: calc(var(--part-radius-control) - 2px);
+    background: var(--part-face);
+    box-shadow:
+      0 0 0 0.5px #00000014,
+      0 1px 3px #0000001f;
+    transition:
+      transform 0.2s var(--part-ease),
+      width 0.2s var(--part-ease);
+  }
+  & label {
+    position: relative;
+    flex: 1 0 auto;
+    padding: 4px 12px;
+    border-radius: calc(var(--part-radius-control) - 2px);
+    color: var(--part-mute);
+    font-weight: 500;
+    text-align: center;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  & label:has(:checked) {
+    color: var(--part-ink);
+  }
+  & label:has(:focus-visible) {
+    outline: 2px solid var(--part-focus);
+  }
+  & input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: inherit;
+  }
+  @media (hover: hover) {
+    & label:hover {
+      color: var(--part-ink);
+    }
+  }
+  @media (pointer: coarse) {
+    & label {
+      padding-block: 8px;
+    }
+    & input {
+      top: -4px;
+      height: calc(100% + 8px);
+    }
+  }
+}
+[data-part-theme='dark'] .part-segments .part-slide {
+  background: #45464e;
+}

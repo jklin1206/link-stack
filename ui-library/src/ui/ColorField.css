@@ -1,0 +1,127 @@
+.part-field .part-color {
+  padding-left: 4px;
+
+  & .part-swatch {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    min-height: 32px;
+    padding: 0 8px;
+    border-radius: calc(var(--part-radius-control) - 4px);
+    color: var(--part-mute);
+  }
+  & .part-swatch i {
+    width: 20px;
+    height: 20px;
+    border-radius: 6px;
+    box-shadow: inset 0 0 0 1px var(--part-line);
+  }
+  & .part-swatch:is(:active, [data-popup-open]) {
+    background: var(--part-soft);
+  }
+  & input {
+    font-variant-numeric: tabular-nums;
+  }
+  @media (hover: hover) {
+    & .part-swatch:hover {
+      background: var(--part-soft);
+    }
+  }
+  @media (pointer: coarse) {
+    padding-left: 0;
+
+    & .part-swatch {
+      min-height: 44px;
+      border-radius: var(--part-radius-control);
+    }
+  }
+}
+.part-box.part-popup.part-color-popup {
+  display: grid;
+  gap: 16px;
+  width: 268px;
+  max-height: var(--available-height);
+  padding: 16px;
+  border-radius: var(--part-radius);
+
+  & .part-area {
+    position: relative;
+    height: 160px;
+    border-radius: 8px;
+    background-image:
+      linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, transparent);
+    cursor: crosshair;
+    touch-action: none;
+  }
+  & .part-area i,
+  & .part-hue::-webkit-slider-thumb {
+    box-sizing: border-box;
+    width: 20px;
+    height: 20px;
+    border: 3px solid #fff;
+    border-radius: 50%;
+    box-shadow:
+      0 0 0 0.5px #0000004d,
+      0 2px 6px #00000038;
+  }
+  & .part-area i {
+    position: absolute;
+    translate: -50% -50%;
+    pointer-events: none;
+  }
+  & .part-hue {
+    appearance: none;
+    width: 100%;
+    height: 12px;
+    margin: 0;
+    border-radius: 6px;
+    background: linear-gradient(to right, red, yellow, lime, cyan, blue, magenta, red);
+    cursor: pointer;
+  }
+  & .part-hue::-webkit-slider-thumb {
+    appearance: none;
+    background: var(--part-hue);
+  }
+  & .part-hue::-moz-range-thumb {
+    box-sizing: border-box;
+    width: 20px;
+    height: 20px;
+    border: 3px solid #fff;
+    border-radius: 50%;
+    background: var(--part-hue);
+  }
+  & .part-saved {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  & .part-saved button {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    box-shadow: inset 0 0 0 1px var(--part-line);
+  }
+  & .part-saved button[aria-pressed='true'] {
+    box-shadow:
+      0 0 0 2px var(--part-face),
+      0 0 0 4px var(--part-accent-line);
+  }
+  @media (pointer: coarse) {
+    & .part-hue {
+      height: 24px;
+      border-radius: 12px;
+    }
+    & .part-saved button {
+      width: 44px;
+      height: 44px;
+    }
+  } /* On a small phone all of it fits beside the field. */
+  @media (max-height: 640px) {
+    gap: 8px;
+    padding: 12px;
+
+    & .part-area {
+      height: 72px;
+    }
+  }
+}

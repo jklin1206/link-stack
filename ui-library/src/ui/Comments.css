@@ -1,0 +1,89 @@
+.part-panel.part-comments {
+  & ul {
+    display: grid;
+    gap: 16px;
+    padding: var(--part-pad);
+  }
+  & ul:empty {
+    display: none;
+  }
+  & li {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr);
+    gap: 12px;
+  }
+  & li > ul {
+    grid-column: 2;
+    padding: 4px 0 0;
+  }
+  & li > .part-reply {
+    grid-column: 2;
+    justify-self: start;
+    min-height: 28px;
+    margin-top: -8px;
+    color: var(--part-mute);
+    font-size: 13px;
+    font-weight: 500;
+  }
+  & li > .part-write {
+    grid-column: 2;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    padding: 6px 6px 6px 12px;
+    border: 0;
+    border-radius: var(--part-radius-control);
+    background: var(--part-fill);
+  }
+  & .part-tag {
+    margin-right: 4px;
+    padding: 0 8px;
+  }
+  & .part-time {
+    margin-left: 4px;
+    color: var(--part-mute);
+    font-size: 13px;
+  }
+  & p {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  & .part-write {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+    align-items: end;
+    padding: 12px 12px 12px var(--part-pad);
+    border-top: 1px solid var(--part-line);
+  }
+  & .part-write:first-child {
+    border: 0;
+  }
+  & textarea {
+    field-sizing: content;
+    min-height: 32px;
+    max-height: 160px;
+    padding: 6px 0;
+    border: 0;
+    outline: 0;
+    background: none;
+    resize: none;
+  }
+  & textarea::placeholder {
+    color: var(--part-mute);
+    opacity: 1;
+  }
+  &:has(textarea:focus-visible) {
+    outline: 2px solid var(--part-focus);
+  }
+  & .part-problem {
+    grid-column: 1 / -1;
+  }
+  @media (pointer: coarse) {
+    & textarea {
+      font-size: 16px;
+    }
+    & li > .part-reply {
+      min-height: 44px;
+      margin-block: -8px;
+    }
+  }
+}

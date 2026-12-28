@@ -1,0 +1,203 @@
+.part-box.part-reminders {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  width: 100%;
+
+  & ol li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 128px minmax(0, 1fr);
+    column-gap: 40px;
+    padding-bottom: 12px;
+  }
+  & ol li::before {
+    content: '';
+    position: absolute;
+    top: 30px;
+    left: 143px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--part-accent-line);
+  }
+  & ol li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 40px;
+    bottom: -24px;
+    left: 147px;
+    width: 1px;
+    background: var(--part-rim);
+  }
+  & ol li[data-due]::before {
+    box-shadow: 0 0 0 4px var(--part-soft);
+  }
+  & ol li[data-off]::before {
+    background: var(--part-face);
+    box-shadow: inset 0 0 0 1.5px var(--part-edge);
+  }
+  & .part-rem-when {
+    padding-block: 24px 0;
+    font-weight: 500;
+    text-align: right;
+  }
+  & li[data-off] .part-rem-when,
+  & li[data-off] .part-rem-head > div {
+    color: var(--part-mute);
+  }
+  & .part-rem-rule {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding: 12px 16px;
+    border-radius: min(var(--part-radius), 16px);
+  }
+  & .part-rem-head {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    min-height: 40px;
+  }
+  & .part-rem-head > div {
+    display: grid;
+    flex: 1;
+    min-width: 0;
+  }
+  & .part-rem-head > div > span {
+    overflow: hidden;
+    color: var(--part-mute);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  & .part-rem-head .part-switch {
+    width: auto;
+  }
+  & .part-rem-edit {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+  }
+  & .part-rem-fields {
+    display: grid;
+    gap: 12px;
+  }
+  & .part-rem-time {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: 12px;
+  }
+  & .part-rem-preview {
+    display: grid;
+    gap: 8px;
+    align-content: start;
+    padding: 16px;
+    border-radius: var(--part-radius-control);
+    background: var(--part-soft);
+    overflow-wrap: anywhere;
+  }
+  & .part-rem-preview > span {
+    color: var(--part-mute);
+    font-size: 13px;
+  }
+  & .part-rem-preview p {
+    white-space: pre-line;
+  }
+  & .part-rem-foot {
+    display: flex;
+    grid-column: 1 / -1;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: end;
+  }
+  & .part-rem-foot > :first-child:has(.part-icon) {
+    margin-right: auto;
+  }
+  & .part-rem-add {
+    display: grid;
+    grid-template-columns: 128px auto minmax(0, 1fr);
+    gap: 12px 40px;
+    align-items: center;
+    color: var(--part-mute);
+  }
+  & .part-rem-add > :first-child {
+    grid-column: 2;
+  }
+  & .part-rem-add [role='status'] button {
+    color: var(--part-ink);
+    font-weight: 500;
+    text-decoration: underline;
+  }
+  & .part-rem-next {
+    margin-top: 16px;
+  }
+  & .part-rem-next h2 {
+    margin-bottom: 8px;
+    font-size: 16px;
+  }
+  & .part-rem-next li {
+    display: grid;
+    grid-template-columns: 128px minmax(0, 1fr) auto 144px;
+    gap: 16px;
+    align-items: center;
+    padding: 12px 0;
+    border-top: 1px solid var(--part-line);
+    font-variant-numeric: tabular-nums;
+  }
+  & .part-rem-next li span {
+    color: var(--part-mute);
+  }
+  & .part-rem-next li .part-rem-day {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    color: var(--part-ink);
+  }
+  & .part-rem-next li > :last-child {
+    text-align: right;
+  }
+  @container (max-width: 639px) {
+    & ol li {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 4px;
+      padding-left: 24px;
+    }
+    & ol li::before {
+      top: 6px;
+      left: 0;
+    }
+    & ol li:not(:last-child)::after {
+      top: 20px;
+      bottom: -2px;
+      left: 4px;
+    }
+    & .part-rem-when {
+      padding-top: 0;
+      text-align: left;
+    }
+    & .part-rem-edit {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    & .part-rem-add {
+      grid-template-columns: auto minmax(0, 1fr);
+      column-gap: 12px;
+      padding-left: 24px;
+    }
+    & .part-rem-add > :first-child {
+      grid-column: 1;
+    }
+    & .part-rem-next li {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 0 16px;
+    }
+    & .part-rem-next li .part-rem-day {
+      grid-column: 1 / -1;
+    }
+    & .part-rem-next li > :last-child {
+      grid-column: 1 / -1;
+      text-align: left;
+    }
+  }
+}

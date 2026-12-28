@@ -1,0 +1,45 @@
+.part-box.part-button-group {
+  display: inline-flex;
+  max-width: 100%;
+  border-radius: var(--part-radius-control);
+  background: var(--part-soft);
+
+  & button {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    min-height: 32px;
+    padding: 0 12px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  & button:first-child {
+    border-radius: var(--part-radius-control) 0 0 var(--part-radius-control);
+  }
+  & button:last-child {
+    border-radius: 0 var(--part-radius-control) var(--part-radius-control) 0;
+  }
+  & button + button {
+    box-shadow: -1px 0 0 var(--part-rim);
+  }
+  & button:active:not(:disabled) {
+    background: var(--part-rim);
+  }
+  & button:disabled {
+    color: color-mix(in srgb, currentColor 40%, transparent);
+    cursor: default;
+  }
+  & button:focus-visible {
+    z-index: 1;
+  }
+  @media (hover: hover) {
+    & button:hover:not(:disabled) {
+      background: var(--part-line);
+    }
+  }
+  @media (pointer: coarse) {
+    & button {
+      min-height: 44px;
+    }
+  }
+}

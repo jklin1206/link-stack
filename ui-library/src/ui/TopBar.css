@@ -1,0 +1,41 @@
+.part-box.part-top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: center;
+  width: 100%;
+  min-height: 56px;
+
+  /* The title asks for all of its width. When that leaves too little, the buttons go under it. */
+  & .part-page {
+    display: flex;
+    flex: 1 1 auto;
+    gap: 8px;
+    align-items: center;
+    min-width: 0;
+    max-width: 100%;
+  }
+  & .part-name {
+    flex: 1;
+    min-width: 0;
+  }
+  /* A long line under the title wraps, and pushes nothing away. */
+  & p {
+    width: 0;
+    min-width: 100%;
+    color: var(--part-mute);
+  }
+  & h1 {
+    font-size: 24px;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    overflow-wrap: anywhere;
+  }
+  & .part-does {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    max-width: 100%;
+  }
+}

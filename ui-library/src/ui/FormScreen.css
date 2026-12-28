@@ -1,0 +1,66 @@
+.part-app .part-form-screen {
+  container-type: inline-size;
+  display: grid;
+  gap: 24px;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+
+  & > section {
+    display: grid;
+    grid-template-columns: minmax(0, 240px) minmax(0, 1fr);
+    gap: 16px 48px;
+    padding-top: 24px;
+    border-top: 1px solid var(--part-line);
+  }
+  & h2 {
+    font-size: 16px;
+  }
+  & section p {
+    color: var(--part-mute);
+    text-wrap: pretty;
+  }
+  & > section > :last-child {
+    display: grid;
+    gap: 16px;
+    min-width: 0;
+  }
+  & .part-send {
+    position: sticky;
+    z-index: 3;
+    bottom: -32px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: end;
+    padding: 16px 0;
+    border-top: 1px solid var(--part-line);
+    background: var(--part-page);
+  }
+  & .part-send > :first-child {
+    flex: 1;
+  }
+  /* The bar stays one row high on a phone: a taller one hides the fields. A problem stands above the buttons. */
+  @container (max-width: 479px) {
+    & .part-send {
+      flex-wrap: wrap;
+    }
+    & .part-send > :first-child:not(:empty) {
+      flex: 1 0 100%;
+    }
+    & .part-send > :first-child:empty {
+      display: none;
+    }
+    & .part-send > button {
+      flex: 1 1 auto;
+    }
+  }
+  @container (max-width: 699px) {
+    & > section {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    & .part-send {
+      bottom: -16px;
+    }
+  }
+}

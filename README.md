@@ -2,7 +2,7 @@
 
 Link takes app work from an idea to a merged PR with a coding agent, in five steps: decide, design, build, check, ship. You are needed three times: to settle the idea, to pick the design, and to approve the finished product.
 
-It is a set of skills for Claude Code and Codex, plus `link-review`, a small MCP server that shows decision, design and review cards in [T3 Code](https://t3.codes).
+One download has everything: 8 skills for Claude Code and Codex, a UI library of 228 React parts that the agent builds with, and `link-review`, a small MCP server that shows decision, design and review cards in [T3 Code](https://t3.codes).
 
 ## Install
 
@@ -13,7 +13,7 @@ git clone https://github.com/jklin1206/link-stack ~/.link-stack
 ~/.link-stack/install.sh
 ```
 
-The script links the skills into `~/.claude/skills`, and into `~/.codex/skills` when you have Codex. It skips a skill name that you already use. It downloads the UI library into `~/.link-stack/ui-library`. It also downloads Chromium and WebKit for the checks; `--no-browsers` leaves them out.
+The script links the skills into `~/.claude/skills`, and into `~/.codex/skills` when you have Codex. It skips a skill name that you already use. It also downloads Chromium and WebKit for the checks; `--no-browsers` leaves them out.
 
 Then do two things by hand, because they change your own settings:
 
@@ -33,22 +33,36 @@ Then do two things by hand, because they change your own settings:
 
 Start a new thread, and say "link this" with what you want to build.
 
-Update with `git -C ~/.link-stack pull`, then run `install.sh` again. That updates the UI library too. `install.sh --uninstall` removes the links.
+Update with `git -C ~/.link-stack pull`, then run `install.sh` again. `install.sh --uninstall` removes the links.
 
-## What is in it
+## The skills
 
-| Part | Skills |
-| --- | --- |
-| The workflow | `link` |
-| Decide | `grill-with-ui` |
-| Design and build the UI | `design`, with its guides and checkers, `svg-icons`, `prototype` |
-| Check and ship | `break-it`, `deslop`, `two-axis-review`, `pr` |
-| Learn from your week | `weekly-review`, `weekly-architecture`, `learn-taste` |
-| Help around it | `catch-up`, `codex-computer`, `writing-for-agents` |
-| React parts | [`ui-library`](https://github.com/jklin1206/ui-library): 228 screens, flows, blocks and controls, in its own repo |
-| Cards | [`link-review`](link-review/README.md) |
+| Say | Skill | What it does |
+| --- | --- | --- |
+| "link this", "ship it", "test it", "break it" | `link` | Takes app work from idea to merged. A fresh agent tests it before you see it |
+| "design", "prototype", "options" | `design` | All UI work: rules, five guides, checkers, and 4 versions to pick from |
+| "council" | `council` | Models from different companies judge the same code, plan or decision apart from each other, then you get one verdict |
+| "weekly" | `weekly` | Reviews your week: choices you repeated, bugs that came back, code you kept patching, rules to cut |
+| "deslop" | `deslop` | Removes AI slop and comments from a change. `link` runs it |
+| "catch up" | `catch-up` | Gets you back into an old thread, or closes it |
+| "grill me" | `grill-with-ui` | Interviews you about a new idea on a local page |
+| "use my computer" | `codex-computer` | Works your Mac's screen through Codex. It needs Codex with computer use and the Herdr command `hc` |
 
-`codex-computer` also needs Codex with computer use and the Herdr command `hc`. The skills work without T3 Code, but there the cards do not show.
+`link`, `design` and `codex-computer` also start when the work needs them. The skills work without T3 Code, but there the cards do not show, and `council` needs T3 Code to reach a second company.
+
+## The UI library
+
+[`ui-library`](ui-library/README.md) holds 228 React screens, flows, blocks and controls, each with the rules for when to use it, and `DESIGN.md`, the design rules. Agents find and copy parts with one command:
+
+```sh
+node ~/.link-stack/ui-library/bin/ui.mjs find "approve many invoices"
+```
+
+To browse it yourself, run `npm install` and `npm start` in `~/.link-stack/ui-library`, then open http://127.0.0.1:48796.
+
+## The cards
+
+[`link-review`](link-review/README.md) shows the decision, design and review cards.
 
 ## License
 

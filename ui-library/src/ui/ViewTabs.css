@@ -1,0 +1,76 @@
+.part-box.part-view-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 4px;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+
+  & > .part-scroll {
+    flex: 0 1 max-content;
+    min-width: 0;
+    gap: 2px;
+  }
+  & > .part-scroll > button {
+    min-width: 44px;
+    min-height: 32px;
+    padding: 0 12px;
+    border-radius: var(--part-radius-control);
+    color: var(--part-mute);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  & > .part-scroll > [aria-pressed='true'] {
+    background: var(--part-soft);
+    color: var(--part-ink);
+  }
+  & > .part-scroll span {
+    margin-left: 6px;
+    color: var(--part-mute);
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+  }
+  & .part-options {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 32px;
+    border-radius: var(--part-radius-control);
+    color: var(--part-mute);
+  }
+  & .part-changed {
+    display: flex;
+    gap: 8px;
+    margin-left: auto;
+  }
+  & .part-problem {
+    width: 100%;
+    color: var(--part-bad-ink);
+  }
+  & > .part-scroll > button:active,
+  & .part-options:active {
+    background: color-mix(in srgb, var(--part-ink) 7%, transparent);
+    color: var(--part-ink);
+  }
+  @media (hover: hover) {
+    & > .part-scroll > button:hover,
+    & .part-options:hover {
+      color: var(--part-ink);
+    }
+  }
+  @media (pointer: coarse) {
+    & > .part-scroll > button {
+      min-height: 44px;
+    }
+    & .part-options {
+      width: 44px;
+      height: 44px;
+    }
+  }
+}
+.part-box.part-view-name {
+  display: grid;
+  gap: 12px;
+  width: 240px;
+  max-width: 100%;
+}

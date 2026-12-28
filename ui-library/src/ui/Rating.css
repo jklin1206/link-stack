@@ -1,0 +1,85 @@
+.part-box.part-rating {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  white-space: nowrap;
+
+  & > span:not(.part-stars) {
+    color: var(--part-mute);
+  }
+  & strong {
+    font-variant-numeric: tabular-nums;
+  }
+  & .part-stars {
+    display: inline-flex;
+    align-items: center;
+  }
+  & .part-stars .part-icon {
+    fill: currentColor;
+    color: color-mix(in srgb, var(--part-mute) 28%, var(--part-face));
+  }
+  & .part-stars > span {
+    position: relative;
+    display: block;
+    padding: 0 1px;
+  }
+  & .part-stars > span > span {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 1px;
+    overflow: hidden;
+  }
+  & .part-stars > span > span .part-icon,
+  & label[data-on] .part-icon {
+    color: #e8960c;
+  }
+  & label {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--part-radius-control);
+    cursor: pointer;
+  }
+  & label:has(:focus-visible) {
+    outline: 2px solid var(--part-focus);
+  }
+  & label input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  & label .part-icon {
+    width: 24px;
+    height: 24px;
+    transition: transform var(--part-release) var(--part-ease);
+  }
+  & label:active .part-icon {
+    transform: scale(0.85);
+    transition-duration: var(--part-press);
+  }
+  &[data-size='large'] > .part-stars > span .part-icon {
+    width: 24px;
+    height: 24px;
+  }
+  &[data-size='large'] label {
+    width: 44px;
+    height: 44px;
+  }
+  &[data-size='large'] label .part-icon {
+    width: 32px;
+    height: 32px;
+  }
+  @media (pointer: coarse) {
+    & label {
+      width: 44px;
+      height: 44px;
+    }
+  }
+}

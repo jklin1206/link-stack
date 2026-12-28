@@ -1,0 +1,13 @@
+{
+  "id": "sparkline",
+  "name": "Sparkline",
+  "line": "The shape of a trend, as small as a word.",
+  "use": "A row or a number needs its direction.",
+  "avoid": "People read values from it. Use a line chart.",
+  "instead": ["line-chart", "stat"],
+  "rules": [
+    "No axis and no numbers. The number stands beside it.",
+    "Its label says the trend in words."
+  ],
+  "needs": ["tiny chart in a table row", "mini trend line", "inline graph"]
+}

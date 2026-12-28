@@ -1,0 +1,49 @@
+.part-field .part-number {
+  & .part-input {
+    gap: 2px;
+  }
+  /* The buttons stand nearer to the edge than words do. */
+  & .part-input:has(button) {
+    padding-right: 4px;
+  }
+  & input {
+    font-variant-numeric: tabular-nums;
+  }
+  & button {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: calc(var(--part-radius-control) - 4px);
+    color: var(--part-mute);
+  }
+  & button:active {
+    background: var(--part-soft);
+  }
+  & button[data-disabled] {
+    opacity: 0.35;
+  }
+  @media (hover: hover) {
+    & button:hover {
+      background: var(--part-soft);
+      color: var(--part-ink);
+    }
+  }
+  @media (pointer: coarse) {
+    & .part-input {
+      gap: 4px;
+    }
+    & button {
+      position: relative;
+      width: 40px;
+      height: 40px;
+    }
+    /* Drawn at 40, pressed at 44. */
+    & button::after {
+      content: '';
+      position: absolute;
+      inset: -2px;
+    }
+  }
+}

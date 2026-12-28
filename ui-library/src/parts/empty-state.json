@@ -1,0 +1,13 @@
+{
+  "id": "empty-state",
+  "name": "Empty state",
+  "line": "What to do when there is nothing yet.",
+  "use": "A list is empty.",
+  "avoid": "The content is still on its way.",
+  "instead": ["skeleton"],
+  "rules": [
+    "It says what fills the place, once, and gives one main button.",
+    "When all is done, `kind=\"done\"`. When a search or filter leaves nothing, `kind=\"no-match\"` with a way to clear it."
+  ],
+  "needs": ["no results yet", "first time a page is empty", "nothing to show", "zero state"]
+}

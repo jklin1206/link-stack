@@ -1,0 +1,65 @@
+.part-panel.part-stat {
+  display: grid;
+  gap: 2px;
+  align-content: start;
+  padding: 16px var(--part-pad);
+
+  position: relative;
+  /* The number is never broken. The small chart takes what is left. */
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 12px;
+
+  & > * {
+    grid-column: 1 / -1;
+  }
+  & p {
+    color: var(--part-mute);
+  }
+  & > strong {
+    grid-column: 1;
+    white-space: nowrap;
+  }
+  & > .part-sparkline {
+    justify-self: end;
+    max-width: 72px;
+    min-width: 0;
+    grid-column: 2;
+    align-self: center;
+    width: 100%;
+  }
+  & em {
+    color: var(--part-mute);
+    font-style: normal;
+  }
+  & p:first-child em {
+    white-space: nowrap;
+  }
+  & p.part-stat-line {
+    font-size: 13px;
+  }
+  & strong {
+    font-variant-numeric: tabular-nums;
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.022em;
+  }
+  & > span:not(.part-sparkline) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    align-items: center;
+    color: var(--part-bad-ink);
+    font-size: 13px;
+  }
+  & > span[data-good] {
+    color: var(--part-ok-ink);
+  }
+  & .part-icon {
+    width: 13px;
+    height: 13px;
+  }
+  & > span:has([data-down]) .part-icon {
+    transform: rotate(180deg);
+  }
+}

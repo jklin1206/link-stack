@@ -1,0 +1,91 @@
+.part-box.part-pipeline {
+  container-type: inline-size;
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+
+  & figcaption {
+    display: grid;
+    color: var(--part-mute);
+  }
+  & figcaption strong {
+    color: var(--part-ink);
+    font-size: 24px;
+    line-height: 32px;
+    font-variant-numeric: tabular-nums;
+  }
+  & ul {
+    display: grid;
+    gap: 2px;
+  }
+  & .part-row {
+    display: grid;
+    grid-template-columns: minmax(96px, 160px) minmax(0, 1fr) 72px;
+    gap: 16px;
+    align-items: center;
+    width: 100%;
+    min-height: 44px;
+    padding: 4px 0;
+    border-radius: var(--part-radius-key);
+    color: inherit;
+    text-align: left;
+    text-decoration: none;
+  }
+  & :is(a, button).part-row:active {
+    background: var(--part-soft);
+  }
+  & .part-name {
+    display: grid;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font-weight: 500;
+  }
+  & .part-name span {
+    color: var(--part-mute);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 16px;
+  }
+  & .part-track {
+    display: block;
+    height: 24px;
+  }
+  & .part-track span {
+    display: block;
+    min-width: 2px;
+    height: 100%;
+    border-radius: var(--part-radius-key);
+    background: var(--part-chart-solo);
+    transition: width 0.28s var(--part-ease);
+  }
+  & .part-row > strong {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  @media (hover: hover) {
+    & :is(a, button).part-row:hover .part-track span {
+      filter: brightness(1.12);
+    }
+    & :is(a, button).part-row:hover .part-name {
+      text-decoration: underline;
+    }
+  }
+  @container (max-width: 419px) {
+    & .part-row {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 4px 8px;
+      padding-block: 8px;
+    }
+    & .part-track {
+      grid-row: 2;
+      grid-column: 1 / -1;
+      height: 8px;
+    }
+    & .part-row > strong {
+      grid-area: 1 / 2;
+    }
+  }
+}

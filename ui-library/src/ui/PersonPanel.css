@@ -1,0 +1,103 @@
+.part-box.part-person {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  align-content: start;
+  width: 100%;
+  min-width: 0;
+
+  & .part-person-back {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    justify-self: start;
+    min-height: 32px;
+    color: var(--part-mute);
+    font-weight: 500;
+  }
+  & .part-person-history > h3 {
+    margin-bottom: 12px;
+    font-size: 14px;
+  }
+  & header {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    min-width: 0;
+  }
+  & header > div {
+    display: grid;
+    justify-items: start;
+    min-width: 0;
+  }
+  & h2 {
+    font-size: 16px;
+    overflow-wrap: anywhere;
+  }
+  & header p {
+    color: var(--part-mute);
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+  & header .part-tag {
+    margin-top: 6px;
+  }
+  & .part-person-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  & .part-person-actions > button {
+    flex: 1;
+  }
+  & .part-person-contacts li {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    min-height: 32px;
+  }
+  & .part-person-contacts li > .part-icon {
+    color: var(--part-mute);
+  }
+  & .part-person-contacts li > :is(a, span) {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  & .part-person-contacts li > button {
+    opacity: 0;
+  }
+  & .part-person-contacts li:is(:hover, :focus-within) > button {
+    opacity: 1;
+  }
+  & .part-person-figures {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 12px;
+    margin: 0;
+  }
+  & .part-person-figures dt {
+    color: var(--part-mute);
+    font-size: 12px;
+  }
+  & .part-person-figures dd {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: -0.018em;
+    font-variant-numeric: tabular-nums;
+  }
+}
+@media (pointer: coarse) {
+  .part-box.part-person .part-person-back {
+    min-height: 44px;
+  }
+}
+@media (hover: none) {
+  .part-box.part-person .part-person-contacts li > button {
+    opacity: 1;
+  }
+}

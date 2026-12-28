@@ -1,0 +1,5 @@
+.part-box.part-approve-many {
+  display: grid;
+  gap: 16px;
+  width: 100%;
+}

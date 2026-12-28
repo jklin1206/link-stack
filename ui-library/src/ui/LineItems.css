@@ -1,0 +1,204 @@
+.part-panel.part-lines {
+  padding: 8px var(--part-pad) var(--part-pad);
+
+  & :is(.part-names, li) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 84px 112px 104px 32px;
+    gap: 8px;
+    align-items: start;
+  }
+  &[data-tax] :is(.part-names, li) {
+    grid-template-columns: minmax(0, 1fr) 80px 112px 128px 96px 32px;
+  }
+  &[data-reorder] :is(.part-names, li) {
+    grid-template-columns: 24px minmax(0, 1fr) 84px 112px 104px 32px;
+  }
+  &[data-tax][data-reorder] :is(.part-names, li) {
+    grid-template-columns: 24px minmax(0, 1fr) 80px 104px 128px 96px 32px;
+  }
+  & .part-names {
+    align-items: center;
+  }
+  & li[data-held] {
+    position: relative;
+    z-index: 1;
+    border-radius: var(--part-radius-control);
+    background: var(--part-face);
+    box-shadow: var(--part-shadow);
+  }
+  & li:not([data-held]) {
+    transition: transform 0.16s var(--part-ease);
+  }
+  & .part-grip {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 40px;
+    border-radius: var(--part-radius-key);
+    color: var(--part-mute);
+    cursor: grab;
+    touch-action: none;
+  }
+  & .part-grip:active {
+    cursor: grabbing;
+  }
+  & li > .part-icon-button {
+    margin-top: 4px;
+  }
+  & .part-saved {
+    flex: 0 1 240px;
+    min-width: 0;
+  }
+  & .part-names {
+    min-height: 36px;
+    color: var(--part-mute);
+    font-size: 13px;
+    font-weight: 500;
+  }
+  & .part-names > span {
+    padding: 0 12px;
+  }
+  & .part-names > span:not(:first-of-type),
+  & .part-number input,
+  & .part-line-total {
+    text-align: right;
+  }
+  & .part-names > :last-child,
+  & .part-line-total {
+    padding-right: 0;
+  }
+  & li {
+    padding: 4px 0;
+  }
+  & .part-line-total small {
+    display: block;
+    color: var(--part-mute);
+    font-size: 12px;
+    line-height: 16px;
+  }
+  & .part-line-total {
+    display: grid;
+    min-height: 40px;
+    align-content: center;
+    font-variant-numeric: tabular-nums;
+  }
+  /* The keyboard steps the number, and the buttons would hide it here. */
+  & .part-number button {
+    display: none;
+  }
+  & .part-under {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    align-items: center;
+    justify-content: start;
+    min-height: 44px;
+    color: var(--part-mute);
+  }
+  & .part-under > [role='status'] {
+    margin-left: auto;
+  }
+  & .part-add {
+    display: flex;
+    flex: none;
+    gap: 8px;
+    align-items: center;
+    min-height: 32px;
+    padding: 0 12px;
+    border-radius: var(--part-radius-control);
+    color: var(--part-ink);
+    font-weight: 500;
+  }
+  & [role='status'] button {
+    min-height: 32px;
+    color: var(--part-ink);
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  & dl {
+    display: grid;
+    gap: 6px;
+    justify-content: end;
+    padding: 12px 40px 0 0;
+    border-top: 1px solid var(--part-line);
+  }
+  & dl > div {
+    display: flex;
+    gap: 40px;
+    justify-content: space-between;
+    color: var(--part-mute);
+    font-variant-numeric: tabular-nums;
+  }
+  & dl > :last-child {
+    color: var(--part-ink);
+    font-size: 16px;
+    font-weight: 600;
+  }
+  @media (hover: hover) {
+    & .part-add:hover {
+      background: var(--part-soft);
+    }
+  }
+  @container (max-width: 659px) {
+    & .part-names {
+      display: none;
+    }
+    & li[data-line][data-line] {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1.2fr);
+      grid-template-areas:
+        'name name remove'
+        'count price total';
+      padding: 12px 0;
+      border-top: 1px solid var(--part-line);
+    }
+    &[data-tax] li[data-line][data-line] {
+      grid-template-areas:
+        'name name remove'
+        'count price total'
+        'tax tax .';
+    }
+    &[data-reorder] li[data-line][data-line] {
+      grid-template-columns: 24px minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1.2fr);
+      grid-template-areas:
+        'grip name name remove'
+        '. count price total';
+    }
+    &[data-tax][data-reorder] li[data-line][data-line] {
+      grid-template-areas:
+        'grip name name remove'
+        '. count price total'
+        '. tax tax .';
+    }
+    & li:first-child {
+      border-top: 0;
+    }
+    & li > .part-grip {
+      grid-area: grip;
+    }
+    & li > .part-field:not(:has(.part-number, .part-select)) {
+      grid-area: name;
+    }
+    & li > .part-field:has(.part-number) {
+      grid-area: count;
+    }
+    & li > .part-field:has(.part-number) ~ .part-field:has(.part-number) {
+      grid-area: price;
+    }
+    & li > .part-field:has(.part-select) {
+      grid-area: tax;
+    }
+    & li > .part-line-total {
+      grid-area: total;
+      align-self: start;
+      min-width: 0;
+    }
+    & li > .part-icon-button {
+      grid-area: remove;
+      justify-self: end;
+    }
+    & dl {
+      padding-right: 0;
+    }
+  }
+}

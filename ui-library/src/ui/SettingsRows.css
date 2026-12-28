@@ -1,0 +1,63 @@
+.part-box.part-settings {
+  width: 100%;
+
+  & h2 {
+    font-size: 16px;
+  }
+  & > p {
+    color: var(--part-mute);
+  }
+  & > .part-panel {
+    margin-top: 12px;
+  }
+  & .part-row {
+    display: flex;
+    gap: 8px 24px;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 64px;
+    padding: 12px var(--part-pad);
+  }
+  & .part-row + .part-row {
+    border-top: 1px solid var(--part-line);
+  }
+  & .part-row > :first-child {
+    display: grid;
+    min-width: 0;
+  }
+  & .part-row > :last-child {
+    display: flex;
+    flex: 0 1 auto;
+    justify-content: end;
+    min-width: min(180px, 45%);
+  }
+  & .part-row > :last-child {
+    gap: 12px;
+    align-items: center;
+  }
+  & .part-saved {
+    flex: none;
+    color: var(--part-mute);
+    font-size: 13px;
+  }
+  /* It stays in the tree for screen readers, and takes no room while it says nothing. */
+  & .part-saved:empty {
+    margin-right: -12px;
+  }
+  & .part-row .part-problem {
+    color: var(--part-bad-ink);
+    font-size: 13px;
+  }
+  & strong {
+    font-weight: 500;
+  }
+  & strong + span {
+    color: var(--part-mute);
+    text-wrap: pretty;
+  }
+  @container (max-width: 419px) {
+    & .part-row:has(.part-field) {
+      display: grid;
+    }
+  }
+}

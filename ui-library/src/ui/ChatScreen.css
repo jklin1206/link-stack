@@ -1,0 +1,230 @@
+.part-app main:has(> :is(.part-chat, .part-chat-screen)) {
+  overflow: hidden;
+}
+.part-box.part-app main .part-chat {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 760px;
+  min-height: 0;
+  margin: 0 auto;
+
+  &[data-new] {
+    justify-content: center;
+    padding-bottom: 8vh;
+  }
+  & h1 {
+    font-size: 28px;
+    line-height: 1.2;
+    letter-spacing: -0.028em;
+    text-align: center;
+    text-wrap: balance;
+  }
+  & .part-conversation {
+    flex: 1;
+    width: auto;
+    margin-inline: -20px;
+  }
+  & .part-conversation > div {
+    padding-inline: 20px;
+  }
+  & .part-message {
+    flex: none;
+  }
+  & .part-message .part-sent {
+    display: none;
+  }
+  & > .part-problem {
+    color: var(--part-bad-ink);
+  }
+  & .part-starters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+  }
+  & .part-starters button {
+    padding: 8px 12px;
+    border-radius: var(--part-radius-tag);
+    box-shadow: inset 0 0 0 1px var(--part-rim);
+    font-weight: 500;
+  }
+  & .part-starters button:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+  & .part-starters[data-cards] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  & .part-starters[data-cards] li {
+    display: grid;
+  }
+  & .part-starters[data-cards] button {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    text-align: left;
+    padding: 12px 16px;
+    border-radius: var(--part-radius-control);
+  }
+  & .part-starters button > .part-icon {
+    margin-top: 2px;
+    color: var(--part-mute);
+  }
+  & .part-starters[data-cards] button > span {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+  }
+  & .part-starters button > span > span + span {
+    color: var(--part-mute);
+    font-size: 13px;
+    font-weight: 400;
+  }
+  & .part-agent-choice {
+    display: grid;
+    gap: 8px;
+    justify-items: center;
+    max-width: 100%;
+  }
+  & .part-agent-choice [role='radiogroup'] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+  }
+  & .part-agent-choice [role='radio'] {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    min-height: 36px;
+    padding: 0 12px;
+    border-radius: var(--part-radius-tag);
+    box-shadow: inset 0 0 0 1px var(--part-rim);
+    font-weight: 500;
+    cursor: pointer;
+  }
+  & .part-agent-choice [role='radio'][data-checked] {
+    box-shadow: inset 0 0 0 2px var(--part-accent-line);
+  }
+  & .part-agent-choice p {
+    max-width: 52ch;
+    color: var(--part-mute);
+    text-align: center;
+  }
+  & > header {
+    display: flex;
+    flex: none;
+    gap: 8px;
+    align-items: center;
+    min-height: 32px;
+  }
+  & > header[data-empty] {
+    display: none;
+  }
+  & .part-title {
+    display: flex;
+    flex: 1;
+    gap: 8px;
+    align-items: center;
+    min-width: 0;
+  }
+  & h2 {
+    min-width: 0;
+    overflow: hidden;
+    font-size: 16px;
+    line-height: 24px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  & h2 .part-inline-edit button > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  & .part-title .part-tag {
+    flex: none;
+  }
+  & .part-to-chats {
+    display: none;
+  }
+
+  @media (hover: hover) {
+    & .part-starters button:not(:disabled):hover,
+    & .part-agent-choice [role='radio']:not([data-checked]):hover {
+      background: var(--part-soft);
+    }
+  }
+}
+
+/* Past chats beside the talk. The talk itself looks the same with and without them. */
+.part-box.part-app main:has(> .part-chat-screen) {
+  padding: 0;
+}
+.part-box.part-app main > .part-chat-screen {
+  container-type: inline-size;
+  display: flex;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+
+  & .part-chat-layout {
+    display: grid;
+    flex: 1;
+    grid-template: minmax(0, 1fr) / 264px minmax(0, 1fr);
+    min-width: 0;
+    min-height: 0;
+  }
+  & .part-chat-side {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    border-right: 1px solid var(--part-line);
+  }
+  & .part-chat-main {
+    display: flex;
+    min-width: 0;
+    min-height: 0;
+    padding: 20px 32px 32px;
+  }
+  & .part-back {
+    display: none;
+  }
+  @container (max-width: 699px) {
+    & .part-chat-layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    & .part-chat-side {
+      border-right: 0;
+    }
+    & .part-chat-main {
+      padding: 16px;
+    }
+    & .part-back {
+      display: flex;
+      flex: none;
+      gap: 6px;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 16px;
+      font-weight: 500;
+    }
+    & .part-to-chats {
+      display: contents;
+    }
+    & .part-chat > header[data-empty] {
+      display: flex;
+    }
+    & .part-starters[data-cards] {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    & [data-view='thread'] .part-chat-side,
+    & [data-view='history'] .part-chat-main {
+      display: none;
+    }
+  }
+}

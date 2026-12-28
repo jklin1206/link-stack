@@ -174,14 +174,14 @@ test("only a small change gets a card without another agent's report", async (t)
   };
   await refused(/"size"/, { size: undefined });
   await refused(/"size"/, { size: "tiny" });
-  await refused(/this has 0.*break-it/, { size: "normal", testers: null });
+  await refused(/this has 0.*TEST\.md/, { size: "normal", testers: null });
   await refused(/this has 0/, { size: "normal", testers: [review] });
   await refused(/this has 1/, { size: "risky", testers: [happy, review] });
-  await refused(/code review/, { size: "risky", testers: [happy, breaker] });
   await refused(/delegate_task/, { size: "normal", testers: [own] });
   const small = await shown({ size: "small", testers: [review] });
   assert.deepEqual([small.size, small.tested], ["small", false]);
   assert.equal((await shown({ title: "Broken app", size: "normal", testers: [blocked] })).tested, false);
+  await shown({ size: "risky", testers: [happy, breaker] });
   await shown({ size: "risky", testers: [happy, breaker, review] });
   assert.equal((await shown({ size: "normal", testers: [happy] })).tested, true);
   for (const call of [builder, connect(t), connect(t, "other builder")]) await refused(/tested other work: “Export”/, { title: "Import", size: "normal", testers: [happy] }, call);

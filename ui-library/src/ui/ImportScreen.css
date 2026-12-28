@@ -1,0 +1,18 @@
+.part-app .part-import {
+  display: grid;
+  gap: 24px;
+  width: 100%;
+  max-width: 720px;
+  margin: 8px auto 0;
+
+  & .part-foot {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--part-mute);
+  }
+  & .part-foot .part-problem {
+    color: var(--part-bad-ink);
+  }
+}

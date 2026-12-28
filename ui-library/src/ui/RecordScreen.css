@@ -1,0 +1,34 @@
+.part-record {
+  container-type: inline-size;
+  width: 100%;
+
+  & > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(240px, 320px);
+    gap: 32px;
+    align-items: start;
+  }
+  & .part-record-work,
+  & .part-record-details {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    min-width: 0;
+  }
+  & .part-record-details {
+    gap: 24px;
+    padding-left: 24px;
+    border-left: 1px solid var(--part-line);
+  }
+  @container (max-width: 679px) {
+    & > div {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+    }
+    & .part-record-details {
+      padding: 24px 0 0;
+      border-top: 1px solid var(--part-line);
+      border-left: 0;
+    }
+  }
+}

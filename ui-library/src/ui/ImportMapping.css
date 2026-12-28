@@ -1,0 +1,41 @@
+.part-panel.part-mapping {
+  & li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 16px minmax(130px, 1fr) 52px;
+    gap: 12px;
+    align-items: center;
+    padding: 12px var(--part-pad);
+    border-bottom: 1px solid var(--part-line);
+  }
+  & li > div:first-child {
+    display: grid;
+  }
+  & li > div:first-child > * {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  & strong {
+    font-weight: 500;
+  }
+  & strong + span,
+  & li > .part-icon,
+  & > p {
+    color: var(--part-mute);
+  }
+  & > p {
+    padding: 16px var(--part-pad);
+  }
+  & > p[data-missing] {
+    color: var(--part-you-ink);
+  }
+  @container (max-width: 459px) {
+    & li {
+      grid-template-columns: minmax(0, 1fr) minmax(120px, 1fr);
+    }
+    & li > .part-icon,
+    & .part-guess {
+      display: none;
+    }
+  }
+}

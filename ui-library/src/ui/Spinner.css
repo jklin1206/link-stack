@@ -1,0 +1,21 @@
+.part-box.part-spinner {
+  position: relative;
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  color: var(--part-mute);
+
+  & i {
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--part-rim);
+    border-top-color: var(--part-ink);
+    border-radius: 50%;
+    animation: part-turn 0.8s linear infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    & i {
+      animation-duration: 2.4s !important;
+    }
+  }
+}

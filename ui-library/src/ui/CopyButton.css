@@ -1,0 +1,56 @@
+button.part-box.part-copy-button {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  min-height: 32px;
+  margin: 0;
+  padding: 0 8px;
+  border: 0;
+  border-radius: var(--part-radius-control);
+  background: none;
+  color: var(--part-mute);
+  font-weight: 500;
+  cursor: pointer;
+
+  &:has(> span:not(.part-hidden)) {
+    min-width: 92px;
+    padding: 0 12px;
+    background: var(--part-soft);
+    color: var(--part-ink);
+  }
+  &[data-result='Copied'] .part-icon {
+    color: var(--part-ok-ink);
+  }
+  &[data-result='Not copied'] .part-icon {
+    color: var(--part-bad-ink);
+  }
+  &[data-result] .part-icon {
+    animation: part-pop 0.18s var(--part-ease);
+  }
+  @media (hover: hover) {
+    &:hover {
+      background: var(--part-soft);
+      color: var(--part-ink);
+    }
+  }
+  @media (pointer: coarse) {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+:root[data-part-keyboard] button.part-box.part-copy-button .part-icon {
+  animation: none;
+}
+@keyframes part-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+button.part-box.part-copy-button:active:not(:disabled):not([hidden]) {
+  background: var(--part-pressed);
+}

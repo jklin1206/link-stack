@@ -1,0 +1,94 @@
+.part-box.part-related {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+  width: 100%;
+
+  & header {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    min-height: 32px;
+  }
+  & h3 {
+    font-size: 14px;
+  }
+  & header > span {
+    color: var(--part-mute);
+    font-size: 13px;
+  }
+  & header > button {
+    margin-left: auto;
+  }
+  & li > :is(button, div) {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    width: calc(100% + 16px);
+    min-height: 44px;
+    margin: 0 -8px;
+    padding: 4px 8px;
+    border-radius: var(--part-radius-control);
+  }
+  & li > button[aria-current] {
+    background: var(--part-chosen);
+  }
+  & .part-related-mark {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    background: var(--part-soft);
+    color: var(--part-mute);
+  }
+  & .part-related-name {
+    display: grid;
+    flex: 1;
+    min-width: 0;
+    line-height: calc(18 / 14);
+  }
+  & .part-related-name > * {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  & .part-related-name strong {
+    font-weight: 500;
+  }
+  & .part-related-name span,
+  & .part-related-end {
+    color: var(--part-mute);
+    font-size: 12px;
+  }
+  & .part-related-end {
+    flex: none;
+    font-variant-numeric: tabular-nums;
+  }
+  & .part-related-empty {
+    color: var(--part-mute);
+    font-size: 13px;
+  }
+  & .part-related-more {
+    justify-self: start;
+    min-height: 32px;
+    color: var(--part-link);
+    font-size: 13px;
+    font-weight: 500;
+  }
+}
+@media (hover: hover) {
+  .part-box.part-related li > button:hover {
+    background: var(--part-soft);
+  }
+}
+@media (pointer: coarse) {
+  .part-box.part-related .part-related-more {
+    min-height: 44px;
+  }
+}
+.part-box.part-related li > button:active:not(:disabled),
+.part-box.part-related .part-related-more:active:not(:disabled) {
+  background: var(--part-pressed);
+}

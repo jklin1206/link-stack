@@ -1,0 +1,99 @@
+.part-box.part-pricing {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  width: 100%;
+
+  & .part-period {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    align-items: center;
+  }
+  & .part-plans {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+    gap: 16px;
+  }
+  /* The same five rows in every card, so names, prices, buttons and lists line up. */
+  & .part-plans > li {
+    /* A container cannot share the rows of its parent. */
+    container-type: normal;
+    display: grid;
+    grid-row: span 5;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: subgrid;
+    row-gap: 12px;
+    align-content: start;
+    padding: 24px;
+  }
+  & .part-plans > [aria-current] {
+    box-shadow:
+      inset 0 0 0 1.5px var(--part-chosen-line),
+      var(--part-rest);
+  }
+  & .part-plan-name {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  & h3 {
+    font-size: 16px;
+  }
+  & .part-price {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 8px;
+    align-items: baseline;
+    align-content: start;
+  }
+  & .part-price strong {
+    font-size: 32px;
+    line-height: 1.25;
+    letter-spacing: -0.025em;
+    font-variant-numeric: tabular-nums;
+  }
+  & .part-price span,
+  & .part-price small,
+  & .part-plan-line {
+    color: var(--part-mute);
+    font-size: 13px;
+  }
+  & .part-price small {
+    flex-basis: 100%;
+  }
+  & .part-plan-line {
+    font-size: 14px;
+  }
+  & .part-plan-act {
+    display: grid;
+    align-content: start;
+  }
+  & .part-plan-act .part-button {
+    min-height: 40px;
+  }
+  & .part-now {
+    display: grid;
+    place-items: center;
+    min-height: 40px;
+    color: var(--part-mute);
+    font-weight: 500;
+  }
+  & li ul {
+    display: grid;
+    gap: 8px;
+    align-content: start;
+    padding-top: 16px;
+    border-top: 1px solid var(--part-line);
+  }
+  & li li {
+    display: flex;
+    gap: 8px;
+  }
+  & li li .part-icon {
+    margin-top: 2px;
+    color: var(--part-ok-ink);
+  }
+}

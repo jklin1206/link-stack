@@ -1,0 +1,10 @@
+{
+  "id": "day-picker",
+  "name": "Day picker",
+  "line": "Days of the week.",
+  "use": "Something repeats on certain days.",
+  "avoid": "It happens once. Use the date field.",
+  "instead": ["schedule", "date-field"],
+  "rules": ["Each day is a separate choice.", "Screen readers say the full name."],
+  "needs": ["choose weekdays", "repeat on monday and friday", "days of the week"]
+}

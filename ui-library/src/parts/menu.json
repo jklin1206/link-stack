@@ -1,0 +1,15 @@
+{
+  "id": "menu",
+  "name": "Menu",
+  "line": "Actions behind one button.",
+  "use": "A thing has more actions than fit.",
+  "avoid": "There are one or two actions. Show them.",
+  "instead": ["context-menu", "select", "popover"],
+  "rules": [
+    "The most used first. Delete last, after a line.",
+    "Shortcuts show on the right.",
+    "Typing a letter jumps to it.",
+    "An entry that is off for a cause the screen does not show gets a `reason`."
+  ],
+  "needs": ["dropdown menu of actions", "three dots menu", "more actions on a row", "submenu"]
+}

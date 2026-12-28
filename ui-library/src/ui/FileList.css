@@ -1,0 +1,55 @@
+ul.part-panel.part-files {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  list-style: none;
+
+  & li {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 8px;
+    align-items: center;
+    min-height: 48px;
+    padding: 6px 12px 6px var(--part-pad);
+  }
+  & li + li {
+    border-top: 1px solid var(--part-line);
+  }
+  & li > .part-icon,
+  & .part-size {
+    color: var(--part-mute);
+  }
+  & li > .part-icon + * {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  & .part-size {
+    font-variant-numeric: tabular-nums;
+  }
+  & .part-size:last-of-type:last-child {
+    padding-right: 8px;
+  }
+  & .part-problem {
+    flex: 1 0 100%;
+    padding-left: 24px;
+    color: var(--part-bad-ink);
+  }
+  & i {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 2px;
+    background: var(--part-busy-ink);
+    transition: width 0.2s;
+  }
+  @media (hover: hover) {
+    & li > button:first-of-type:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
+}

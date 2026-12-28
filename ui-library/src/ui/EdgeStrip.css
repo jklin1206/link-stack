@@ -1,0 +1,37 @@
+/*
+ * The room around the things holds their focus ring, and takes no space. A width of 0 with a
+ * minimum of the whole line keeps a long row from making the boxes around it wider.
+ */
+.part-strip-scroll {
+  --part-strip-before: 0px;
+  --part-strip-after: 0px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  width: 0;
+  min-width: calc(100% + 8px);
+  margin: -4px;
+  padding: 4px;
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  mask-image: linear-gradient(
+    to right,
+    transparent var(--part-strip-cut, 0px),
+    #000 calc(var(--part-strip-cut, 0px) + var(--part-strip-before)),
+    #000 calc(100% - var(--part-strip-after)),
+    transparent
+  );
+}
+.part-strip-scroll::-webkit-scrollbar {
+  display: none;
+}
+.part-strip-scroll > * {
+  flex: none;
+}
+.part-strip-scroll[data-before] {
+  --part-strip-before: 24px;
+}
+.part-strip-scroll[data-after] {
+  --part-strip-after: 24px;
+}

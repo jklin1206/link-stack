@@ -1,0 +1,21 @@
+{
+  "id": "change-plan",
+  "name": "Change plan",
+  "line": "Upgrade, downgrade or add seats, with today\u2019s charge and the next bill before the confirm.",
+  "use": "An owner changes the plan or the number of seats.",
+  "avoid": "They want to leave. Use cancel plan.",
+  "instead": ["cancel-plan", "plan-cards"],
+  "rules": [
+    "What is charged today is the largest figure, and it is on the button.",
+    "What is lost is listed as plainly as what is gained.",
+    "The app counts the quote, so it matches the bill."
+  ],
+  "needs": [
+    "upgrade my plan",
+    "downgrade",
+    "add more seats",
+    "proration preview",
+    "change subscription",
+    "confirm a plan change"
+  ]
+}

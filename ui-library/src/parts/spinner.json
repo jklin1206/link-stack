@@ -1,0 +1,10 @@
+{
+  "id": "spinner",
+  "name": "Spinner",
+  "line": "Something works, and nobody knows how long.",
+  "use": "A small part waits for less than ten seconds.",
+  "avoid": "A page loads. Use a skeleton.",
+  "instead": ["skeleton", "progress-bar", "agent-status"],
+  "rules": ["It says what goes on.", "Longer than ten seconds needs steps."],
+  "needs": ["loading indicator", "please wait"]
+}

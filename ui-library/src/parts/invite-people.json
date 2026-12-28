@@ -1,0 +1,14 @@
+{
+  "id": "invite-people",
+  "name": "Invite people",
+  "line": "Several emails, one role, one button.",
+  "use": "A person brings in others.",
+  "avoid": "The people are in already. Use the permission table.",
+  "instead": ["permission-table", "tag-field"],
+  "rules": [
+    "It starts with the role that has the least rights.",
+    "The button says how many.",
+    "A wrong email is caught before it is sent."
+  ],
+  "needs": ["add team members", "invite users by email", "share with colleagues"]
+}

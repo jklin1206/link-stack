@@ -1,0 +1,93 @@
+.part-box.part-heat {
+  /* Never so deep that the number on it is hard to read, on any client's color. */
+  --part-warmest: oklch(from var(--part-chart-solo) max(l, 0.7) c h);
+
+  container-type: inline-size;
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+
+  /* Hidden, a table still takes the width of its words. */
+  & .part-hidden table {
+    width: 100%;
+    table-layout: fixed;
+  }
+  & figcaption {
+    display: grid;
+    color: var(--part-mute);
+  }
+  & figcaption strong {
+    color: var(--part-ink);
+    font-size: 16px;
+    font-variant-numeric: tabular-nums;
+  }
+  & .part-cells {
+    display: grid;
+    grid-template-columns: 40px repeat(var(--part-hours), minmax(0, 1fr));
+    grid-auto-rows: 28px;
+    gap: 2px;
+  }
+  & .part-day,
+  & .part-hour {
+    overflow: hidden;
+    color: var(--part-mute);
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  & .part-day {
+    grid-area: var(--part-d) / 1;
+    align-self: center;
+  }
+  & .part-hour {
+    grid-area: 1 / var(--part-h);
+    align-self: end;
+  }
+  & button {
+    grid-area: var(--part-d) / var(--part-h);
+    min-width: 0;
+    overflow: hidden;
+    padding: 0;
+    border-radius: var(--part-radius-key);
+    color: var(--part-ink);
+    font-size: 12px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    background: color-mix(in srgb, var(--part-warmest) var(--part-heat), var(--part-soft));
+  }
+  /* The busiest hour has a ring, not only the deepest color. */
+  & button[data-peak] {
+    box-shadow: inset 0 0 0 2px var(--part-ink);
+    font-weight: 600;
+  }
+  & button:active {
+    box-shadow: inset 0 0 0 2px var(--part-ink);
+  }
+  @media (hover: hover) {
+    & button:hover {
+      box-shadow: inset 0 0 0 2px var(--part-ink);
+    }
+  }
+  @container (max-width: 479px) {
+    & .part-cells {
+      grid-template-columns: 56px repeat(var(--part-days), minmax(0, 1fr));
+    }
+    & .part-day {
+      grid-area: 1 / var(--part-d);
+      justify-self: center;
+      align-self: end;
+    }
+    & .part-hour {
+      grid-area: var(--part-h) / 1;
+      align-self: center;
+    }
+    & button {
+      grid-area: var(--part-h) / var(--part-d);
+    }
+  }
+}
+[data-part-theme='dark'] .part-box.part-heat,
+.part-box.part-heat[data-part-theme='dark'] {
+  --part-warmest: oklch(from var(--part-chart-solo) min(l, 0.5) c h);
+}

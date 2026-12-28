@@ -1,0 +1,10 @@
+{
+  "id": "next-step",
+  "name": "Next step",
+  "line": "Whose move it is, and what it is.",
+  "use": "A page has one thing that must happen next.",
+  "avoid": "There are several. Use the queue.",
+  "instead": ["queue", "suggestion", "notice"],
+  "rules": ["One at a time.", "When it is not the person's move, it has no button."],
+  "needs": ["what do I do now", "next action on a record", "call to act on an order"]
+}

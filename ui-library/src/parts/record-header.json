@@ -1,0 +1,14 @@
+{
+  "id": "record-header",
+  "name": "Record header",
+  "line": "The name, the state and the actions of one thing.",
+  "use": "A page is about one record.",
+  "avoid": "The page is a list. Use the top bar.",
+  "instead": ["top-bar", "record-screen"],
+  "rules": [
+    "One main button. The rest sits behind the dots.",
+    "The facts that matter most are one line.",
+    "Without room, the buttons go under the title, the main one first and full width on a phone."
+  ],
+  "needs": ["title of a detail page with status", "header with actions for an order"]
+}

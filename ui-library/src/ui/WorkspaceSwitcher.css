@@ -1,0 +1,123 @@
+.part-box.part-ws,
+.part-ws-popup .part-item {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  background: none;
+  color: var(--part-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.part-box.part-ws {
+  min-height: 48px;
+  margin-bottom: 12px;
+  padding: 6px 8px;
+  border-radius: var(--part-radius-control);
+
+  & > .part-icon {
+    color: var(--part-mute);
+  }
+  &:active {
+    background: color-mix(in srgb, var(--part-ink) 12%, transparent);
+  }
+}
+.part-ws,
+.part-ws-popup .part-item {
+  & > span:not(.part-ws-mark) {
+    display: grid;
+    flex: 1;
+    min-width: 0;
+  }
+  & strong {
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+  & > span > span {
+    overflow: hidden;
+    color: var(--part-mute);
+    font-size: 12px;
+    line-height: 16px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+.part-ws-mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: min(var(--part-radius-control), 8px);
+  overflow: hidden;
+  background: var(--part-accent);
+  color: var(--part-on-accent);
+  font-weight: 600;
+}
+.part-ws-mark > :is(img, svg) {
+  width: 100%;
+  height: 100%;
+}
+.part-box.part-popup.part-ws-popup {
+  width: 264px;
+
+  & ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  & .part-item {
+    min-height: 44px;
+  }
+  & input {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 36px;
+    margin-bottom: 4px;
+    padding: 0 12px;
+    border: 0;
+    border-bottom: 1px solid var(--part-line);
+    outline: 0;
+    background: none;
+    color: var(--part-ink);
+    font: inherit;
+  }
+  & p {
+    padding: 8px 12px;
+    color: var(--part-mute);
+  }
+  & .part-ws-new {
+    border-top: 1px solid var(--part-line);
+  }
+  & .part-item:focus-visible {
+    background: var(--part-soft);
+  }
+  & .part-item[aria-current] {
+    background: color-mix(in srgb, var(--part-ink) 7%, transparent);
+  }
+  & .part-item[aria-current] strong {
+    font-weight: 600;
+  }
+  & .part-item:active {
+    background: color-mix(in srgb, var(--part-ink) 12%, transparent);
+  }
+  @media (pointer: coarse) {
+    & input {
+      min-height: 44px;
+      font-size: 16px;
+    }
+  }
+  @media (hover: hover) {
+    & .part-item:hover {
+      background: var(--part-soft);
+    }
+  }
+}
+@media (hover: hover) {
+  .part-box.part-ws:hover {
+    background: color-mix(in srgb, var(--part-ink) 4%, transparent);
+  }
+}

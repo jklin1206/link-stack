@@ -1,0 +1,16 @@
+{
+  "id": "priority-mark",
+  "name": "Priority mark",
+  "line": "How much it matters, as a shape, a color and a menu.",
+  "use": "Items are ordered by urgency.",
+  "avoid": "There are only two levels. Use a tag.",
+  "instead": ["tag", "status-menu"],
+  "rules": ["A shape and words, not only a color.", "Normal priority stays quiet in a list."],
+  "needs": [
+    "priority indicator",
+    "set priority",
+    "urgent high low",
+    "severity icon",
+    "priority dropdown"
+  ]
+}
