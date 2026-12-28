@@ -1,3 +1,0 @@
-interface:
-  display_name: "Chart motion"
-  short_description: "Charts that morph, rescale, scrub and stream with the data instead of redrawing"

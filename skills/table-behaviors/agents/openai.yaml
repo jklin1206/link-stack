@@ -1,3 +1,0 @@
-interface:
-  display_name: "Table behaviors"
-  short_description: "Sticky, sortable, resizable, selectable data tables with a keyboard grid that never jump or blank out"

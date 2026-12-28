@@ -13,7 +13,7 @@ git clone https://github.com/jklin1206/link-stack ~/.link-stack
 ~/.link-stack/install.sh
 ```
 
-The script links the skills into `~/.claude/skills`, and into `~/.codex/skills` when you have Codex. It skips a skill name that you already use. It also downloads Chromium and WebKit for the checks; `--no-browsers` leaves them out.
+The script links the skills into `~/.claude/skills`, and into `~/.codex/skills` when you have Codex. It skips a skill name that you already use. It downloads the UI library into `~/.link-stack/ui-library`. It also downloads Chromium and WebKit for the checks; `--no-browsers` leaves them out.
 
 Then do two things by hand, because they change your own settings:
 
@@ -33,18 +33,19 @@ Then do two things by hand, because they change your own settings:
 
 Start a new thread, and say "link this" with what you want to build.
 
-Update with `git -C ~/.link-stack pull`, then run `install.sh` again. `install.sh --uninstall` removes the links.
+Update with `git -C ~/.link-stack pull`, then run `install.sh` again. That updates the UI library too. `install.sh --uninstall` removes the links.
 
 ## What is in it
 
 | Part | Skills |
 | --- | --- |
 | The workflow | `link` |
-| Decide and design | `grill-with-ui`, `first-screens`, `ui-research` |
-| Build the UI | `ui-craft`, which is the index of 30 guides that load only when needed, `svg-icons`, `impeccable` |
+| Decide | `grill-with-ui` |
+| Design and build the UI | `design`, with its guides and checkers, `svg-icons`, `prototype` |
 | Check and ship | `break-it`, `deslop`, `two-axis-review`, `pr` |
 | Learn from your week | `weekly-review`, `weekly-architecture`, `learn-taste` |
 | Help around it | `catch-up`, `codex-computer`, `writing-for-agents` |
+| React parts | [`ui-library`](https://github.com/jklin1206/ui-library): 228 screens, flows, blocks and controls, in its own repo |
 | Cards | [`link-review`](link-review/README.md) |
 
 `codex-computer` also needs Codex with computer use and the Herdr command `hc`. The skills work without T3 Code, but there the cards do not show.

@@ -55,13 +55,9 @@ Do these in order. Polish and cleanup edit code and add bugs, so the testers com
 
 ### Polish
 
-Nothing visible changed: skip it. A label or one control: run the page check in `ui-craft`'s `LAYOUT.md`, and use the one guide that fits. A new part or screen: take it, and every state of it (empty, loading, error, one item, very many, narrow), through these:
+Nothing visible changed: skip it. A label or one control: take it through the page check in step 5 of `design`, and use the one guide that fits. A new part or screen: take it, and every state of it (empty, loading, error, one item, very many, narrow), through all of step 5 of `design`. Then do the pass over motion in its `motion.md`: motion to add, to fix and to remove.
 
-1. `ui-craft`: `APPLE.md` and `LAYOUT.md` first, with its page check and its four screenshots, then each guide that fits a part you built, with its checker.
-2. `ui-craft`'s `MOTION-PASS.md`: motion to add, to fix and to remove.
-3. `impeccable`: a critique of the running screens. Fix what it finds.
-
-Done when each screen passes the first table of `APPLE.md` and the page check of `LAYOUT.md`, and you saw each state run with a pointer, with the keyboard and with reduced motion.
+Done when each screen passes the last part of the library's `DESIGN.md`, and you saw each state run with a pointer, with the keyboard and with reduced motion.
 
 ### Clean
 

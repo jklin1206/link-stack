@@ -1,4 +1,5 @@
 node_modules/
 .DS_Store
 __pycache__/
-/skills/impeccable/scripts/bin/
+/ui-library/
+/skills/design/detect/bin/

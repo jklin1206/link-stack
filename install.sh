@@ -1,10 +1,11 @@
 #!/bin/sh
-# install.sh [--no-browsers]   link the skills into Claude Code and Codex, and set up link-review
+# install.sh [--no-browsers]   link the skills into Claude Code and Codex, get the UI library, and set up link-review
 # install.sh --uninstall       remove only the links that this script made
 set -eu
 REPO=$(cd "$(dirname "$0")" && pwd -P)
 STACK=$HOME/.link-stack
-GUIDES=" animate animation-performance apple-design better-accessibility better-colors chart-motion choreograph data-formatting date-craft drag-physics editor-craft emil-design-eng interaction-states interrupt-ui liquid-glass list-motion mobile-native page-transitions perceived-speed pick-ui-library prototype resizable-panels responsive-strategy review-animations surface-morph table-behaviors text-motion typography-details ui-casing ux-writing "
+HIDDEN=" prototype "
+LIBRARY=https://github.com/jklin1206/ui-library
 
 folders() {
   echo "$HOME/.claude/skills"
@@ -22,15 +23,19 @@ fi
 
 command -v node >/dev/null || { echo "Install Node 22 or newer first."; exit 1; }
 [ "$(node -p 'process.versions.node.split(".")[0]')" -ge 22 ] || { echo "Node 22 or newer is needed. This is $(node -v)."; exit 1; }
+command -v git >/dev/null || { echo "Install git first."; exit 1; }
 command -v ffmpeg >/dev/null || echo "Note: without ffmpeg, large pictures and videos do not fit in a card. brew install ffmpeg"
 
 [ ! -L "$STACK" ] && [ "$(cd "$STACK" 2>/dev/null && pwd -P)" = "$REPO" ] || { echo "This folder must be $STACK. Clone or move it there, then run this again."; exit 1; }
 
+if [ -d "$STACK/ui-library/.git" ]; then git -C "$STACK/ui-library" pull -q --ff-only; else git clone -q "$LIBRARY" "$STACK/ui-library"; fi
+
 folders | while read -r folder; do
   mkdir -p "$folder"
+  for link in "$folder"/*; do if ours "$link" && [ ! -e "$link" ]; then rm "$link"; echo "removed old $link"; fi; done
   for path in "$STACK"/skills/*/; do
     skill=$(basename "$path")
-    case $GUIDES in *" $skill "*) continue ;; esac
+    case $HIDDEN in *" $skill "*) continue ;; esac
     case $folder:$skill in "$HOME/.codex/skills:codex-computer") continue ;; esac
     link=$folder/$skill
     if ours "$link"; then continue; fi
