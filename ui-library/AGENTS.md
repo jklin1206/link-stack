@@ -12,7 +12,7 @@ A part is four things. The site, the agent text and the command all read them, s
 
 To add one: write the four files, put the id in `src/parts/order.json`, add a test that uses it by mouse and keyboard to `test/controls.spec.ts` or `test/work.spec.ts`, and add a need in other words to `test/command.test.mjs`.
 
-Read `DESIGN.md` before you change how a part looks. Build a new part from the parts that exist.
+Read `DESIGN.md` before you change how a part looks, and `rules/behavior.md` and `rules/access.md` before you write one. Build a new part from the parts that exist.
 
 - The library is a product of its own. Never name, show or link another product as a source.
 - Data and callbacks come from the app. A part holds only what the person has not sent yet.

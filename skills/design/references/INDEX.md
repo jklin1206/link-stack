@@ -1,6 +1,6 @@
 # Reference screens
 
-Real work-app screens that pass the principles. Look at the ones for the screen type you are about to build, before the first shot. Each is on the product's own public page (seen 2026-11-12). Open the page to see it; the pictures are not copied here.
+Real work-app screens. Look at the ones for the screen type you are about to build. Each is on the product's own public page (seen 2026-11-12). Open the page to see it; the pictures are not copied here.
 
 | Screen type | Product | What to take from it | Source page |
 |---|---|---|---|

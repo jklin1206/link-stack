@@ -17,9 +17,8 @@
 
 | From | To | When |
 | --- | --- | --- |
-| Side menu | Icons only, each with a tooltip | The main column would get too narrow |
-| Side menu | A bar at the bottom, 5 places at most, icon over word | On a phone |
-| Side menu | A drawer behind a menu button | More than 5 places, or a tree |
+| Side menu | A bar at the bottom, icon over word: four places at most, then More | On a phone, when people change place often |
+| Side menu | A drawer behind a menu button | Everywhere else under 900 |
 | Table | Rows with a name, the deciding values and the status, same order | Narrower than its columns need |
 | List and detail | One of them, with Back to the same scroll position | The detail would be under 26rem |
 | Toolbar | The least important actions go into More. The main one never does | They do not fit, measured |

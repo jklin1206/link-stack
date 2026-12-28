@@ -83,19 +83,25 @@ export function QueueScreen({
   return (
     <AppFrame menu={menu}>
       <TopBar title={title}>{children}</TopBar>
-      {tabs.length > 1 && (
-        <Tabs
-          label={title}
-          value={tab?.id ?? ''}
-          onChange={setChosen}
-          tabs={tabs.map(({ id, label, count }) => ({
-            id,
-            label,
-            ...(count !== undefined && { count }),
-          }))}
-        />
+      {(tabs.length > 1 || filters) && (
+        <div className="part-queue-bar">
+          <div>
+            {tabs.length > 1 && (
+              <Tabs
+                label={title}
+                value={tab?.id ?? ''}
+                onChange={setChosen}
+                tabs={tabs.map(({ id, label, count }) => ({
+                  id,
+                  label,
+                  ...(count !== undefined && { count }),
+                }))}
+              />
+            )}
+            {filters && <FilterBar {...filters} />}
+          </div>
+        </div>
       )}
-      {filters && <FilterBar {...filters} />}
       {effect && !!waiting.length && tab === tabs[0] && (
         <p className="part-queue-effect">{effect}</p>
       )}

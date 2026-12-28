@@ -49,6 +49,7 @@ export default function Example() {
     <ActivityTimeline
       now="2027-01-14T10:00"
       entries={entries}
+      most={4}
       onEdit={(id, text) =>
         setEntries((old) => old.map((each) => (each.id === id ? { ...each, text } : each)))
       }

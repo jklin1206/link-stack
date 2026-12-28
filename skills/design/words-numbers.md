@@ -1,6 +1,6 @@
 # Words, numbers, dates, type
 
-`DESIGN.md` has the short rules. `format.ts` in the library writes money, percent, bytes, durations, dates, plurals and lists. Read this to write copy, or when a value, a date or a line of text looks wrong.
+`rules/behavior.md` in the library has the short rules. `format.ts` in the library writes money, percent, bytes, durations, dates, plurals and lists. Read this to write copy, or when a value, a date or a line of text looks wrong.
 
 ## Words
 
@@ -59,7 +59,7 @@
 
 ## Type
 
-- Type the real marks: “ ” ’ … – (ranges, no spaces: 10–20) − (minus) ×. Code keeps what was typed.
+- Type the real marks: “ ” ’ … – (ranges) − (minus) ×. Code keeps what was typed.
 - A no-break space between a number and its unit, a month and its day, a time and AM.
 - `text-wrap: balance` for titles, `pretty` for paragraphs. Never `<br>` to repair a line.
 - `tabular-nums` where numbers are compared or change in place. A single large figure and running text stay proportional.

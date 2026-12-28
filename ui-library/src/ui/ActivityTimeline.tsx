@@ -37,7 +37,7 @@ export type ActivityTimelineProps = {
   problem?: string | undefined;
   onRetry?: () => void;
   now?: When;
-  /** How many show before "Show older". */
+  /** How many show before "Show older". With more than that, people can filter by kind. */
   most?: number;
 };
 
@@ -188,6 +188,7 @@ export function ActivityTimeline({
   const [filter, setFilter] = useState<'all' | TimelineEntry['kind']>('all');
   const [limit, setLimit] = useState(most);
   const [gone, setGone] = useState<Gone[]>([]);
+  const [canFilter, setCanFilter] = useState(false);
   const { failure, run } = useTasks({ forgets: true });
   const [started] = useState(() => new Date());
 
@@ -225,6 +226,8 @@ export function ActivityTimeline({
   ].sort((a, b) => dateAt(b.entry.at).getTime() - dateAt(a.entry.at).getTime());
   const matching = everything.filter(({ entry }) => filter === 'all' || entry.kind === filter);
   const shown = matching.slice(0, limit);
+  const isLong = everything.length > most;
+  if (isLong && !canFilter) setCanFilter(true);
 
   const rows: ReactNode[] = [];
   let day = '';
@@ -280,27 +283,29 @@ export function ActivityTimeline({
 
   return (
     <div className="part-box part-history">
-      <div className="part-timeline-filters" role="group" aria-label="Show">
-        {filters.map((each) => {
-          const count = entries.filter((entry) => entry.kind === each.id).length;
-          if (each.id !== 'all' && !count) return null;
-          return (
-            <button
-              key={each.id}
-              type="button"
-              aria-pressed={filter === each.id}
-              onClick={() => {
-                setFilter(each.id);
-                setLimit(most);
-              }}
-            >
-              {each.label}
-              {each.id !== 'all' && <span>{format.count(count)}</span>}
-            </button>
-          );
-        })}
-        <span className="part-timeline-order">Newest first</span>
-      </div>
+      {canFilter && (
+        <div className="part-timeline-filters" role="group" aria-label="Show">
+          {filters.map((each) => {
+            const count = entries.filter((entry) => entry.kind === each.id).length;
+            if (each.id !== 'all' && !count) return null;
+            return (
+              <button
+                key={each.id}
+                type="button"
+                aria-pressed={filter === each.id}
+                onClick={() => {
+                  setFilter(each.id);
+                  setLimit(most);
+                }}
+              >
+                {each.label}
+                {each.id !== 'all' && <span>{format.count(count)}</span>}
+              </button>
+            );
+          })}
+          <span className="part-timeline-order">Newest first</span>
+        </div>
+      )}
       {failure('delete') && <Problem>{failure('delete')}</Problem>}
       {rows.length === 0 ? (
         <EmptyState

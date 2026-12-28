@@ -6,7 +6,7 @@
   "avoid": "People only look things up. Use the table screen.",
   "instead": ["table-screen", "review-screen", "approve-many"],
   "rules": [
-    "Tabs, then a few filters, then the rows. Nothing beside them.",
+    "One line holds the tabs and the filters. Then the rows, with nothing beside them.",
     "One line for each item. The rest is on its own page.",
     "What waits for the person comes first.",
     "Say in `effect` what the button in a row does, to whom and how many.",

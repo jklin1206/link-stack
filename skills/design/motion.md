@@ -1,6 +1,6 @@
 # Motion
 
-`DESIGN.md` has the rules and `motion.ts` in the library has the code: `glideRows`, `fadeOut`, `enter`, `leave`, `swap`, `growFromPress`. The library's parts already move. Read this to decide whether something moves, to repair motion, or to write motion the library does not have.
+`rules/behavior.md` in the library has the rules and `motion.ts` in the library has the code: `glideRows`, `fadeOut`, `enter`, `leave`, `swap`, `growFromPress`. The library's parts already move. Read this to decide whether something moves, to repair motion, or to write motion the library does not have.
 
 ## Should it move?
 
@@ -34,7 +34,7 @@ Stop at the first question that fails. "The motion is already right" is a valid 
 
 - **Identity first.** A row can glide only when it is the same element before and after. Key it by a stable id, never by index, a random value or `id-index`.
 - Measure the places, change the list, then move each row from its old place with `transform`. All land together, with no stagger. The list's own height is one animation.
-- A row leaves first, then the gap closes. A new row fades in when its gap is half open. Both at once slides one row under a ghost.
+- In a list, a row that leaves fades while the others close the gap (`fadeOut`). In a table it does not fade. A new row fades in while the others glide (`glideRows`).
 - Rows that cross need an opaque background, and the one that travels furthest is on top. Rows nobody sees do not move.
 - `height: auto` does not animate. For a block that opens, use a grid from `0fr` to `1fr` with an inner `min-height: 0; overflow: hidden`. The `max-height: 1000px` trick rushes and stalls.
 - **The reader's row never moves by itself.** New items above it wait behind a "3 new" button, unless the person is at the top.

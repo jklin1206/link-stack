@@ -1,6 +1,6 @@
 # Tables and charts
 
-`Table`, `TableScreen`, `BulkBar`, the charts and `format.ts` in the library do most of this. Read it to repair a table or chart of an app's own, or to choose how one should work. The rules for lists, phones and edges are in `DESIGN.md`.
+`Table`, `TableScreen`, `BulkBar`, the charts and `format.ts` in the library do most of this. Read it to repair a table or chart of an app's own, or to choose how one should work. The rules for lists are in `rules/behavior.md` in the library, and those for phones and edges in `DESIGN.md`.
 
 ## Tables
 

@@ -71,6 +71,46 @@ const measure = (touch) => {
       if (below.top >= above.bottom - 1 && off >= 0.8 && off < 4) note("Left edges almost line up", `${Math.round(off * 10) / 10} px off`, children[index]);
     }
   }
+  if (innerWidth >= 1280) {
+    const area = ({ width, height }) => width * height;
+    const isSurface = (element) => {
+      const { boxShadow, borderTopWidth, borderBottomWidth, borderTopLeftRadius } = getComputedStyle(element);
+      const box = element.getBoundingClientRect();
+      return Number.parseFloat(borderTopLeftRadius) > 0 && box.width >= 200 && box.height >= 72 && (boxShadow !== "none" || (Number.parseFloat(borderTopWidth) > 0 && Number.parseFloat(borderBottomWidth) > 0));
+    };
+    const surfaces = elements.filter((element) => !element.closest("nav, dialog, [role=dialog]") && isSurface(element));
+    const cards = surfaces.filter((element) => !surfaces.some((other) => other !== element && other.contains(element))).map((element) => ({ element, box: element.getBoundingClientRect() }));
+    const words = elements.filter((element) => [...element.childNodes].some((node) => node.nodeType === 3 && node.data.trim())).map((element) => element.getBoundingClientRect());
+    const overlaps = (a, b) => Math.min(a.right, b.right) - Math.max(a.left, b.left) > 24;
+    for (const { element, box } of cards) {
+      const beside = cards.filter((other) => !overlaps(other.box, box) && other.box.top < box.bottom && other.box.bottom > box.bottom);
+      if (beside.length === 0) continue;
+      const below = [...cards.map((other) => other.box), ...words].filter((other) => area(other) > 0 && other.top >= box.bottom - 1 && overlaps(other, box)).map(({ top }) => top);
+      const hole = Math.min(...below, Math.max(...beside.map((other) => other.box.bottom))) - box.bottom;
+      if (hole > 24) note("Columns do not end together", `${Math.round(hole / 10) * 10} px empty under it`, element);
+    }
+    const menus = elements.filter((element) => element.matches("nav, [role=navigation]") && !element.querySelector("nav")).filter((element) => {
+      const { width, height } = element.getBoundingClientRect();
+      return width >= 120 && width <= 420 && height > width && height > innerHeight * 0.4;
+    });
+    for (const second of menus.slice(1)) {
+      if (!overlaps(menus[0].getBoundingClientRect(), second.getBoundingClientRect())) note("Two side menus", "beside each other", second);
+    }
+  }
+  const bars = innerWidth < 600 ? [] : elements.filter((element) => {
+    if (element.closest("form, dialog, [role=dialog], [role=toolbar]")) return false;
+    if (element.matches("[role=tablist]")) return element.getAttribute("aria-orientation") !== "vertical";
+    if (!element.matches("[role=group], [role=radiogroup]")) return false;
+    return element.querySelectorAll("[aria-pressed], [role=radio]").length > 1 || /filter/i.test(element.getAttribute("aria-label") ?? "");
+  });
+  for (const lower of bars) {
+    const box = lower.getBoundingClientRect();
+    const upper = bars.find((other) => {
+      const above = other.getBoundingClientRect();
+      return other !== lower && above.bottom <= box.top + 1 && box.top - above.top < 200 && Math.min(above.right, box.right) - Math.max(above.left, box.left) > 24;
+    });
+    if (upper && !lower.parentElement.querySelector("textarea, [contenteditable=true]")) note("Two rows of switches or filters", `under “${upper.getAttribute("aria-label") ?? "tabs"}”`, lower);
+  }
   const root = document.documentElement;
   if (root.scrollWidth > root.clientWidth + 1) {
     const widest = elements.filter((element) => element.getBoundingClientRect().right > root.clientWidth + 1).at(-1) ?? document.body;
@@ -90,8 +130,17 @@ const views = await Promise.all([390, 768, 1280, 1600, 1920].map(async (width) =
   await page.waitForLoadState("networkidle", { timeout: 4000 }).catch(() => {});
   await page.waitForTimeout(400);
   const shot = join(out, `${width}.png`);
+  const measured = await page.evaluate(measure, touch);
+  const hidden = await page.evaluate(() => {
+    const frames = [...document.querySelectorAll("body *")].filter((element) => /auto|scroll/.test(getComputedStyle(element).overflowY) && element.clientHeight > innerHeight * 0.5 && element.clientWidth > innerWidth * 0.4);
+    return Math.max(document.documentElement.scrollHeight - innerHeight, ...frames.map((element) => element.scrollHeight - element.clientHeight));
+  });
+  if (hidden > 0) {
+    await page.setViewportSize({ width, height: Math.min(4000, page.viewportSize().height + hidden) });
+    await page.waitForTimeout(300);
+  }
   await page.screenshot({ path: shot });
-  return { width, shot, landed: page.url(), ...(await page.evaluate(measure, touch)) };
+  return { width, shot, landed: page.url(), ...measured };
 })).catch((error) => {
   console.error(`Could not check the page: ${error.message.split("\n")[0]}`);
   process.exit(2);

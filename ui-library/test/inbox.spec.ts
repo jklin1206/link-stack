@@ -186,8 +186,6 @@ test.describe('Record', () => {
     await expect(page.getByText('Call deleted')).toBeVisible();
     await page.getByRole('button', { name: 'Undo' }).click();
     await expect(page.getByText('Start in April.')).toBeVisible();
-    await page.getByRole('button', { name: /^Notes/ }).click();
-    await expect(page.getByText('Start in April.')).toBeHidden();
   });
   test('tasks: add in one line, finish, undo and move', async ({ page }) => {
     const part = await stage(page, 'task-list');

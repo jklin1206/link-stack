@@ -1,6 +1,6 @@
 # Controls and waiting
 
-The library's parts hold these states already. Read this for a control of an app's own, or when something feels dead, jumps while it works, or feels slow.
+The library's parts hold these states already. Read this for a control of an app's own, or when something feels dead, changes its size while it works, or feels slow.
 
 ## Every state has an answer
 
@@ -33,12 +33,13 @@ The library's parts hold these states already. Read this for a control of an app
 
 ## Waiting
 
-`DESIGN.md` says what shows after how long. When you do not know how long something takes, measure it on a slow connection.
+`rules/behavior.md` in the library says what shows after how long. When you do not know how long something takes, measure it on a slow connection.
 
 | Situation | Do |
 | --- | --- |
 | Like, rename, reorder, a switch, send a message | Show the result at once, save behind it. When it fails, put it back quietly and say what failed. Only when the server nearly always agrees: never for money, a final delete or a value the server works out |
-| Save, search, filter, refresh | Keep the old content, mark the place as `aria-busy`, spinner in that place. Once shown it stays for at least 0.5 s |
+| Save | Keep the old content, mark the place as `aria-busy`, spinner in that place. Once shown it stays for at least 0.5 s |
+| Search, filter, refresh or turn the page of a list | The old rows stay, with a line at the top |
 | First load of a known layout | The final layout without its data |
 | A job with a known amount | One bar for the whole job, with the count in words. Over 10 s: what happens now, time left, a way to stop, and it goes on when the person leaves |
 | The next likely page | Fetch it on hover (65 ms), focus or press |

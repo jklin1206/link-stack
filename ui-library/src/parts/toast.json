@@ -9,7 +9,7 @@
   "rules": [
     "One short sentence in the past tense.",
     "Undo sits in it.",
-    "With Undo it stays until the person closes it. Without, it goes away by itself.",
+    "With Undo it stays until the person closes it or goes to another place. Without, it goes away by itself.",
     "For work that takes a while use `toast.during`. One message changes from working to done or failed.",
     "It stays long enough to read, 4 to 10 seconds by its length. A failure stays half as long again, and is announced at once.",
     "Only the message in front loses time.",

@@ -201,6 +201,47 @@ test.describe('Working through a list', () => {
     await expect(stage.getByRole('button', { name: /^Approve Hallam/ })).toBeVisible();
   });
 
+  test('queue: the tabs and the filters are one line, also with a filter in use', async ({
+    page,
+  }) => {
+    for (const width of [820, 1280]) {
+      await page.setViewportSize({ width, height: 800 });
+      await full(page, 'queue-screen');
+      const tabs = page.getByRole('tablist');
+      const bar = page.getByRole('group', { name: 'Filters' });
+      await bar.getByRole('button', { name: 'Filter', exact: true }).click();
+      await page.getByRole('menuitem', { name: 'Site' }).click();
+      await page
+        .getByRole('menuitem', { name: 'Dayton' })
+        .or(page.getByRole('menuitemcheckbox', { name: 'Dayton' }))
+        .click();
+      await page.keyboard.press('Escape');
+      await expect(bar.getByRole('button', { name: 'Site Dayton' })).toBeVisible();
+      await expect(page.getByRole('button', { name: /^Approve / })).toHaveCount(2);
+      const [left, right] = [(await tabs.boundingBox())!, (await bar.boundingBox())!];
+      expect(left.x + left.width).toBeLessThanOrEqual(right.x);
+      expect(Math.abs(left.y + left.height / 2 - right.y - right.height / 2)).toBeLessThan(4);
+      expect(right.height).toBeLessThan(48);
+    }
+  });
+
+  test('queue: wide tabs leave the search and the Filter button their room', async ({ page }) => {
+    await page.setViewportSize({ width: 820, height: 800 });
+    await full(page, 'queue-screen');
+    await page.getByRole('tab').evaluateAll((tabs) => {
+      for (const tab of tabs) tab.style.minWidth = '260px';
+    });
+    const bar = page.getByRole('group', { name: 'Filters' });
+    await bar.getByRole('button', { name: 'Filter', exact: true }).click({ timeout: 2000 });
+    await expect(page.getByRole('menuitem', { name: 'Site' })).toBeVisible();
+    const [strip, right] = [
+      (await page.locator('.part-queue-bar .part-tabs').boundingBox())!,
+      (await bar.boundingBox())!,
+    ];
+    expect(strip.x + strip.width).toBeLessThanOrEqual(right.x);
+    expect(right.width).toBeGreaterThanOrEqual(320);
+  });
+
   test('queue: by keyboard the next one takes the focus', async ({ page }) => {
     const stage = await open(page, 'queue-screen');
     await stage.getByRole('button', { name: /^Approve Harbor/ }).press('Enter');
@@ -253,6 +294,18 @@ test.describe('History', () => {
     stage = await open(page, 'activity-feed');
     await expect(stage.getByText('Newest first')).toBeVisible();
     await expect(stage.getByText('Cancelled')).toBeVisible();
+  });
+
+  test('the activity has a filter only when it is longer than what shows', async ({ page }) => {
+    let stage = await open(page, 'activity-timeline');
+    const filter = stage.getByRole('group', { name: 'Show', exact: true });
+    await filter.getByRole('button', { name: /^Calls/ }).click();
+    await expect(stage.locator('.part-history ol > li[data-kind]')).toHaveCount(1);
+    await filter.getByRole('button', { name: 'All', exact: true }).click();
+    await expect(stage.locator('.part-history ol > li[data-kind]')).toHaveCount(4);
+    stage = await open(page, 'record-screen');
+    await expect(stage.locator('.part-history li').first()).toBeVisible();
+    await expect(stage.getByRole('group', { name: 'Show', exact: true })).toHaveCount(0);
   });
 
   test('an entry that is edited takes the width of the column', async ({ page }) => {
