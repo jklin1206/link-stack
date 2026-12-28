@@ -79,6 +79,7 @@ export function Swap({
   const shown = useRef(view.place);
   const spots = useRef(new Map<string, Map<string, number>>());
   const wasInside = useRef(false);
+  const endSlide = useRef<() => void>(undefined);
 
   useLayoutEffect(() => {
     const save = ({ target }: Event) => {
@@ -127,13 +128,27 @@ export function Swap({
     if (!skipsMotion()) {
       const slides = direction !== 'none' && box.offsetWidth < narrowUnder;
       const from = slides ? `translateX(${direction === 'back' ? -slideBy : slideBy}px)` : 'none';
-      page.animate(
+      const moving = page.animate(
         [
           { opacity: 0.2, transform: from },
           { opacity: 1, transform: 'none' },
         ],
         { duration: 180, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' },
       );
+      if (slides) {
+        endSlide.current?.();
+        const frame = (around as HTMLElement).style;
+        const was = frame.overflowX;
+        frame.overflowX = 'hidden';
+        const end = () => {
+          if (endSlide.current !== end) return;
+          endSlide.current = undefined;
+          frame.overflowX = was;
+        };
+        endSlide.current = end;
+        moving.addEventListener('finish', end);
+        moving.addEventListener('cancel', end);
+      }
     }
 
     if (!focus || (focus === 'inside' && !wasInside.current)) return;

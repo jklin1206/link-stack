@@ -15,7 +15,7 @@ import { RelatedList } from '../ui/RelatedList';
 import { StageTracker } from '../ui/StageTracker';
 import { StatusMenu } from '../ui/StatusMenu';
 import { TaskList, type Task } from '../ui/TaskList';
-import { momentOf } from '../ui/when';
+import { momentOf, sayDayOf, sayMoment } from '../ui/when';
 
 const now = '2027-01-14T10:20';
 const menu = {
@@ -136,7 +136,14 @@ export default function Example() {
       ...old,
     ]);
   };
-  const open = tasks.filter((task) => !task.done).length;
+
+  const next = tasks
+    .filter((task) => !task.done && task.due && task.due.slice(0, 10) <= now.slice(0, 10))
+    .sort((a, b) => a.due!.localeCompare(b.due!))[0];
+  const nextDue = next?.due;
+  const line =
+    nextDue &&
+    `Due ${(nextDue.includes('T') ? sayMoment(nextDue, now) : sayDayOf(nextDue, now)).toLowerCase()}`;
 
   if (isOther) {
     return (
@@ -216,7 +223,11 @@ export default function Example() {
           'line',
           { label: 'Delete deal', icon: 'trash', danger: true, onPress: () => {} },
         ],
-        children: <Button onClick={() => set({ stage: 'won' })}>Mark as won</Button>,
+        children: (
+          <Button quiet onClick={() => set({ stage: 'won' })}>
+            Mark as won
+          </Button>
+        ),
       }}
       details={
         <>
@@ -247,6 +258,24 @@ export default function Example() {
               { id: 'created', label: 'Created', value: '2026-11-02', kind: 'date' },
             ]}
           />
+          <section
+            aria-label="Tasks"
+            style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 8 }}
+          >
+            <h3>Tasks</h3>
+            <TaskList
+              now={now}
+              tasks={tasks}
+              onToggle={(id, done) =>
+                setTasks((old) => old.map((each) => (each.id === id ? { ...each, done } : each)))
+              }
+              onAdd={(task) => setTasks((old) => [...old, { id: crypto.randomUUID(), ...task }])}
+              onDue={(id, due) =>
+                setTasks((old) => old.map((each) => (each.id === id ? { ...each, due } : each)))
+              }
+              onDelete={(id) => setTasks((old) => old.filter((each) => each.id !== id))}
+            />
+          </section>
           <RelatedList
             title="People"
             add={{ label: 'Add a person', onPress: () => {} }}
@@ -285,51 +314,34 @@ export default function Example() {
           />
         </>
       }
-      tabs={[
-        {
-          id: 'activity',
-          label: 'Activity',
-          content: (
-            <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 16 }}>
-              <ActivityComposer now={now} onAdd={log} recipients={['Maya Okafor', 'Chidi Eze']} />
-              <ActivityTimeline
-                now={now}
-                entries={entries}
-                onEdit={(id, text) =>
-                  setEntries((old) =>
-                    old.map((each) => (each.id === id ? { ...each, text } : each)),
-                  )
-                }
-                onDelete={(id) => {
-                  const entry = entries.find((each) => each.id === id)!;
-                  setEntries((old) => old.filter((each) => each.id !== id));
-                  return () => setEntries((old) => [...old, entry]);
-                }}
-              />
-            </div>
-          ),
-        },
-        {
-          id: 'tasks',
-          label: 'Tasks',
-          count: open,
-          content: (
-            <TaskList
-              now={now}
-              tasks={tasks}
-              onToggle={(id, done) =>
-                setTasks((old) => old.map((each) => (each.id === id ? { ...each, done } : each)))
-              }
-              onAdd={(task) => setTasks((old) => [...old, { id: crypto.randomUUID(), ...task }])}
-              onDue={(id, due) =>
-                setTasks((old) => old.map((each) => (each.id === id ? { ...each, due } : each)))
-              }
-              onDelete={(id) => setTasks((old) => old.filter((each) => each.id !== id))}
-            />
-          ),
-        },
-      ]}
-    />
+    >
+      {next && line && (
+        <NextStep
+          title={next.title}
+          line={line}
+          action={{
+            label: 'Mark done',
+            onPress: () =>
+              setTasks((old) =>
+                old.map((each) => (each.id === next.id ? { ...each, done: true } : each)),
+              ),
+          }}
+        />
+      )}
+      <ActivityComposer now={now} onAdd={log} recipients={['Maya Okafor', 'Chidi Eze']} />
+      <ActivityTimeline
+        now={now}
+        entries={entries}
+        onEdit={(id, text) =>
+          setEntries((old) => old.map((each) => (each.id === id ? { ...each, text } : each)))
+        }
+        onDelete={(id) => {
+          const entry = entries.find((each) => each.id === id)!;
+          setEntries((old) => old.filter((each) => each.id !== id));
+          return () => setEntries((old) => [...old, entry]);
+        }}
+      />
+    </RecordScreen>
   );
 }
 

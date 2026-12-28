@@ -231,6 +231,7 @@
   }
   .part-box.part-tasks .part-task-add input {
     font-size: 16px;
+    height: 44px;
   }
 }
 .part-box.part-tasks button.part-task-due:active:not(:disabled),

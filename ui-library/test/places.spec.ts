@@ -12,6 +12,35 @@ const scrollerOf = (swap: Locator) => swap.locator('xpath=..');
 const animations = (target: Locator) => target.evaluate((el) => el.getAnimations().length);
 
 test.describe('Swap', () => {
+  test('on a phone the slide stays inside the page', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.addInitScript(() => {
+      const animate = Element.prototype.animate;
+      Element.prototype.animate = function (frames, options) {
+        const slow = { ...(options as KeyframeAnimationOptions), duration: 900, easing: 'linear' };
+        return animate.call(this, frames, slow);
+      };
+    });
+    await full(page, 'review-screen');
+    await page.evaluate(() => {
+      const wide = window as unknown as { widest: number };
+      wide.widest = 0;
+      const look = () => {
+        const main = document.querySelector('.part-app main')!;
+        const canScroll = getComputedStyle(main).overflowX === 'auto';
+        if (canScroll) wide.widest = Math.max(wide.widest, main.scrollWidth - main.clientWidth);
+        requestAnimationFrame(look);
+      };
+      look();
+    });
+    await page.getByRole('button', { name: 'Reject', exact: true }).click();
+    await expect(page.getByText('2 of 3')).toBeVisible();
+    await page.waitForTimeout(700);
+    await page.getByRole('button', { name: 'Next (J)' }).click();
+    await expect(page.getByText('3 of 3')).toBeVisible();
+    await expect(page.locator('.part-app main')).toHaveCSS('overflow-x', 'auto');
+    expect(await page.evaluate(() => (window as unknown as { widest: number }).widest)).toBe(0);
+  });
   test('the old place stays, takes no press, and a line shows after 300 ms', async ({ page }) => {
     const stage = await open(page, 'swap');
     const swap = stage.locator('.part-swap');
@@ -294,6 +323,32 @@ test.describe('History', () => {
     stage = await open(page, 'activity-feed');
     await expect(stage.getByText('Newest first')).toBeVisible();
     await expect(stage.getByText('Cancelled')).toBeVisible();
+  });
+
+  test('record: the history and the details end together', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await full(page, 'record-screen');
+    await expect(page.getByRole('textbox', { name: 'Add a task' })).toBeVisible();
+    const ends = await page.evaluate(() =>
+      ['.part-record-work', '.part-record-details'].map(
+        (side) => document.querySelector(side)!.lastElementChild!.getBoundingClientRect().bottom,
+      ),
+    );
+    expect(Math.abs(ends[0]! - ends[1]!)).toBeLessThanOrEqual(48);
+  });
+
+  test('record: a due task goes to the top, and a long title stays inside', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await full(page, 'record-screen');
+    const next = page.locator('.part-next');
+    await expect(next).toContainText('Send the data terms to Ngozi');
+    await next.getByRole('button', { name: 'Mark done' }).click();
+    await expect(next).toContainText('Call Maya about the two stages');
+    await page.getByRole('textbox', { name: 'Add a task' }).fill(`${'x'.repeat(120)} today`);
+    await page.keyboard.press('Enter');
+    await expect(next).toContainText('xxxx');
+    const main = page.locator('.part-app main');
+    expect(await main.evaluate((box) => box.scrollWidth - box.clientWidth)).toBe(0);
   });
 
   test('the activity has a filter only when it is longer than what shows', async ({ page }) => {
