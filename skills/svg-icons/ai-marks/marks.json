@@ -1,0 +1,77 @@
+[
+ {
+  "name": "attention",
+  "family": "How models work",
+  "idea": "One token looks at every other token; line strength is the attention weight"
+ },
+ {
+  "name": "latent",
+  "family": "How models work",
+  "idea": "A grid bent by one point of meaning: latent space with a gravity well"
+ },
+ {
+  "name": "diffusion",
+  "family": "How models work",
+  "idea": "Noise on one side resolves into a clean form on the other"
+ },
+ {
+  "name": "tokens",
+  "family": "How models work",
+  "idea": "Text split into tokens of different lengths; one token is in focus"
+ },
+ {
+  "name": "embedding",
+  "family": "How models work",
+  "idea": "Meanings as vectors from one origin; the closest one is lit"
+ },
+ {
+  "name": "descent",
+  "family": "How models work",
+  "idea": "A ball settles in the lowest point of a curve: the model learns"
+ },
+ {
+  "name": "reasoning-tree",
+  "family": "How models work",
+  "idea": "A tree of possible thoughts with one chosen path drawn solid"
+ },
+ {
+  "name": "ai-ligature",
+  "family": "Monogram",
+  "idea": "The letters a and i drawn as one mark; the dot of the i is the spark"
+ },
+ {
+  "name": "a-orbit",
+  "family": "Monogram",
+  "idea": "A capital A whose crossbar is an orbit with one moon"
+ },
+ {
+  "name": "weave",
+  "family": "Material",
+  "idea": "Two threads woven over and under: you and the model, interlaced"
+ },
+ {
+  "name": "superposition",
+  "family": "Material",
+  "idea": "One shape in three states at once, waiting to resolve"
+ },
+ {
+  "name": "fold",
+  "family": "Material",
+  "idea": "A sheet with one corner folded open: an answer unfolding"
+ },
+ {
+  "name": "converge",
+  "family": "Forces",
+  "idea": "Many inputs bend into one point: synthesis"
+ },
+ {
+  "name": "mirror",
+  "family": "Forces",
+  "idea": "Half drawn, half solid: the model reflects what you bring"
+ },
+ {
+  "name": "emergence",
+  "family": "Forces",
+  "idea": "A ring of points that grow in turn: something forming from nothing"
+ }
+]

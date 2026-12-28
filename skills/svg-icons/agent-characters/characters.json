@@ -1,0 +1,49 @@
+{
+ "states": [
+  "idle",
+  "listening",
+  "thinking",
+  "speaking",
+  "working",
+  "done",
+  "error"
+ ],
+ "characters": [
+  {
+   "name": "blob",
+   "idea": "A soft gel blob: friendly, squishy, the classic assistant buddy"
+  },
+  {
+   "name": "ghost",
+   "idea": "A small friendly spirit that floats beside you"
+  },
+  {
+   "name": "planet",
+   "idea": "A little planet with a ring: big knowledge, small and kind"
+  },
+  {
+   "name": "cube",
+   "idea": "An isometric cube with one eye on each front face: a builder"
+  },
+  {
+   "name": "drop",
+   "idea": "A water drop: fresh, light, a single clear answer"
+  },
+  {
+   "name": "pill",
+   "idea": "A wide capsule: calm, compact, sits well in a chat header"
+  },
+  {
+   "name": "cloud",
+   "idea": "A soft cloud: the agent that lives in your workspace"
+  },
+  {
+   "name": "globe",
+   "idea": "A small globe that turns while it works: the agent that knows the world"
+  },
+  {
+   "name": "orb",
+   "idea": "A glass orb with a floating core and an inner orbit: pure 3D, no face"
+  }
+ ]
+}

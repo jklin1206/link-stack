@@ -1,0 +1,759 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Review</title>
+<style>
+:root{color-scheme:light;--bg:var(--color-background-secondary,#fff);--text:var(--color-text-primary,#18181b);--dim:color-mix(in srgb,var(--text) 74%,transparent);--line:color-mix(in srgb,var(--text) 14%,transparent);--ok:var(--color-text-success,#15803d);--bad:var(--color-text-danger,#b91c1c);--ring:var(--color-ring-primary,#3b82f6);--stage:560px}
+:root.dark{color-scheme:dark;--bg:var(--color-background-secondary,#1c1c1f);--text:var(--color-text-primary,#f4f4f5);--dim:color-mix(in srgb,var(--text) 74%,transparent);--line:color-mix(in srgb,var(--text) 14%,transparent);--ok:var(--color-text-success,#4ade80);--bad:var(--color-text-danger,#f87171)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:transparent;color:var(--text);font:14px/1.45 var(--font-sans,system-ui,sans-serif)}
+/* No background of its own, so it matches the page around it in every theme. */
+#card{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+:root.full #card{border:0;border-radius:0;overflow:visible;max-width:1500px;margin:0 auto}
+:root.full footer{position:sticky;bottom:0;background:var(--bg)}
+:root.full #big{display:none}
+/* An answered card only shows what was asked. */
+:root.answered :is(footer>:not(#proofs),.pick){display:none!important}
+:root.answered .option{pointer-events:none}
+:root.full body{background:var(--bg)}
+/* Full screen shows the whole card at once. What it draws shrinks to fit, so nothing scrolls. */
+:root.full #card{zoom:1.1}
+:root.full .deciding:not(:has(.plans)){max-width:1200px}
+:root.full .option :is(svg,img),:root.full .plan svg{max-height:max(90px,calc((100dvh / 1.1 - 180px) / var(--rows) - 40px))}
+:root.full .option img{object-fit:contain}
+:root.full .tile img{max-height:max(140px,calc(var(--stage) - 130px));object-fit:contain;object-position:top}
+:root.full #options.plans{grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px}
+:root.full .plan{grid-row:span 4;grid-template:subgrid/none;gap:12px;padding:14px}
+:root.full .plan .drawing{grid-area:auto;align-self:start}
+/* Four side by side would make the diagrams too small to read. */
+@media (min-width:1400px) and (min-height:760px){
+:root.full #options.plans:has(.plan:nth-of-type(4)){grid-template-columns:1fr 1fr}
+:root.full .plans:has(.plan:nth-of-type(4)) .plan{grid-row:auto;grid-template:auto auto 1fr/1.7fr 1fr;gap:8px 16px;padding:12px 14px}
+:root.full .plans:has(.plan:nth-of-type(4)) .drawing{grid-area:1/1/4/2;align-self:center}
+:root.full .plans:has(.plan:nth-of-type(4)) :is(#table:not([open]),#legend){grid-column:auto}
+}
+:root.full #stage.all{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+header{padding:14px 16px 12px}
+h1{margin:0;font-size:16px;font-weight:550;text-wrap:balance}
+header p{margin:2px 0 0;color:var(--dim);text-wrap:pretty}
+#media{border-top:1px solid var(--line);background:color-mix(in srgb,var(--text) 4%,transparent);padding:12px}
+#tools{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+#tabs{display:flex;gap:2px;min-width:0;overflow-x:auto;scrollbar-width:none}
+#big{float:right;margin:0 0 8px 16px}
+button{font:inherit;color:inherit;border:1px solid var(--line);background:transparent;border-radius:8px;padding:5px 12px;min-height:32px;cursor:pointer}
+button:focus-visible,#compare:focus-visible,.drawing:focus-visible,textarea:focus-visible,#why:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+button:disabled{opacity:.55;cursor:default}
+#tabs button{border-color:transparent;background:transparent;color:var(--dim);white-space:nowrap}
+#tabs button[aria-pressed=true]{background:color-mix(in srgb,var(--text) 7%,transparent);border-color:var(--line);color:var(--text)}
+.primary{--go:var(--color-ring-primary,var(--text));background:var(--go);color:oklch(from var(--go) calc((.7 - l)*1000) 0 0);border-color:var(--go)}
+.shot{position:relative;margin:0 auto;overflow:hidden;border-radius:6px;outline:1px solid color-mix(in srgb,var(--text) 12%,transparent)}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:top;user-select:none}
+:root.full .shot{max-width:var(--fit)}
+.shot .old{background:var(--bg)}
+.tag{position:absolute;bottom:8px;border-radius:99px;background:#0009;color:#fff;font-size:12px;padding:2px 8px;pointer-events:none;transition:opacity .15s}
+.shot input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.bar{position:absolute;inset-block:0;width:2px;transform:translateX(-50%);background:#fff;outline:1px solid #0004;pointer-events:none}
+.bar:after{content:"";position:absolute;top:50%;left:50%;width:8px;height:32px;transform:translate(-50%,-50%);border-radius:99px;background:#fff;outline:1px solid #0003;box-shadow:0 1px 4px #0004}
+.shot input:focus-visible~.bar{background:var(--ring)}
+:root:not(.full) .shot.opens{cursor:zoom-in}
+#stage.all{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.tile{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:8px;padding:8px}
+.tile>button{display:block;width:100%;padding:0;border:0;border-radius:6px;cursor:zoom-in}
+.tile>.pick{margin-top:auto;padding:5px 12px;border:1px solid var(--line);cursor:pointer}
+.tile>.pick.primary{border-color:var(--go)}
+#options{display:grid;gap:10px;padding:0 16px 16px}
+#options.cols{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.option{display:grid;gap:8px 20px;align-items:center;align-content:start;padding:12px;text-align:left;border-radius:10px;background:color-mix(in srgb,var(--text) 3%,transparent)}
+.option:hover:enabled{border-color:var(--text)}
+.option.chosen{border-color:var(--ok);opacity:1}
+@media (min-width:600px){.rows .option.drawn{grid-template-columns:1.25fr 1fr}}
+.option svg,.option img{display:block;width:100%;border-radius:6px}
+.option span{display:block}
+.option b{font-weight:550}
+.option small{display:block;font-size:14px}
+.option .cost{margin-top:2px;color:var(--dim)}
+.option .best{margin-top:4px;color:var(--ok);font-size:13px}
+.option svg text,.plan svg text{fill:var(--text);font:550 14px var(--font-sans,system-ui,sans-serif);text-anchor:middle}
+.option svg text.note,.plan svg text.note{fill:var(--dim);font-weight:400;font-size:12px}
+.option svg .box,.plan svg .box{fill:var(--bg);stroke:color-mix(in srgb,var(--text) 26%,transparent);stroke-width:1.3;rx:7px}
+.option svg .new,.plan svg .new{stroke-dasharray:5 4;stroke:var(--text)}
+.option svg .key,.plan svg .key{stroke:var(--ok)}
+.option svg .arrow,.plan svg .arrow{fill:none;stroke:var(--dim);stroke-width:1.6;marker-end:url(#head)}
+.option svg .zone,.plan svg .zone{fill:color-mix(in srgb,var(--text) 4%,transparent);stroke:none;rx:9px}
+.option svg text.zone,.plan svg text.zone{fill:var(--dim);font-weight:400;font-size:12px;text-anchor:start}
+.option svg .lost,.plan svg .lost{stroke:var(--bad)}
+.option svg circle.step,.plan svg circle.step{fill:var(--text);stroke:none}
+.option svg text.step,.plan svg text.step{fill:var(--bg);font-size:11px}
+#options.plans{grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:12px}
+.plan{display:grid;grid-row:span 4;grid-template-rows:subgrid;gap:12px;padding:14px;border:1px solid var(--line);border-radius:10px;min-width:0}
+.plan.chosen{border-color:var(--ok)}
+.plan h2{margin:0 0 4px;font-size:15px;font-weight:550}
+.plan p{margin:0;text-wrap:pretty}
+.plan .cost{color:var(--dim)}
+.plan svg{display:block;width:100%}
+.drawing{overflow-x:auto}
+@media (max-width:500px){.plan svg{width:520px}}
+.plan .best{color:var(--ok)}
+.plan ol{margin:0;padding:0;list-style:none;counter-reset:step;display:grid;gap:6px;align-content:start}
+.plan li{counter-increment:step;display:grid;grid-template-columns:18px 1fr;gap:8px;text-wrap:pretty}
+.plan li:before{content:counter(step);width:18px;height:18px;margin-top:1px;border-radius:99px;background:var(--text);color:var(--bg);font-size:11px;font-weight:550;line-height:18px;text-align:center}
+.plan .acts{display:flex;flex-wrap:wrap;gap:8px}
+.plan li{padding:0}
+.plan li:before{pointer-events:none}
+.plan li button{border:0;border-radius:6px;min-height:0;padding:1px 6px;margin:-1px -6px;text-align:left;text-wrap:pretty}
+.plan li button:hover,.plan li.on button{background:color-mix(in srgb,var(--ring) 18%,transparent)}
+.plan li.on:before{background:var(--ring);color:#fff}
+.plan svg.live :is(.box,.arrow,text:not(.zone),circle.step):not(.on){opacity:.28}
+.plan svg :is(.box,.arrow,text,circle.step){transition:opacity .15s}
+.plan svg .box.on{stroke:var(--ring);stroke-width:2.2}
+.plan svg .arrow.on{stroke:var(--ring);stroke-width:2.6}
+.plan svg circle.step.on{fill:var(--ring)}
+.plan svg text.step.on{fill:#fff}
+.plan svg .dot{fill:var(--ring);stroke:var(--bg);stroke-width:2}
+#compare th button{border:0;padding:0;min-height:0;font-weight:550;text-align:left;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+#compare th button:hover{text-decoration-color:currentColor}
+#compare tbody tr:hover{background:color-mix(in srgb,var(--text) 5%,transparent)}
+#legend{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 18px;color:var(--dim);font-size:13px}
+#legend span{display:flex;align-items:center;gap:6px}
+#legend i{width:18px;height:12px;border-radius:3px;border:1.5px solid var(--ok)}
+#legend .new i{border:1.5px dashed var(--text)}
+#legend .lost i{border-color:var(--bad)}
+#table{grid-column:1/-1}
+#table summary{cursor:pointer;width:fit-content;color:var(--dim)}
+#table summary:focus-visible{outline:2px solid var(--ring);outline-offset:2px;border-radius:4px}
+#compare{overflow-x:auto}
+#compare table{width:100%;min-width:640px;border-collapse:collapse;table-layout:fixed}
+#compare th,#compare td{padding:8px 10px;border-top:1px solid var(--line);text-align:left;vertical-align:top;font-weight:400;overflow-wrap:break-word}
+#compare thead :is(th,td){border-top:0;font-weight:550}
+#compare tbody th{color:var(--dim)}
+.tile img{display:block;width:100%;max-height:420px;object-fit:cover;object-position:top left;border-radius:6px;outline:1px solid color-mix(in srgb,var(--text) 12%,transparent)}
+.tile:hover img{outline:2px solid var(--ring)}
+.tile>span{display:block;padding:8px 4px 2px;font-weight:550}
+.tile small{display:block;padding:0 4px 8px;font-size:13px;color:var(--dim);text-wrap:pretty}
+.letter{color:var(--dim);font-weight:400;margin-right:6px}
+.pill{margin-left:8px;padding:1px 7px;border:1px solid var(--line);border-radius:99px;font-style:normal;font-size:12px;font-weight:400;color:var(--dim)}
+#about{margin:12px 4px 0;text-align:center;color:var(--dim);text-wrap:balance}
+#why{flex:1 1 180px;min-width:0;font:inherit;color:inherit;background:transparent;border:1px solid var(--line);border-radius:8px;padding:5px 10px;min-height:32px}
+video{display:block;width:100%;max-height:var(--stage);border-radius:6px}
+.report{display:flex;gap:8px;padding:12px 16px;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.report>svg{flex:none;width:16px;height:16px;margin-top:2px}
+.report strong{font-weight:550}
+#more{margin:0;color:var(--dim)}
+#used{margin:0;padding:10px 16px;color:var(--dim);font-size:12px;text-wrap:pretty;overflow-wrap:anywhere}
+.report p{margin:0;color:var(--dim);text-wrap:pretty}
+.report .stale{color:var(--bad)}
+.report section{margin-top:8px}
+.report b{font-weight:550;color:var(--text);margin-right:4px}
+.report ul{margin:0;padding:6px 0 0;gap:4px;border:0;display:grid;grid-template-columns:1fr}
+.report li{display:list-item;list-style:disc;margin-left:18px}
+.report details{margin-top:4px;color:var(--dim)}
+.report summary{cursor:pointer;width:fit-content}
+.report summary:focus-visible{outline:2px solid var(--ring);outline-offset:2px;border-radius:4px}
+.checks{margin:0;padding:12px 16px;list-style:none;display:grid;gap:8px 24px;border-top:1px solid var(--line)}
+@media (min-width:512px){#checks{grid-template-columns:1fr 1fr}}
+.checks li{display:flex;gap:8px;overflow-wrap:anywhere}
+#proofs{display:flex;align-items:center;gap:6px;margin-left:-8px;padding:5px 8px;border-color:transparent;color:var(--dim)}
+#proofs:hover,#proofs[aria-expanded=true]{background:color-mix(in srgb,var(--text) 7%,transparent);color:var(--text)}
+#proofs svg{width:16px;height:16px;color:var(--ok)}
+li svg{flex:none;width:16px;height:16px;margin-top:2px}
+li small{display:block;font-size:12px;color:var(--dim)}
+li em{font-style:normal;font-size:12px;margin-left:6px}
+.passed svg{color:var(--ok)}.failed svg,.failed em{color:var(--bad)}.not_tested svg,.not_tested em{color:var(--dim)}
+footer{border-top:1px solid var(--line);padding:12px 16px;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px}
+textarea{flex:1 0 100%;font:inherit;color:inherit;background:transparent;border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:72px;resize:vertical}
+#status{margin-right:auto;color:var(--dim)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* With room, the card reads like a report: large type, one option per row. */
+@media (min-width:600px){#card{zoom:1.1}}
+@media (min-width:900px){
+#card{zoom:1.25}
+header{padding:20px 20px 16px}
+h1{font-size:22px}
+.tile img{max-height:none}
+#options{padding:0 20px 20px}
+#options.plans{grid-template-columns:1fr;gap:20px}
+.plan{grid-row:auto;grid-template:auto auto 1fr/1.5fr 1fr;gap:14px 24px;padding:20px}
+.plan h2{font-size:18px}
+.plan .drawing{grid-area:1/1/4/2;align-self:center}
+}
+@media (min-width:1400px){#card{zoom:1.4}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<section id="card">
+  <header><button id="big">Full screen</button><h1></h1><p hidden></p></header>
+  <ul id="open" class="checks" aria-label="Needs your eye" hidden></ul>
+  <div id="media" hidden><div id="tools"><div id="tabs" role="group" aria-label="Screens" hidden></div></div><div id="stage"></div><p id="about" hidden></p></div>
+  <div id="options" hidden></div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="head" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="context-stroke"/></marker></defs></svg>
+  <p id="used" hidden></p>
+  <div id="proof" hidden>
+    <p id="more" class="report" hidden></p>
+    <div id="saved" class="report" hidden></div>
+    <div id="testers" class="report" hidden></div>
+    <ul id="checks" class="checks" aria-label="Checks" hidden></ul>
+  </div>
+  <footer hidden>
+    <textarea aria-label="What should change?" placeholder="What should change?" hidden></textarea>
+    <button id="proofs" aria-expanded="false" aria-controls="proof" hidden></button>
+    <span id="status" role="status"></span>
+    <input id="why" aria-label="Why this one? Optional" placeholder="Why this one? (optional)" maxlength="300" hidden>
+    <button id="back" hidden>Cancel</button>
+    <button id="change">Request a change</button>
+    <button id="try" hidden>Try it live</button>
+    <button id="send" class="primary" hidden>Send</button>
+    <button id="approve" class="primary">Approve</button>
+  </footer>
+</section>
+<script type="application/json" id="review">__REVIEW__</script>
+<script>
+const $ = (selector) => document.querySelector(selector);
+const make = (tag, props = {}, ...children) => {
+  const node = Object.assign(document.createElement(tag), props);
+  node.append(...children);
+  return node;
+};
+const review = JSON.parse($("#review").textContent);
+
+const pending = new Map();
+let nextId = 1;
+const post = (message) => parent.postMessage({ jsonrpc: "2.0", ...message }, "*");
+const request = (method, params) => new Promise((resolve, reject) => {
+  pending.set(nextId, { resolve, reject });
+  post({ id: nextId++, method, params });
+});
+
+function applyContext(context = {}) {
+  const root = document.documentElement;
+  if (context.theme) root.classList.toggle("dark", context.theme === "dark");
+  for (const [name, value] of Object.entries(context.styles?.variables ?? {})) root.style.setProperty(name, value);
+  if (context.availableDisplayModes) $("#big").hidden = !context.availableDisplayModes.includes("fullscreen");
+  if (context.answered) root.classList.add("answered");
+  if (context.displayMode) {
+    root.classList.toggle("full", context.displayMode === "fullscreen");
+    $("#stage").style.removeProperty("--stage");
+    fitStage();
+  }
+}
+
+addEventListener("message", ({ source, data }) => {
+  if (source !== parent || data?.jsonrpc !== "2.0") return;
+  if (data.method === "ui/notifications/host-context-changed") applyContext(data.params);
+  else if (data.method === "ui/notifications/tool-result") {
+    const id = data.params?.structuredContent?.reviewId;
+    if (id && id !== review?.id) showMessage("This card belongs to another task. Ask the agent to submit it again.");
+  } else if (data.method === "ui/resource-teardown") post({ id: data.id, result: {} });
+  else if (data.method === undefined && pending.has(data.id)) {
+    const { resolve, reject } = pending.get(data.id);
+    pending.delete(data.id);
+    if (data.error) reject(new Error(data.error.message));
+    else resolve(data.result);
+  }
+});
+
+// Full screen gives the picture the height that the words and buttons leave free.
+function fitStage() {
+  if (!document.documentElement.classList.contains("full")) return;
+  const height = (part) => $(part).getBoundingClientRect().height;
+  const free = innerHeight - (height("#card") - height("#stage") - height("#proof"));
+  $("#stage").style.setProperty("--stage", `${Math.max(200, Math.floor(free / 1.1) - 1)}px`);
+}
+new ResizeObserver(fitStage).observe($("#card"));
+addEventListener("resize", fitStage);
+
+function showMessage(message) {
+  $("h1").textContent = message;
+  for (const part of ["#big", "header p", "#media", "#open", "#used", "#proof", "footer"]) $(part).hidden = true;
+}
+
+const dataUrl = ({ type, data }) => `data:${type};base64,${data}`;
+
+const setDisplayMode = (mode) =>
+  request("ui/request-display-mode", { mode }).then((result) => applyContext({ displayMode: result.mode }), () => {});
+addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && document.documentElement.classList.contains("full")) setDisplayMode("inline");
+});
+
+$("#big").onclick = () => setDisplayMode("fullscreen");
+
+function drawShot(shot, name) {
+  const after = make("img", { src: dataUrl(shot.after), alt: shot.before ? `${name}, after` : name, draggable: false });
+  const box = make("div", { className: "shot" }, after);
+  after.onload = () => {
+    const ratio = after.naturalWidth / after.naturalHeight;
+    box.style.aspectRatio = ratio;
+    // Inline, a desktop screen gets the full width, so its text stays readable. Only a phone screen is held to the stage.
+    box.style.setProperty("--fit", `calc(var(--stage) * ${ratio})`);
+    box.style.width = after.naturalWidth >= 700 ? "100%" : `min(100%, calc(var(--stage) * ${ratio}))`;
+  };
+  if (shot.before) {
+    const before = make("img", { src: dataUrl(shot.before), alt: `${name}, before`, className: "old", draggable: false });
+    const left = make("span", { className: "tag", textContent: "Before" });
+    const right = make("span", { className: "tag", textContent: "After" });
+    left.style.left = right.style.right = "8px";
+    const slider = make("input", { type: "range", min: 0, max: 100, value: 4, ariaLabel: "Compare before and after" });
+    const bar = make("span", { className: "bar" });
+    const move = () => {
+      before.style.clipPath = `inset(0 ${100 - slider.value}% 0 0)`;
+      bar.style.left = `${slider.value}%`;
+      left.style.opacity = slider.value < 15 ? 0 : 1;
+      right.style.opacity = slider.value > 85 ? 0 : 1;
+      slider.setAttribute("aria-valuetext", `${slider.value}% before`);
+    };
+    slider.oninput = move;
+    move();
+    box.append(before, left, right, slider, bar);
+  } else {
+    // A click on a compared picture moves its slider, so only a single picture opens.
+    box.classList.add("opens");
+    box.onclick = () => document.documentElement.classList.contains("full") || setDisplayMode("fullscreen");
+  }
+  return box;
+}
+
+function drawReplay({ type, data }) {
+  const bytes = Uint8Array.from(atob(data), (char) => char.charCodeAt(0));
+  return make("video", { src: URL.createObjectURL(new Blob([bytes], { type })), controls: true, muted: true, loop: true, autoplay: !matchMedia("(prefers-reduced-motion:reduce)").matches, playsInline: true, ariaLabel: "Replay" });
+}
+
+const ICONS = {
+  passed: '<path d="M3 8.5l3.2 3.2L13 5"/>',
+  failed: '<path d="M4 4l8 8M12 4l-8 8"/>',
+  not_tested: '<circle cx="8" cy="8" r="5.5" stroke-dasharray="2.6 2.6"/>',
+};
+const RESULTS = { failed: "Failed", not_tested: "Not tested", passed: "Passed" };
+
+function drawVersions() {
+  const stage = $("#stage");
+  const versions = review.versions.map((version, index) => ({ ...version, letter: "ABCD"[index] }));
+  const title = ({ letter, name }) => [make("span", { className: "letter", textContent: letter }), name];
+  const show = (version) => {
+    shown = version;
+    stage.classList.toggle("all", !version);
+    stage.replaceChildren(...(version ? [drawShot({ after: version.shot }, version.name)] : tiles));
+    const best = review.recommended?.name === version?.name && review.recommended;
+    Object.assign($("#about"), { hidden: !version, textContent: version ? `${version.difference}${best ? ` Recommended: ${best.why}` : ""}` : "" });
+    tabs.forEach((tab, index) => tab.setAttribute("aria-pressed", versions[index - 1] === version));
+    if (version) $("#approve").textContent = `Pick ${version.letter}`;
+    if (!answered) writing(false);
+  };
+  const tiles = versions.map((version) => {
+    const label = make("span", {}, ...title(version));
+    const best = version.name === review.recommended?.name;
+    if (best) label.append(make("em", { className: "pill", textContent: "Recommended" }));
+    const pickThis = make("button", { className: best ? "pick primary" : "pick", textContent: `Pick ${version.letter}`, onclick: () => pick(version) });
+    picks.push(pickThis);
+    return make("div", { className: "tile" },
+      make("button", { onclick: () => show(version), ariaLabel: `Enlarge ${version.name}` }, make("img", { src: dataUrl(version.shot), alt: "", draggable: false })),
+      label, make("small", { textContent: version.difference }), pickThis);
+  });
+  const tabs = [undefined, ...versions].map((version) => {
+    const tab = make("button", { onclick: () => show(version) });
+    tab.append(...(version ? title(version) : ["All"]));
+    return tab;
+  });
+  $("#tabs").append(...tabs);
+  $("#change").textContent = "Mix or change";
+  note.placeholder = "For example: A with the header from B";
+  note.ariaLabel = "What should the next version be?";
+  addEventListener("keydown", (event) => {
+    if (event.metaKey || event.ctrlKey || event.altKey || event.target.matches("input,textarea")) return;
+    const version = versions.find(({ letter }) => letter === event.key.toUpperCase());
+    if (version) show(version);
+  });
+  $("#media").hidden = $("#tabs").hidden = $("footer").hidden = false;
+  // Side by side first, so the user compares without a click.
+  show(undefined);
+}
+
+// The agent draws the diagram, so only shapes and text get in.
+const SHAPES = new Set(["svg", "g", "rect", "circle", "ellipse", "line", "path", "polyline", "polygon", "text", "tspan", "title"]);
+function drawDiagram(source, name) {
+  const svg = new DOMParser().parseFromString(source, "text/html").querySelector("svg");
+  for (const node of [svg, ...svg.querySelectorAll("*")]) {
+    if (!SHAPES.has(node.localName)) node.remove();
+    else for (const { name: attribute } of [...node.attributes]) if (/^on|href$|^style$|^id$/i.test(attribute)) node.removeAttribute(attribute);
+  }
+  for (const attribute of ["width", "height"]) svg.removeAttribute(attribute);
+  for (const number of svg.querySelectorAll("text.step")) {
+    const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    for (const [key, value] of Object.entries({ class: "step", cx: number.getAttribute("x"), cy: number.getAttribute("y") - 4, r: 9 })) circle.setAttribute(key, value);
+    number.before(circle);
+  }
+  svg.setAttribute("role", "img");
+  svg.setAttribute("aria-label", name);
+  return document.importNode(svg, true);
+}
+
+// Links each step to its arrow and the parts it joins, so the user can walk through the flow.
+function makeFlow(svg, items) {
+  const parts = [...svg.querySelectorAll(".box")];
+  const near = ({ x, y }) => parts.filter((box) => {
+    const [left, top, width, height] = ["x", "y", "width", "height"].map((name) => Number(box.getAttribute(name)));
+    return x > left - 8 && x < left + width + 8 && y > top - 8 && y < top + height + 8;
+  });
+  const inside = (box) => [...svg.querySelectorAll("text:not(.zone,.step)")].filter((label) => near({ x: Number(label.getAttribute("x")), y: Number(label.getAttribute("y")) }).includes(box));
+  const at = (arrow, share) => arrow.getPointAtLength(arrow.getTotalLength() * share);
+  const find = (number) => {
+    const label = [...svg.querySelectorAll("text.step")].find(({ textContent }) => Number(textContent) === number);
+    const [x, y] = [Number(label.getAttribute("x")), Number(label.getAttribute("y")) - 4];
+    const away = (arrow) => Math.min(...Array.from({ length: 41 }, (_, index) => at(arrow, index / 40)).map((point) => Math.hypot(point.x - x, point.y - y)));
+    const arrow = [...svg.querySelectorAll("path.arrow")].sort((a, b) => away(a) - away(b))[0];
+    const boxes = arrow ? [...near(at(arrow, 0)), ...near(at(arrow, 1))] : [];
+    return { arrow, marks: [label, label.previousElementSibling, arrow, ...boxes, ...boxes.flatMap(inside)].filter(Boolean) };
+  };
+  const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+  dot.setAttribute("class", "dot");
+  dot.setAttribute("r", 6);
+  let run = 0;
+  const show = (index) => {
+    run++;
+    dot.remove();
+    svg.querySelectorAll(".on").forEach((node) => node.classList.remove("on"));
+    items.forEach((item, position) => item.classList.toggle("on", position === index));
+    svg.classList.toggle("live", index !== undefined);
+    if (index === undefined) return;
+    const { arrow, marks } = find(index + 1);
+    marks.forEach((node) => node.classList.add("on"));
+    if (!arrow || matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+    const mine = run;
+    let start;
+    const move = (time) => {
+      if (mine !== run) return;
+      const share = Math.min(1, (time - (start ??= time)) / 900);
+      const { x, y } = at(arrow, share);
+      dot.setAttribute("cx", x);
+      dot.setAttribute("cy", y);
+      svg.append(dot);
+      if (share < 1) requestAnimationFrame(move);
+      else dot.remove();
+    };
+    requestAnimationFrame(move);
+  };
+  return show;
+}
+
+// A technical decision: where each part runs, what happens in order, and the same points for every option.
+function drawPlans(box) {
+  box.className = "plans";
+  const plans = [];
+  if (review.compare) {
+    const row = (first, cells) => make("tr", {}, make("th", { textContent: first }), ...cells.map((textContent) => make("td", { textContent })));
+    box.append(make("details", { id: "table" }, make("summary", { textContent: "Compare in a table" }), make("div", { id: "compare", tabIndex: 0, role: "region", ariaLabel: "Compare the options" }, make("table", {},
+      make("thead", {}, make("tr", {}, make("td"), ...review.options.map(({ name }, index) => make("th", {}, make("button", {
+        textContent: `${"ABCD"[index]}  ${name}`,
+        onclick: () => plans[index].scrollIntoView({ behavior: "smooth", block: "start" }),
+      }))))),
+      make("tbody", {}, ...review.compare.map(({ point, values }) => row(point, values)))))));
+  }
+  const used = (name) => review.options.some(({ diagram }) => new RegExp(`class="[^"]*\\b${name}\\b`).test(diagram));
+  const legend = [["key", "Holds or decides"], ["new", "Must be built"], ["lost", "Can fail or lose data"]].filter(([name]) => used(name));
+  if (legend.length > 0) box.append(make("div", { id: "legend" }, ...legend.map(([className, words]) => make("span", { className }, make("i"), words))));
+  review.options.forEach((option, index) => {
+    const letter = "ABCD"[index];
+    const best = option.name === review.recommended?.name;
+    const title = make("h2", {}, make("span", { className: "letter", textContent: letter }), option.name);
+    if (best) title.append(make("em", { className: "pill", textContent: "Recommended" }));
+    const button = make("button", { className: best ? "primary" : "", textContent: `Pick ${letter}`, onclick: () => decide({ ...option, letter }, plan) });
+    const svg = drawDiagram(option.diagram, option.name);
+    const items = option.steps.map(() => make("li"));
+    const show = makeFlow(svg, items);
+    let timer;
+    const play = make("button", { textContent: "Play the steps" });
+    const stop = (index) => {
+      clearTimeout(timer);
+      timer = undefined;
+      play.textContent = "Play the steps";
+      show(index);
+    };
+    let held;
+    items.forEach((item, position) => item.append(make("button", {
+      textContent: option.steps[position],
+      onclick: () => stop((held = held === position ? undefined : position)),
+      onmouseenter: () => timer ?? show(position),
+      onmouseleave: () => timer ?? show(held),
+    })));
+    play.onclick = () => {
+      held = undefined;
+      if (timer) return stop();
+      play.textContent = "Stop";
+      list.hidden = false;
+      const next = (position) => {
+        if (position === items.length) return stop();
+        show(position);
+        timer = setTimeout(next, 2200, position + 1);
+      };
+      next(0);
+    };
+    // The steps show with the diagram once they play, so the card opens with pictures.
+    const list = make("ol", { hidden: true }, ...items);
+    const plan = make("article", { className: "plan" },
+      make("div", {}, title, make("p", { textContent: option.gives }), make("p", { className: "cost", textContent: option.costs }), ...(best ? [make("p", { className: "best", textContent: review.recommended.why })] : [])),
+      make("div", { className: "drawing", tabIndex: 0, role: "region", ariaLabel: `Diagram of ${option.name}` }, svg),
+      list,
+      make("div", { className: "acts" }, button, play));
+    picks.push(button);
+    plans.push(plan);
+    box.append(plan);
+  });
+}
+
+function drawDecision() {
+  Object.assign($("header p"), { textContent: review.context, hidden: false });
+  const box = $("#options");
+  $("#card").classList.add("deciding");
+  box.style.setProperty("--rows", 1);
+  if (review.options[0].steps) drawPlans(box);
+  else drawOptions(box);
+  box.hidden = $("footer").hidden = false;
+  $("#change").textContent = "Something else";
+  note.placeholder = "Say what you want instead, or ask a question";
+  note.ariaLabel = "Your answer";
+  writing(false);
+}
+
+function drawOptions(box) {
+  const tall = review.options.every(({ diagram, picture }) => {
+    const [, , width, height] = diagram ? drawDiagram(diagram, "").getAttribute("viewBox").trim().split(/[\s,]+/).map(Number) : [];
+    return picture || width / height < 2;
+  });
+  box.className = tall ? "cols" : "rows";
+  if (!tall) box.style.setProperty("--rows", review.options.length);
+  review.options.forEach((option, index) => {
+    const letter = "ABCD"[index];
+    const words = make("span", {}, make("b", {}, make("span", { className: "letter", textContent: letter, style: "display:inline" }), option.name),
+      make("small", { textContent: option.gives }), make("small", { className: "cost", textContent: option.costs }));
+    if (option.name === review.recommended?.name) words.querySelector("b").append(make("em", { className: "pill", textContent: "Recommended", title: review.recommended.why }));
+    const picture = option.diagram ? drawDiagram(option.diagram, option.name) : option.picture && make("img", { src: dataUrl(option.picture), alt: option.name, draggable: false });
+    const button = make("button", { className: picture ? "option drawn" : "option", onclick: () => decide({ ...option, letter }, button) }, ...(picture ? [picture] : []), words);
+    picks.push(button);
+    box.append(button);
+  });
+}
+
+const icon = (result) => `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[result]}</svg>`;
+
+function drawTesters(testers) {
+  const count = (number, words) => `${number} ${words}${number === 1 ? "" : "s"}`;
+  const isOpen = ({ severity, fixed }) => severity === "must_fix" && !fixed;
+  const open = testers.flatMap(({ findings }) => findings).filter(isOpen).length;
+  const body = make("div", {}, make("strong", { textContent: `${count(testers.length, "tester")} found ${open > 0 ? count(open, "open problem") : "no open problems"}` }));
+  for (const { role, summary, findings, checks, files } of testers) {
+    const part = make("section", {}, make("p", {}, make("b", { textContent: role ?? "Second agent" }), ` ${summary}`));
+    if (files === "changed") part.append(make("p", { textContent: "Tested before the last change." }));
+    if (files === "unknown") part.append(make("p", { textContent: "It is not known if the files changed after this test." }));
+    const list = (items) => make("ul", {}, ...items.map((finding) => make("li", { className: isOpen(finding) ? "stale" : "", textContent: isOpen(finding) || finding.fixed ? finding.problem : `Small: ${finding.problem}` })));
+    const [fixed, left] = [findings.filter((finding) => finding.fixed), findings.filter((finding) => !finding.fixed).toSorted((a, b) => isOpen(b) - isOpen(a))];
+    if (left.length > 0) part.append(list(left));
+    if (fixed.length > 0) part.append(make("details", {}, make("summary", { textContent: `Fixed after this test (${fixed.length})` }), list(fixed)));
+    part.append(make("details", {}, make("summary", { textContent: `What it tried (${checks.length})` }),
+      make("ul", {}, ...checks.map(({ label, result }) => make("li", { textContent: result === "passed" ? label : `${label}: ${RESULTS[result].toLowerCase()}` })))));
+    body.append(part);
+  }
+  const result = open > 0 ? "failed" : "passed";
+  Object.assign($("#testers"), { className: `report ${result}`, innerHTML: icon(result), hidden: false });
+  $("#testers").append(body);
+}
+
+function drawSaved({ steps, ran, missing, failure, files, written }) {
+  const engines = [...new Set(ran.map((name) => name.split(",")[0]))].join(" and ");
+  const body = make("div", {}, make("strong", { textContent: failure ? "Saved check failed" : "Saved check passed" }),
+    make("p", { textContent: failure ? `${failure.where}: ${failure.step}, ${failure.why}.` : `${steps} steps in ${engines}, wide and narrow` }));
+  if (missing.length > 0) body.append(make("p", { textContent: `Not tested in ${missing.join(" and ")}` }));
+  if (files === "changed") body.append(make("p", { className: "stale", textContent: "The files changed after this check." }));
+  if (files === "unknown") body.append(make("p", { textContent: "It is not known if the files changed after this check." }));
+  if (written) body.append(make("p", { textContent: "The agent wrote or changed this check in this thread." }));
+  const result = failure ? "failed" : "passed";
+  Object.assign($("#saved"), { className: `report ${result}`, innerHTML: icon(result), hidden: false });
+  $("#saved").append(body);
+}
+
+function draw() {
+  if (review === null) return showMessage("Nothing to review yet.");
+  $("h1").textContent = review.title;
+  if (review.used && review.used !== "no UI") Object.assign($("#used"), { textContent: `Based on: ${review.used}`, hidden: false });
+  if (review.versions) return drawVersions();
+  if (review.options) return drawDecision();
+  if (review.summary) Object.assign($("#more"), { textContent: review.summary, hidden: false });
+
+  const views = review.shots.map((shot, index) => {
+    const name = shot.label ?? (review.shots.length === 1 ? "Screen" : `Screen ${index + 1}`);
+    return { name, node: drawShot(shot, name) };
+  });
+  // The replay shows the change being used, so it comes first and plays by itself.
+  if (review.recording) views.unshift({ name: "Replay", node: drawReplay(review.recording) });
+  if (views.length > 0) {
+    $("#media").hidden = false;
+    $("#tabs").hidden = views.length === 1;
+    const show = (view) => {
+      $("#stage video")?.pause();
+      $("#stage").replaceChildren(view.node);
+      if (view.node.autoplay) view.node.play().catch(() => {});
+      views.forEach(({ tab }) => tab.setAttribute("aria-pressed", tab === view.tab));
+    };
+    for (const view of views) {
+      view.tab = make("button", { textContent: view.name, onclick: () => show(view) });
+      $("#tabs").append(view.tab);
+    }
+    show(views[0]);
+  }
+
+  if (review.saved) drawSaved(review.saved);
+  if (review.testers?.length > 0) drawTesters(review.testers);
+  const order = Object.keys(RESULTS);
+  const drawCheck = ({ label: words, result, detail }) => {
+    const label = make("span", {}, make("span", { className: "sr", textContent: `${RESULTS[result]}: ` }), words);
+    if (result !== "passed") label.append(make("em", { ariaHidden: "true", textContent: RESULTS[result] }));
+    if (detail) label.append(make("small", { textContent: detail }));
+    const row = make("li", { className: result, innerHTML: icon(result) });
+    row.append(label);
+    return row;
+  };
+  // Only what failed, is still open or was not tested stays in view. What passed is behind one button.
+  const passed = review.checks.filter(({ result }) => result === "passed");
+  const untested = review.size && !review.tested;
+  const open = [
+    ...(untested && review.size !== "small" ? [{ label: review.testers?.length > 0 ? "The tester could not use the app" : "No other agent tested this", result: "not_tested" }] : []),
+    ...(review.saved?.failure ? [{ label: "The saved check", result: "failed", detail: `${review.saved.failure.step}: ${review.saved.failure.why}` }] : []),
+    ...(review.saved?.files === "changed" ? [{ label: "The saved check ran before the last change", result: "not_tested" }] : []),
+    ...(review.testers ?? []).flatMap(({ findings }) => findings).filter(({ severity, fixed }) => severity === "must_fix" && !fixed).map(({ problem }) => ({ label: problem, result: "failed" })),
+    ...review.checks.filter(({ result }) => result !== "passed").map((check) => (check.result === "failed" ? check : { ...check, detail: undefined })),
+  ].toSorted((a, b) => order.indexOf(a.result) - order.indexOf(b.result));
+  $("#open").append(...open.map(drawCheck));
+  $("#open").hidden = open.length === 0;
+  $("#checks").append(...review.checks.toSorted((a, b) => order.indexOf(a.result) - order.indexOf(b.result)).map(drawCheck));
+  const small = (review.testers ?? []).flatMap(({ findings }) => findings).filter(({ severity, fixed }) => severity !== "must_fix" && !fixed).length;
+  const words = [...(untested && review.size === "small" ? ["Small change, no tester"] : []), ...(review.size === "risky" ? ["Risky change"] : []), `${passed.length} of ${review.checks.length} checks passed`, ...(small > 0 ? [`${small} small ${small === 1 ? "issue" : "issues"} left`] : [])];
+  const proofs = Object.assign($("#proofs"), { innerHTML: passed.length > 0 ? icon("passed") : "", hidden: false });
+  proofs.append(words.join(" · "));
+  proofs.onclick = () => {
+    $("#proof").hidden = !$("#proof").hidden;
+    proofs.setAttribute("aria-expanded", String(!$("#proof").hidden));
+  };
+  $("#checks").hidden = $("footer").hidden = false;
+}
+
+const buttons = ["#back", "#change", "#try", "#send", "#approve"].map($);
+const note = $("textarea");
+const why = $("#why");
+const picks = [];
+let shown;
+function writing(on) {
+  note.hidden = $("#back").hidden = $("#send").hidden = !on;
+  $("#change").hidden = on;
+  $("#approve").hidden = on || (review.versions && !shown) || Boolean(review.options);
+  $("#try").hidden = on || !shown;
+  why.hidden = on || Boolean(review.options);
+  $("#status").textContent = "";
+  if (on) note.focus();
+}
+let answered = false;
+let platform;
+const isNear = () => platform !== "mobile" && ["127.0.0.1", "localhost", "[::1]"].includes(location.hostname);
+const tellHelper = async (action, path, method = "POST", limit = 5000) =>
+  (await fetch(`${review.live}/${action}/${path}`, { method, signal: AbortSignal.timeout(limit) })).json();
+let tries = 0;
+async function tryVersion(number) {
+  const mine = ++tries;
+  const path = `${review.id}/${number}`;
+  const say = (words) => mine === tries && !answered && ($("#status").textContent = words);
+  const open = (url) => request("ui/open-link", { url }).then(() => {
+    if (isNear() && document.documentElement.classList.contains("full")) setDisplayMode("inline");
+    return true;
+  }, (error) => {
+    say(/declined/i.test(error.message) ? "" : `This could not open here. The address is ${url}`);
+    return false;
+  });
+  say("");
+  if (!isNear()) return open(`${review.live}/open/${path}`);
+  let now;
+  try {
+    now = await tellHelper("start", path);
+  } catch {
+    return say("The versions cannot open: the helper on this Mac is not running.");
+  }
+  if (mine !== tries || answered) return;
+  if (now.state === "failed") return say(now.why);
+  if (!(await open(now.url ?? now.page)) || now.state === "ready") return;
+  say("Starting the app…");
+  while (now.state === "starting" && mine === tries && !answered) {
+    await new Promise((resolve) => setTimeout(resolve, 500));
+    now = await tellHelper("state", path, "GET").catch(() => ({ state: "failed", why: "The helper on this Mac stopped answering." }));
+  }
+  say(now.why ?? "");
+}
+async function answer(message, done) {
+  tries++;
+  [...buttons, ...picks].forEach((button) => (button.disabled = true));
+  try {
+    await request("ui/message", { role: "user", content: [{ type: "text", text: message }] });
+    note.hidden = why.hidden = true;
+    buttons.forEach((button) => (button.hidden = true));
+    answered = true;
+    if (review.live && isNear()) tellHelper("close", review.id).catch(() => {});
+    $("#status").textContent = done;
+  } catch (error) {
+    $("#status").textContent = /declined/i.test(error.message) ? "Not sent." : "Couldn't send. Type it in the message box instead.";
+  }
+  [...buttons, ...(answered ? [] : picks)].forEach((button) => (button.disabled = false));
+}
+let decide;
+let pick;
+$("#change").onclick = () => writing(true);
+$("#back").onclick = () => writing(false);
+if (review?.options) {
+  decide = async (chosen, button) => {
+    await answer(`Decided “${chosen.letter}. ${chosen.name}” for “${review.title}”. Go on with that.`, `Decided ${chosen.letter}, ${chosen.name}`);
+    if (answered) button.classList.add("chosen");
+  };
+  $("#send").onclick = () => (note.value.trim() ? answer(`For “${review.title}”, none of these: ${note.value.trim()}`, "Sent") : note.focus());
+} else if (review?.versions) {
+  pick = (version) => {
+    shown = version;
+    const reason = why.value.trim();
+    answer(
+      `Picked version ${shown.letter}, “${shown.name}”, for “${review.title}”.${reason ? ` Why: ${/[.!?…]$/.test(reason) ? reason : `${reason}.`}` : ""} Keep only this version, as the normal screen. Call stop_versions first. Then remove the other versions, their addresses and any worktree you made for them. Then submit it for review.`,
+      `Picked ${shown.letter}, ${shown.name}`,
+    );
+  };
+  $("#approve").onclick = () => pick(shown);
+  $("#send").onclick = () => (note.value.trim() ? answer(`For “${review.title}”: ${note.value.trim()} Then show the versions again.`, "Sent") : note.focus());
+  $("#try").onclick = () => tryVersion(review.versions.findIndex(({ name }) => name === shown.name));
+} else {
+  $("#approve").onclick = () => answer(`Approved: ${review.title}. This approves only that change. This includes its commit and its merge, unless the merge installs, deploys or releases. Finish any other work I asked for in this thread, and start nothing new. Settle the thread only when no work, review or question is left.`, "Approved");
+  $("#send").onclick = () => (note.value.trim() ? answer(`Change this in “${review.title}”: ${note.value.trim()}`, "Change requested") : note.focus());
+}
+
+if (new URLSearchParams(location.search).get("t3-color-scheme") === "dark") document.documentElement.classList.add("dark");
+draw();
+request("ui/initialize", {
+  protocolVersion: "2026-01-26",
+  appInfo: { name: "link-review", version: "0.2.0" },
+  appCapabilities: { availableDisplayModes: ["inline", "fullscreen"] },
+}).then((result) => {
+  applyContext(result.hostContext);
+  platform = result.hostContext?.platform;
+  const { draft } = result.hostContext ?? {};
+  if (draft && !answered) {
+    if (draft.writing) writing(true);
+    note.value = draft.note ?? "";
+    why.value = draft.why ?? "";
+  }
+  // The app drops this frame when the user leaves the thread, so it holds what they typed.
+  const keepDraft = () => post({ method: "link/draft", params: { note: note.value, why: why.value, writing: !note.hidden } });
+  note.addEventListener("input", keepDraft);
+  why.addEventListener("input", keepDraft);
+  for (const id of ["#change", "#back"]) $(id).addEventListener("click", keepDraft);
+  post({ method: "ui/notifications/initialized" });
+  new ResizeObserver(() => post({
+    method: "ui/notifications/size-changed",
+    params: { height: Math.ceil($("#card").getBoundingClientRect().height) },
+  })).observe($("#card"));
+});
+</script>
+</body>
+</html>
