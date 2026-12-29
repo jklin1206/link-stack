@@ -16,7 +16,7 @@ Run this yourself as a background command, and keep its task id. Testers never s
 node <this skill>/t3-code/rig.mjs <checkout> tester
 ```
 
-Give one name per tester, such as `happy breaker` for two. It copies the checkout with its uncommitted edits, and starts one app and one hidden, signed-in browser per name. Agents in it are free recordings. The web app is built once, as users get it, and all copies serve that build. Add `--dev` for a web dev server in each copy when you need readable errors; it takes about twice the memory. Wait for `ALL READY`. Each `READY` line gives the command for that tester. A failure names the log to read.
+Give one name per tester, such as `tester breaker` for two. It copies the checkout with its uncommitted edits, and starts one app and one hidden, signed-in browser per name. Agents in it are free recordings. The web app is built once, as users get it, and all copies serve that build. Add `--dev` for a web dev server in each copy when you need readable errors; it takes about twice the memory. Wait for `ALL READY`. Each `READY` line gives the command for that tester. A failure names the log to read.
 
 Then open the changed screen yourself with each tester's command, and see the change there with the data it needs. If it is missing, fix the seed and start again. Delete `started` in each tester's folder after, so their clock starts with them.
 

@@ -8,11 +8,10 @@ The rules for every screen, in this library and in an app. When two sources diff
 
 Read this file for every screen, and these when they fit:
 
-| Read                                       | When                                                                                                                           |
-| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
-| [`rules/behavior.md`](rules/behavior.md)   | You build what people press, type in, wait for or read in a list. Forms, messages, delete and undo, motion, numbers, the agent |
-| [`rules/access.md`](rules/access.md)       | You write a part, or check a screen                                                                                            |
-| [`rules/character.md`](rules/character.md) | A new product, or one without a look of its own                                                                                |
+| Read                                     | When                                                                                                                           |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| [`rules/behavior.md`](rules/behavior.md) | You build what people press, type in, wait for or read in a list. Forms, messages, delete and undo, motion, numbers, the agent |
+| [`rules/access.md`](rules/access.md)     | You write a part, or check a screen                                                                                            |
 
 ## Decide with these, in order
 
@@ -168,7 +167,7 @@ A detail that opens shows more than its row: the parts, what belongs to it with 
 
 ## Look
 
-The look of a work tool without its own. A client's look or `rules/character.md` changes the font, the accent and the corners through `clientLook`: black ink on white, soft greys, and one near-black main button. In the dark, that button is near white. Blue is for links and the focus, and other colors carry a status or a chart. `src/ui/base.css` holds the full set, and wins where this table differs.
+The look of a work tool without its own. A client's look changes the font, the accent and the corners through `clientLook`: black ink on white, soft greys, and one near-black main button. In the dark, that button is near white. Blue is for links and the focus, and other colors carry a status or a chart. `src/ui/base.css` holds the full set, and wins where this table differs.
 
 | Variable                         | Light                | Dark                 | Where                                               |
 | -------------------------------- | -------------------- | -------------------- | --------------------------------------------------- |

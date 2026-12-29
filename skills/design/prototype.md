@@ -4,7 +4,7 @@ For one element, such as a toast, a pricing card or a hold-to-delete button. Who
 
 1. **Say the brief in one sentence**: what it is, where it lives, what it must do. Look at what stands around it: the background, the neighbors, the sizes.
 2. **Choose 4 directions**, or the number the user named. `show_versions` takes 4 at most, so show more in two rounds. Give each a name that describes it ("Quiet", "Dense", never "Option A") and one axis: layout, density, personality, motion or interaction. Two that differ only in color or words are one.
-3. **Build each one so that it could ship.** Each meets `DESIGN.md`, uses the variables of the product and takes its motion from [motion.md](motion.md). Real actions, names and numbers. No dead buttons.
+3. **Build each one so that it could ship.** Each meets `DESIGN.md`, uses the variables of the product and takes its motion from [motion.md](../polish/motion.md). Real actions, names and numbers. No dead buttons.
 4. **Keep them out of the production code**, in one folder. Each stands alone, full size, in its real surroundings: a toast has a page behind it, a button has its form.
 5. **Do step 5 of SKILL.md** on each, and press everything yourself.
 6. **Show them, then stop.** The choice is the user's. Per version: when it wins, and what it costs. Recommend one, with a reason from the product and how often people use it.

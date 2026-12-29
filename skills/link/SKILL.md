@@ -5,90 +5,57 @@ description: "Trigger this if the user says 'link this', 'ship it', 'test it' or
 
 # Link
 
-You are the **lead agent**. The user is needed three times: to settle the idea, to pick the design, and to approve the finished product. Everything between is yours.
+Take the work from request to a PR that is ready to merge. The user decides twice at most, once the goal is clear: which design, and then merge or hold. Everything between is yours, so keep the process out of your messages.
 
-| Step | It ends when |
-| --- | --- |
-| 1. Decide | No open question could change the design |
-| 2. Design | The user picked a version |
-| 3. Build | You saw each part work in the real app |
-| 4. Check | It is polished and clean, a fresh agent tried to break it, and the user approved it |
-| 5. Ship | It is merged |
+A tiny change with one sensible result, such as new wording or a spacing fix, skips all of this: build it, check it in the app, show it.
 
-Never start a step before the one before it has ended. A step you skip, and why, goes on the review card as a `not_tested` check.
+"Ship it" on finished work starts at step 3. "Test it" or "break it" is only [TEST.md](TEST.md).
 
-## Size and risk
-
-Name both in your first reply. The user can change them. "Ship it" on finished work starts at **5. Ship**. "Test it" or "break it" is only [TEST.md](TEST.md).
-
-| Size | When | Steps |
-| --- | --- | --- |
-| Direct | One sensible result, and low risk | Build it, prove it in the app, show it. Leave this skill. |
-| Normal | An existing app, with choices left to make | All. Skip 2 when nothing on screen changes. |
-| New | A new app, or a new screen or workflow | All, with the full interview and the handoff. |
-
-**Risk** (the blast radius) is what can break outside the part you change. Read who uses the code before you rate it. It is **high** when the change reaches saved data, sign-in or permissions, money, another system, or code that several features share. Rate it again when the build reaches something new. High risk adds what is marked **High risk** below.
-
-Settle a question by running something when you can. Otherwise take the choice that fits the request and the app, keep it easy to change, and list it on the review card. After the pick, come back only when a choice would change what the user picked, lose data, cost money or reach other people. Use `ask_decision` for that.
+You may commit, push, rebase and `--force-with-lease` this work's own branch, and open its PR. **Never merge, or turn on auto-merge, before the user approves the card or says "merge".**
 
 ## 1. Decide
 
-- **Normal:** ask only the questions that change the design.
-- **New:** run `grill-with-ui`, and open its page in the T3 Code browser panel. Then write a spec of one page or less in the thread: the goal, who uses it, what it does, what it leaves out.
-- **High risk:** find the one fact that makes the change safe, and prove it by running the real code.
+Could two good designers build this differently, in a way the user would notice?
 
-## 2. Design
+- **No**, such as a bug with one right result: go to step 2.
+- **Yes:** run `design`, show the versions and stop. No PR before the pick. Build only the main path, with sample data, in a folder of its own, so that no production file changes.
 
-Settle how it works and how it feels, before production code. Follow [PROTOTYPE.md](PROTOTYPE.md). Then stop: the user picks or mixes.
+Settle everything else yourself: run something to find out, or take the choice that is easy to change, and tell the user at the end. Stop and ask only when a choice would change what the user picked, lose data, cost money or reach other people.
 
-New: after the pick, follow [HANDOFF.md](HANDOFF.md). A fresh thread does steps 3 to 5.
+For a new app or a large feature, write a spec of one page or less first. Run `grill-with-ui` only when the thread does not make clear what the user wants. After the pick, hand the build to a fresh thread: [HANDOFF.md](HANDOFF.md).
 
-## 3. Build
+## 2. Build
 
-Split the picked version into parts that each prove themselves. Follow [BUILD.md](BUILD.md).
+Work on a branch. Build one part at a time, and prove each one in the real app: [BUILD.md](BUILD.md). For a bug, see the bug first. Remove what the work replaces. Ask before you add a second app, repo or service, or delete an old one.
 
-Keep one version: build in the app and repo that exist. When the work replaces something, make removing the old one a part. Ask before you add a second app, repo or service, and before you delete the old one. Prototypes and temporary test copies are fine.
+## 3. Check
 
-## 4. Check
+1. **Polish.** When the screen changed, run `polish`.
+2. **Clean.** Run `deslop`. Then read your diff against the request.
+3. **Run** lint, type check and the tests that cover the changed files.
+4. **Test.** A fresh agent uses the app and tries to break it: [TEST.md](TEST.md).
+5. **Review.** Run `cross-review`.
 
-Do these in order. Polish and cleanup edit code and add bugs, so the testers come after them.
+After any later edit, repeat only the checks it could affect.
 
-### Polish
+## 4. PR
 
-Nothing visible changed: skip it. A label or one control: take it through the page check in step 5 of `design`, and use the one guide that fits. A new part or screen: take it, and every state of it (empty, loading, error, one item, very many, narrow), through all of step 5 of `design`. Then do the pass over motion in its `motion.md`: motion to add, to fix and to remove.
+Rebase on the latest default branch and open a real PR, not a draft. Keep it short:
 
-Done when each screen passes the last part of the library's `DESIGN.md`, and you saw each state run with a pointer, with the keyboard and with reduced motion.
+- **Title:** why the change matters, in plain words and the repo's title style. Not a list of what you edited.
+- **Problem and fix:** two or three sentences, from the user's own request. "My 'new worktree' default was ignored when I started a thread. Now your preferences always apply."
+- **Pictures:** before and after, when the screen changed.
+- **Verification:** how you proved it, such as the steps and what you saw. Say what you did not test.
 
-### Clean
+No list of files, and no line that names the model or the tool that wrote it. Check it for secrets and private details.
 
-Touch only lines this work changed, uncommitted ones included.
+Call `watch_pull_request`. Fix what fails, and answer each comment with a fix or a reason. When no CI runs the full test suite, run it yourself.
 
-1. Run `deslop`, which also deletes the comments. Before it removes a check or a `try/catch`, find what that guards against. Keep it when real input can reach it. Then delete the temporary tests this work added, unless the user asked for them or they pass **Keep a test** in [TEST.md](TEST.md).
-2. **High risk:** read your whole diff once against the request, line by line. Fix what is missing, extra or wrong.
-3. Run the **code checks** on what changed: lint, type check, and the tests that cover the changed files. Use the project's own command for this when it has one, such as `check:changed`. The full suite belongs to CI. Fix what this work broke. A failure that the old version has too goes on the review card.
-4. Repeat the proof of each part whose code the cleanup changed.
+## 5. Merge or hold
 
-**After any later edit**, from a tester's finding or the user's: run the code checks on the files it changed, and repeat only the proofs it could affect.
+When the PR is up to date, its checks are green and no comment is open, write the PR link, any risk, the choices you made alone, and your recommendation: merge or hold. Then call `submit_for_review`. Skip the card only when there is nothing to see or try, and ask in text instead.
 
-### Test
+- **Approved, or "merge":** if the PR changed since the card, show a new card. If the merge deploys, releases or installs, ask first. Else merge it the repo's normal way and see that it merged.
+- **Change requested, "hold", or any doubt:** make the PR a draft first. Fix it, repeat the checks it affects, mark it ready, and show a new card.
 
-Follow [TEST.md](TEST.md). It chooses the testers from the risk, and it says which fixed bugs keep a test.
-
-A bug that can harm data, security or money also gets a **guard** now: something that stops its kind, not only this one. Take the first that fits: a structure where the mistake has no place to happen, a type that makes it fail to compile, a lint rule or CI check whose error names what to use instead. See it fail on the bug, then pass on the fix. `weekly` looks for repeats of every other bug, so leave those there.
-
-### Show
-
-The bar: Apple's CEO would approve this to ship to a client today. Go through the product once more as that person. A flaw you can name is a flaw you fix before the user sees it.
-
-1. Repeat each proof that a later edit could affect, and run the saved check once if the project has one.
-2. Read the request, the spec and the pick again, sentence by sentence, against what you saw.
-3. Leave the finished app running, signed in and open in the T3 Code browser panel, so the user can play with it. Stop everything else you started.
-4. Call `submit_for_review`. Its `size` is `risky` for high risk, else `normal`, and it refuses the card without the testers' reports. Give it one check per part, each code check with its command and result, the testers' reports, the choices you made, and what is still open. **High risk:** put the key design choice first: what you chose, what you rejected, and what breaks if it is wrong.
-
-What the user sends back returns to **3. Build**, then through this step for the parts it touches.
-
-## 5. Ship
-
-After the user approves and every tester has reported: commit, and open the PR. Its body keeps the headings of the repo's template, or says what changed and why. Add the proof you saw, with before and after screenshots for a visible change, and what is hard to undo. Commit and push with the project's git hooks on. CI runs the full suite here, once. Without a CI that does, run it yourself once, before the merge. Watch the checks, fix what fails, and answer review bots on merit. When its checks pass, merge it and say so. Ask first when the PR holds anything the user has not approved, the merge deploys or releases, or the repo needs another person's review.
-
-Without a remote that takes PRs, commit, merge the approved branch into the local branch it started from, and say so. The same three cases ask first, and so does a merge that installs.
+Without a remote, the card comes without a PR. On approval, merge the branch into the local one it started from.

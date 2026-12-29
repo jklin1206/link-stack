@@ -1,8 +1,8 @@
 # link-stack
 
-Link takes app work from an idea to a merged PR with a coding agent, in five steps: decide, design, build, check, ship. You are needed three times: to settle the idea, to pick the design, and to approve the finished product.
+Link takes app work from a request to a PR that is ready to merge, with a coding agent, in five steps: decide, build, check, PR, merge or hold. You decide twice at most: which design, when there is a real choice, and then merge or hold. It never merges before you say so.
 
-One download has everything: 8 skills for Claude Code and Codex, a UI library of 228 React parts that the agent builds with, and `link-review`, a small MCP server that shows decision, design and review cards in [T3 Code](https://t3.codes).
+One download has everything: 10 skills for Claude Code and Codex, a UI library of 228 React parts that the agent builds with, and `link-review`, a small MCP server that shows decision, design and review cards in [T3 Code](https://t3.codes).
 
 ## Install
 
@@ -39,8 +39,10 @@ Update with `git -C ~/.link-stack pull`, then run `install.sh` again. `install.s
 
 | Say | Skill | What it does |
 | --- | --- | --- |
-| "link this", "ship it", "test it", "break it" | `link` | Takes app work from idea to merged. A fresh agent tests it before you see it |
-| "design", "prototype", "options" | `design` | All UI work: rules, five guides, checkers, and 4 versions to pick from |
+| "link this", "ship it", "test it", "break it" | `link` | Takes a request to a tested and reviewed PR, then shows you a card: merge or hold. A fresh agent tests it before you see it |
+| "design", "mockup", "prototype", "options" | `design` | Finds the right screens and flow: what people come to do, how good products solve it, and 4 working versions to pick from |
+| "polish", "animate", "make it feel better" | `polish` | Finishes the picked screen: states, motion, five guides, and one command that runs 13 checkers |
+| "cross review", "review loop", "second model" | `cross-review` | A model from another company reviews the code in a loop. Claude's code goes to GPT, and GPT's to Claude |
 | "council" | `council` | Models from different companies judge the same code, plan or decision apart from each other, then you get one verdict |
 | "weekly" | `weekly` | Reviews your week: choices you repeated, bugs that came back, code you kept patching, rules to cut |
 | "deslop" | `deslop` | Removes AI slop and comments from a change. `link` runs it |
@@ -48,7 +50,7 @@ Update with `git -C ~/.link-stack pull`, then run `install.sh` again. `install.s
 | "grill me" | `grill-with-ui` | Interviews you about a new idea on a local page |
 | "use my computer" | `codex-computer` | Works your Mac's screen through Codex. It needs Codex with computer use and the Herdr command `hc` |
 
-`link`, `design` and `codex-computer` also start when the work needs them. The skills work without T3 Code, but there the cards do not show, and `council` needs T3 Code to reach a second company.
+`link`, `design`, `polish`, `cross-review` and `codex-computer` also start when the work needs them. The skills work without T3 Code, but there the cards do not show, and `council` needs T3 Code to reach a second company. `cross-review` can use the other company's command line instead.
 
 ## The UI library
 

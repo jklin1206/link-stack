@@ -1,0 +1,31 @@
+# Credits
+
+This skill holds adapted text and unchanged code from others. Keep this file and the notices with every copy.
+
+| What | From | License |
+| --- | --- | --- |
+| `motion.md`, parts of `SKILL.md` | [emilkowalski/skills](https://github.com/emilkowalski/skills): emil-design-eng, find-animation-opportunities, improve-animations, ui-research, apple-design, prototype | MIT, Copyright (c) 2026 Emil Kowalski |
+| `motion.md`, `controls.md`, `tables-charts.md`, `sizes.md`, `words-numbers.md`, and `scripts/` except `check.mjs` and `check-layout.mjs` | [batuhankarasakal/Skills](https://github.com/batuhankarasakal/Skills), commit 63f63a8. Two messages in `check-data-formatting.mjs` were changed | MIT, Copyright (c) 2026 Batuhan Karasakal |
+| Fields in `controls.md` | better-accessibility | MIT, Copyright (c) 2026 Jakub Krehel |
+| Focal point, spacing, type, color, real content, details, motion in `SKILL.md` | Griffin Wooldridge, "How to Make AI-Generated UI Look Expensive (7 Fixes)" (YouTube `eQ74n4huAcA`) | Ideas, own words |
+
+MIT License
+
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
