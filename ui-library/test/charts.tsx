@@ -1,11 +1,11 @@
 import { useState, type ComponentType } from 'react';
 import { createRoot } from 'react-dom/client';
-import { BarChart } from '../src/ui/BarChart';
-import { LineChart } from '../src/ui/LineChart';
-import { PartsProvider, type Theme } from '../src/ui/PartsProvider';
-import { PipelineChart } from '../src/ui/PipelineChart';
-import { Sparkline } from '../src/ui/Sparkline';
-import { StatRow } from '../src/ui/StatRow';
+import { BarChart } from '../src/components/bar-chart/BarChart';
+import { LineChart } from '../src/components/line-chart/LineChart';
+import { PartsProvider, type Theme } from '../src/base/PartsProvider';
+import { PipelineChart } from '../src/components/pipeline-chart/PipelineChart';
+import { Sparkline } from '../src/components/sparkline/Sparkline';
+import { StatRow } from '../src/components/stat-row/StatRow';
 
 /** States of the charts that no example shows. Open with `?state=`. */
 const dollars = { style: 'currency', currency: 'USD', maximumFractionDigits: 0 } as const;

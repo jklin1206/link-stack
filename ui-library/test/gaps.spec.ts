@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
-import { sayDay } from '../src/ui/dates';
-import { format, formats } from '../src/ui/format';
-import { sayDayOf } from '../src/ui/when';
+import { sayDay } from '../src/base/dates';
+import { format, formats } from '../src/components/format/format';
+import { sayDayOf } from '../src/base/when';
 
 /** One test for each limit that the builders of the six apps met. */
 const state = (page: Page, name: string) => page.goto(`/test/states.html?state=${name}`);

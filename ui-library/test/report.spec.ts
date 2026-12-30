@@ -49,8 +49,14 @@ test('report table: too narrow for its columns, the first one stays, by mouse an
   const left = async () => [(await name.boundingBox())!.x, (await group.boundingBox())!.x];
   const before = await left();
   await region.focus();
+  const ended = region.evaluate(
+    (box) =>
+      new Promise((done) =>
+        box.addEventListener('scrollend', () => done(box.scrollLeft), { once: true }),
+      ),
+  );
   await page.keyboard.press('ArrowRight');
-  await expect.poll(() => region.evaluate((box) => box.scrollLeft)).toBeGreaterThan(0);
+  expect(await ended).toBeGreaterThan(0);
   await region.hover();
   await page.mouse.wheel(600, 0);
   await expect

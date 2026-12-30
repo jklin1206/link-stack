@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
-import { sayDay, sayDays } from '../src/ui/dates';
+import { sayDay, sayDays } from '../src/base/dates';
 
 const open = async (page: Page, id: string) => {
   await page.goto(`/#${id}`);

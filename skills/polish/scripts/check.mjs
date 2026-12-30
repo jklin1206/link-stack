@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { execFile, execFileSync } from "node:child_process";
 import { existsSync, realpathSync } from "node:fs";
+import { homedir } from "node:os";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -42,17 +43,21 @@ const names = Object.entries(groups).flatMap(([group, list]) => list.map((name) 
 const run = ({ group, name }) => new Promise((done) => execFile("node", [join(scripts, name), src, "--json"], { cwd: root, maxBuffer: 1 << 28, timeout: 55000 }, (_, stdout) => {
   try { done({ group, name, report: JSON.parse(stdout) }); } catch { done({ group, name }); }
 }));
+const library = join(homedir(), ".link-stack/ui-library/bin/ui.mjs");
+const parts = existsSync(library) ? [new Promise((done) => execFile("node", [library, "check", src, "--json"], { maxBuffer: 1 << 28, timeout: 55000 }, (_, stdout) => {
+  try { done({ group: "Parts", name: "ui.mjs check", report: { findings: JSON.parse(stdout).findings.map((one) => ({ ...one, file: join(src, one.file) })) } }); } catch { done({ group: "Parts", name: "ui.mjs check" }); }
+}))] : [];
 const place = (name) => [resolve(root, name), resolve(src, name)].find(existsSync);
 let all = 0, mine = 0, shown;
-for (const { group, name, report } of await Promise.all(names.map(run))) {
+for (const { group, name, report } of await Promise.all([...parts, ...names.map(run)])) {
   const list = report?.findings;
   if (!Array.isArray(list)) { console.log(`${name} gave no result`); process.exitCode = 2; continue; }
   const sure = list.filter((one) => one.sure);
   all += sure.length;
-  const kept = sure.filter(({ file: at, line }) => { const lines = inGit ? changed.get(place(at)) : "all"; return lines === "all" || lines?.has(line); });
+  const kept = sure.filter(({ file: at, line, rule }) => { const lines = inGit ? changed.get(place(at)) : "all"; return lines === "all" || lines?.has(line) || (lines && rule === "edited-part"); });
   mine += kept.length;
   if (kept.length && shown !== group) console.log(`\n## ${(shown = group)}\n`);
   for (const one of kept) console.log(`${place(one.file) ? `${relative(root, place(one.file))}:${one.line}` : one.file}  ${one.rule}  ${one.snippet ?? one.text ?? ""}\n    ${one.msg}`);
 }
-console.log(`\n${mine} ${inGit ? "on lines you changed" : "found, without git to compare with"}, ${all} in the whole app. ${names.length} checkers, ${changed.size} changed files.`);
+console.log(`\n${mine} ${inGit ? "on lines you changed" : "found, without git to compare with"}, ${all} in the whole app. ${names.length + parts.length} checkers, ${changed.size} changed files.`);
 if (mine && !process.exitCode) process.exitCode = 1;

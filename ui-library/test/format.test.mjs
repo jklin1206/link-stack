@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { format, formats, missing, shortenMiddle } from '../src/ui/format.ts';
+import { format, formats, missing, shortenMiddle } from '../src/components/format/format.ts';
 
 const cases = /** @type {const} */ ([
   ['a missing amount is a dash', format.money(undefined), missing],

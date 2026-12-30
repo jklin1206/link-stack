@@ -1,0 +1,46 @@
+.part-box.part-ring {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+
+  & svg {
+    position: absolute;
+    inset: 0;
+    transform: rotate(-90deg);
+  }
+  & circle {
+    fill: none;
+    stroke: var(--part-line);
+    stroke-width: 4.5;
+  }
+  & circle + circle {
+    stroke: var(--part-accent-line);
+    stroke-dasharray: 1;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 0.28s var(--part-ease);
+  }
+  & circle + circle[stroke-dashoffset='1'] {
+    stroke: none;
+  }
+  &[data-size='large'] {
+    width: 96px;
+    height: 96px;
+
+    & circle:first-child {
+      stroke-linecap: round;
+      transition:
+        stroke-dasharray 0.28s var(--part-ease),
+        stroke-dashoffset 0.28s var(--part-ease);
+    }
+    & > span {
+      font-size: 20px;
+    }
+  }
+  & > span {
+    font-size: 13px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+}

@@ -1,6 +1,6 @@
 # Sizes: narrow, wide, phone
 
-"Widths" and "On a phone" in `~/.link-stack/ui-library/DESIGN.md` have the widths, and what a phone needs. Read this when something breaks between two widths, or is cut, covered or zoomed.
+`patterns/spacing.rules.md` and `patterns/phone.rules.md` in the library have the widths, and what a phone needs. Read this when something breaks between two widths, or is cut, covered or zoomed.
 
 ## Where a change goes
 

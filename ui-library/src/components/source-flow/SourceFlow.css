@@ -1,0 +1,109 @@
+.part-box.part-source-flow {
+  display: grid;
+  grid-template-columns: minmax(0, max-content) minmax(40px, 1fr) minmax(0, max-content);
+  align-items: center;
+  width: 100%;
+  max-width: 560px;
+
+  & ul {
+    display: grid;
+    grid-auto-rows: 1fr;
+  }
+  & li {
+    display: grid;
+    padding-block: 6px;
+  }
+  & li > div,
+  & .part-to {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    min-width: 0;
+    min-height: 48px;
+    padding: 8px 12px;
+    border-radius: var(--part-radius-control);
+    background: var(--part-face);
+    box-shadow: var(--part-rest);
+  }
+  & [aria-hidden] > .part-icon {
+    color: var(--part-mute);
+  }
+  & p {
+    min-width: 0;
+  }
+  & strong,
+  & p > span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  & strong {
+    font-weight: 500;
+  }
+  & .part-to strong {
+    font-weight: 600;
+  }
+  & p > strong,
+  & p > span {
+    display: block;
+  }
+  & p > span {
+    color: var(--part-mute);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+  }
+  & li[data-state='broken'] p > span {
+    color: var(--part-bad-ink);
+  }
+  & li[data-state='working'] p > span {
+    color: var(--part-busy-ink);
+  }
+  & .part-lines {
+    position: relative;
+    align-self: stretch;
+  }
+  & .part-lines svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  & .part-lines path {
+    fill: none;
+    stroke: var(--part-rim);
+    stroke-width: 1.5;
+    vector-effect: non-scaling-stroke;
+  }
+  & .part-lines svg[data-state='broken'] path {
+    stroke: var(--part-bad-ink);
+    stroke-dasharray: 3 5;
+  }
+  & .part-lines .part-beam {
+    mask: linear-gradient(90deg, transparent, #000, transparent) no-repeat 0 0 / 50% 100%;
+    animation: part-flow 2.1s linear infinite;
+  }
+  & .part-lines .part-beam path {
+    stroke: var(--part-busy-ink);
+    stroke-width: 2;
+  }
+  @media (forced-colors: active) {
+    & li > div,
+    & .part-to {
+      outline: 1px solid CanvasText;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    & .part-lines .part-beam {
+      mask: none;
+      animation: none !important;
+    }
+  }
+}
+@keyframes part-flow {
+  from {
+    mask-position: -100% 0;
+  }
+  to {
+    mask-position: 200% 0;
+  }
+}

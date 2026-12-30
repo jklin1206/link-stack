@@ -1,13 +1,13 @@
 import { useEffect, useMemo, useRef, useState, type ComponentType, type ReactNode } from 'react';
-import { ColorField } from '../src/ui/ColorField';
-import { Button } from '../src/ui/Controls';
-import { DataGrid, type GridColumn, type GridLayout } from '../src/ui/DataGrid';
-import { Dialog } from '../src/ui/Dialog';
-import { Gantt, type GanttDays, type GanttTask } from '../src/ui/Gantt';
-import { HoverCard } from '../src/ui/HoverCard';
-import { isPhone, PhoneField } from '../src/ui/PhoneField';
-import { SuggestField } from '../src/ui/SuggestField';
-import { Failure } from '../src/ui/useTasks';
+import { ColorField } from '../src/components/color-field/ColorField';
+import { Button } from '../src/base/Controls';
+import { DataGrid, type GridColumn, type GridLayout } from '../src/components/data-grid/DataGrid';
+import { Dialog } from '../src/components/dialog/Dialog';
+import { Gantt, type GanttDays, type GanttTask } from '../src/components/gantt/Gantt';
+import { HoverCard } from '../src/components/hover-card/HoverCard';
+import { isPhone, PhoneField } from '../src/components/phone-field/PhoneField';
+import { SuggestField } from '../src/components/suggest-field/SuggestField';
+import { Failure } from '../src/base/useTasks';
 
 /** A test sends the name of a change, and the app makes it, also while a hand holds a bar. */
 const useOrders = (orders: Record<string, () => void>) =>

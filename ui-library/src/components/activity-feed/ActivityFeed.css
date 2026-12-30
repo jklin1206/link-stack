@@ -1,0 +1,63 @@
+.part-box.part-activity {
+  display: grid;
+  gap: 20px;
+  width: 100%;
+
+  & .part-activity-order {
+    margin-bottom: -12px;
+    color: var(--part-mute);
+    font-size: 12px;
+  }
+  & [data-cancelled] .part-did {
+    color: var(--part-mute);
+    text-decoration: line-through;
+  }
+  & p > .part-tag {
+    margin-left: 8px;
+  }
+  & h3 {
+    padding-bottom: 6px;
+    color: var(--part-mute);
+    font-size: 13px;
+    font-weight: 500;
+  }
+  & li {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    min-height: 44px;
+    padding: 4px 0;
+  }
+  & p {
+    flex: 1;
+    min-width: 0;
+    text-wrap: pretty;
+  }
+  & .part-problem {
+    display: block;
+    color: var(--part-bad-ink);
+  }
+  & .part-time {
+    flex: none;
+    color: var(--part-mute);
+    font-variant-numeric: tabular-nums;
+  }
+  &[data-live] {
+    position: relative;
+    outline-offset: 4px;
+
+    & > button.part-button {
+      position: absolute;
+      z-index: 1;
+      top: -8px;
+      right: 0;
+    }
+  }
+  & li.part-activity-day {
+    min-height: 0;
+    padding: 0;
+  }
+  & li + .part-activity-day {
+    padding-top: 20px;
+  }
+}

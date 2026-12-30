@@ -1,6 +1,11 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { plainText, readInline, readMarkdown, safeHref } from '../src/ui/readMarkdown.ts';
+import {
+  plainText,
+  readInline,
+  readMarkdown,
+  safeHref,
+} from '../src/components/markdown/readMarkdown.ts';
 
 test('only web, mail and app addresses are links', () => {
   for (const href of [

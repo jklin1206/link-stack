@@ -1,0 +1,185 @@
+/* Always dark, so the picture is the brightest thing. */
+.part-box.part-viewer {
+  position: fixed;
+  z-index: 61;
+  inset: 0;
+  display: grid;
+  grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr);
+  outline: 0;
+  background: var(--part-page);
+  touch-action: pan-y pinch-zoom;
+  transition: background 0.2s;
+
+  & > header {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    padding: 12px 16px;
+  }
+  & > header > div {
+    flex: 1;
+    min-width: 0;
+  }
+  & > header :is(h2, p) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  & h2 {
+    font-size: 16px;
+    line-height: 24px;
+  }
+  & > header p,
+  & .part-count {
+    color: var(--part-mute);
+  }
+  & .part-count {
+    margin-right: 8px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  & .part-stage {
+    position: relative;
+    min-height: 0;
+    padding: 0 64px;
+  }
+  & .part-hold {
+    display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    place-items: center;
+    width: 100%;
+    height: 100%;
+  }
+  & .part-hold button {
+    display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    outline: 0;
+    cursor: default;
+    touch-action: pan-y pinch-zoom;
+  }
+  & .part-hold img {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 12px;
+    transform-origin: 0 0;
+    cursor: zoom-in;
+    user-select: none;
+  }
+  & .part-hold button:focus-visible img {
+    outline: 2px solid var(--part-focus);
+    outline-offset: 2px;
+  }
+  & .part-hold[data-near] {
+    display: block;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  & .part-hold[data-near] button {
+    display: block;
+    width: fit-content;
+    height: auto;
+    margin: 0 auto;
+    touch-action: pan-x pan-y pinch-zoom;
+  }
+  & .part-hold[data-near] img {
+    max-width: none;
+    max-height: none;
+    border-radius: 0;
+    cursor: zoom-out;
+  }
+  & .part-arrow {
+    position: absolute;
+    top: 50%;
+    left: 16px;
+    translate: 0 -50%;
+  }
+  & .part-arrow[data-next] {
+    right: 16px;
+    left: auto;
+  }
+  & .part-arrow .part-icon-button {
+    background: var(--part-soft);
+    color: var(--part-ink);
+  }
+  & .part-strip {
+    display: flex;
+    gap: 8px;
+    justify-content: safe center;
+    min-height: 24px;
+    padding: 16px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  & .part-strip button {
+    flex: none;
+    width: 80px;
+    height: 48px;
+    overflow: hidden;
+    border-radius: 8px;
+    opacity: 0.55;
+    transition: opacity var(--part-fast);
+  }
+  & .part-strip button[aria-current] {
+    outline: 2px solid var(--part-ink);
+    outline-offset: 2px;
+    opacity: 1;
+  }
+  & .part-strip button:focus-visible {
+    outline: 2px solid var(--part-focus);
+    outline-offset: 2px;
+  }
+  & .part-strip img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: left top;
+  }
+  & > :is(header, .part-strip),
+  & .part-arrow {
+    transition: opacity 0.2s;
+  }
+  &:is([data-starting-style], [data-ending-style]) {
+    background: transparent;
+  }
+  &:is([data-starting-style], [data-ending-style]) > :is(header, .part-strip),
+  &:is([data-starting-style], [data-ending-style]) .part-arrow {
+    opacity: 0;
+  }
+  @media (hover: hover) {
+    & .part-strip button:hover {
+      opacity: 1;
+    }
+  }
+  @media (max-width: 599px) {
+    & .part-stage {
+      padding: 0 12px 64px;
+    }
+    & .part-arrow {
+      top: auto;
+      bottom: 0;
+      translate: 0 0;
+    }
+    /* Between the arrows, so the title keeps its room. */
+    & .part-count {
+      position: absolute;
+      bottom: 92px;
+      left: 50%;
+      margin: 0;
+      translate: -50% 0;
+    }
+  }
+}
+:root[data-part-keyboard] :is(.part-viewer, .part-viewer *) {
+  transition: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .part-viewer,
+  .part-viewer * {
+    transition: none !important;
+  }
+}

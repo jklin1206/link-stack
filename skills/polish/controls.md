@@ -1,6 +1,6 @@
 # Controls and waiting
 
-The library's parts hold these states already, and "Time" in `~/.link-stack/ui-library/rules/behavior.md` says what shows after how long. Read this when a control of an app's own feels dead, changes its size while it works, or feels slow.
+The library's parts hold these states already, and `patterns/waiting.rules.md` there says what shows after how long. Read this when a control of an app's own feels dead, changes its size while it works, or feels slow.
 
 ## Controls
 

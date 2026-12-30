@@ -6,12 +6,13 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { flat, partsOf } from '../lib/library.mjs';
+import { readSource, src } from '../lib/source.mjs';
 
-const src = fileURLToPath(new URL('../src/', import.meta.url));
 const bin = fileURLToPath(new URL('../bin/ui.mjs', import.meta.url));
 /** @type {string[]} */
 const order = Object.values(
-  JSON.parse(readFileSync(join(src, 'parts/order.json'), 'utf8')),
+  JSON.parse(readFileSync(join(src, 'components/order.json'), 'utf8')),
 ).flatMap((groups) => Object.values(groups).flat());
 
 /** @param {string[]} args */
@@ -40,16 +41,14 @@ const inFolder = (act) => {
 };
 
 test('every part has a complete record, and is in the order', () => {
-  const records = readdirSync(join(src, 'parts')).filter((name) =>
-    /^(?!order).*\.json$/.test(name),
-  );
-  assert.deepEqual(records.sort(), order.map((id) => `${id}.json`).sort());
+  const folders = readdirSync(join(src, 'components'), { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map(({ name }) => name);
+  assert.deepEqual(folders.sort(), [...order].sort());
+  const known = Object.fromEntries(partsOf(readSource()).map((part) => [part.id, part]));
   for (const id of order) {
-    const part = JSON.parse(readFileSync(join(src, `parts/${id}.json`), 'utf8'));
-    assert.equal(part.id, id);
-    for (const key of ['name', 'line', 'use', 'avoid']) assert.ok(part[key], `${id} has no ${key}`);
-    assert.ok(part.rules.length && part.needs.length, `${id} has no rules or needs`);
-    for (const other of part.instead) assert.ok(order.includes(other), `${id} names ${other}`);
+    for (const other of known[id]?.instead ?? [])
+      assert.ok(order.includes(other), `${id} names ${other}`);
   }
 });
 
@@ -136,6 +135,9 @@ for (const [need, id] of [
   ['create an access token', 'access-keys'],
   ['connect an integration', 'connection-list'],
   ['pdf viewer', 'document-view'],
+  ['tile with a screenshot that opens', 'picture-card'],
+  ['wall of templates to browse', 'card-grid'],
+  ['see a photo in full screen', 'picture-viewer'],
   ['deliveries by month', 'month-view'],
   ['plan where one job waits for another', 'gantt'],
   ['drag a bar to change its dates', 'gantt'],
@@ -192,6 +194,21 @@ for (const [need, id] of [
   ['add labels to a conversation', 'tag-picker'],
   ['change ticket status', 'status-menu'],
   ['set priority urgent or low', 'priority-mark'],
+  ['shimmer over the words while the agent works', 'thinking'],
+  ['big circle with percent for a running import', 'progress-ring'],
+  ['new events slide into a live list', 'activity-feed'],
+  ['digits that move when the total changes', 'rolling-number'],
+  ['read tiny text with a magnifier', 'lens'],
+  ['browse folders and files', 'tree'],
+  ['loaded results appear softly', 'settle-in'],
+  ['stack of faces with plus six', 'avatar-group'],
+  ['show which systems send data into our app', 'source-flow'],
+  ['dotted background on an empty page', 'empty-state'],
+  ['toggle dark mode', 'theme-button'],
+  ['blurred bottom edge when a list continues', 'scroll-box'],
+  ['how far someone has read the agreement', 'reading-bar'],
+  ['world map of warehouses', 'place-map'],
+  ['watch a how to video', 'video-card'],
 ]) {
   test(`find: ${need}`, () =>
     assert.match(ui('find', need ?? '').stdout, new RegExp(`^${id}:`, 'm')));
@@ -199,7 +216,7 @@ for (const [need, id] of [
 
 test('no example loses a change that came in while it saved', () => {
   const stale = order.flatMap((id) => {
-    const source = readFileSync(join(src, `parts/${id}.example.tsx`), 'utf8');
+    const source = readFileSync(join(src, `components/${id}/${id}.example.tsx`), 'utf8');
     return [...source.matchAll(/await [^}]*?\bset([A-Z]\w*)\(\s*(?:\[\s*\.\.\.)?(\w+)\b/g)]
       .filter(([, name = '', used]) => name[0]?.toLowerCase() + name.slice(1) === used)
       .map(([, name]) => `${id}: after await, write set${name}((old) => …)`);
@@ -258,10 +275,10 @@ test('add never replaces a file that the app changed', () => {
 });
 
 test('the look mixes its colors for the faces that base.css has', () => {
-  const css = readFileSync(join(src, 'ui/base.css'), 'utf8');
+  const css = readFileSync(join(src, 'base/base.css'), 'utf8');
   const faces = [...css.matchAll(/--part-face: (#\w+);/g)].map(([, face]) => face);
   assert.deepEqual(faces, ['#fff', '#1f2024']);
-  const look = readFileSync(join(src, 'ui/clientLook.ts'), 'utf8');
+  const look = readFileSync(join(src, 'base/clientLook.ts'), 'utf8');
   assert.match(look, /colors\('#ffffff', [^]*colors\('#1f2024', /);
 });
 
@@ -271,8 +288,8 @@ test('every part builds in a clean app with an older TypeScript target', () => {
   rmSync(app, { recursive: true, force: true });
   assert.equal(ui('add', ...order, '--to', join(app, 'src/ui')).status, 0);
   for (const id of order) {
-    const example = readFileSync(join(src, `parts/${id}.example.tsx`), 'utf8');
-    writeFileSync(join(app, `src/${id}.tsx`), example.replaceAll("'../ui/", "'./ui/"));
+    const example = readFileSync(join(src, `components/${id}/${id}.example.tsx`), 'utf8');
+    writeFileSync(join(app, `src/${id}.tsx`), flat(example, './ui/'));
   }
   writeFileSync(
     join(app, 'src/main.tsx'),

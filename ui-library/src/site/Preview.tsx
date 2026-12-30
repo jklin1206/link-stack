@@ -17,6 +17,7 @@ const wideParts: Record<string, number> = {
   'plan-cards': 760,
   'line-items': 640,
   'split-view': 700,
+  'place-map': 640,
   'condition-builder': 640,
 };
 

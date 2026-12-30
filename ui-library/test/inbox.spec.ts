@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { readLine } from '../src/ui/when';
+import { readLine } from '../src/base/when';
 
 test.use({ contextOptions: { reducedMotion: 'reduce' } });
 

@@ -1,6 +1,6 @@
 import { useState, type ComponentType } from 'react';
-import { SortList } from '../src/ui/SortList';
-import { Table, type TableColumn } from '../src/ui/Table';
+import { SortList } from '../src/components/sort-list/SortList';
+import { Table, type TableColumn } from '../src/components/table/Table';
 
 type Loaf = { id: string; name: string; email: string; price: number; note?: string };
 const loaves: Loaf[] = [

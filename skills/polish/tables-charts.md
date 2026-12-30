@@ -1,6 +1,6 @@
 # Tables and charts
 
-Use the library's `table`, `data-grid` and charts. Their rules and "Lists" in `~/.link-stack/ui-library/rules/behavior.md` say how they work. Read this only to repair a table or chart that an app built itself, when it cannot change to one of those.
+Use the library's `table`, `data-grid` and charts. Their rules and `patterns/lists.rules.md` say how they work. Read this only to repair a table or chart that an app built itself, when it cannot change to one of those.
 
 ## Tables
 

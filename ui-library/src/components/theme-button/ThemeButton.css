@@ -1,0 +1,10 @@
+:root[data-part-theme-turn] {
+  &::view-transition {
+    pointer-events: none;
+  }
+  &::view-transition-old(root),
+  &::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+}

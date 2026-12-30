@@ -1,6 +1,6 @@
 # Words, numbers, dates, type
 
-The rules are under "Numbers, dates and words" in `~/.link-stack/ui-library/rules/behavior.md`, and `src/ui/format.ts` there writes numbers and dates. Read this to write copy, or when a value or a date is wrong.
+The rules are in `~/.link-stack/ui-library/patterns/words.rules.md`, and `format` there writes numbers and dates. Read this to write copy, or when a value or a date is wrong.
 
 ## Words
 

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Button } from '../ui/Controls';
+import { Button } from '../base/Controls';
 
 /** Browser panels inside other apps can refuse the clipboard API, but allow the older command. */
 async function writeClipboard(text: string) {

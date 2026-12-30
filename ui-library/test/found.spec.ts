@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { readCsv } from '../src/ui/readCsv';
+import { readCsv } from '../src/components/import-file/readCsv';
 
 /** One test for each bug that a tester found. */
 test.use({ contextOptions: { reducedMotion: 'reduce' } });

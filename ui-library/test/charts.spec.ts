@@ -279,7 +279,7 @@ test.describe('Marks', () => {
       await page.goto(`${base}test/charts.html?state=whole&theme=${theme}`);
       await expect(page.locator('.part-chart')).toBeVisible();
       const ratios = await page.evaluate(async () => {
-        const { colorOf } = await import('/src/ui/chart.ts' as string);
+        const { colorOf } = await import('/src/base/chart.ts' as string);
         const canvas = document.createElement('canvas').getContext('2d')!;
         const light = (color: string) => {
           const probe = document.createElement('i');

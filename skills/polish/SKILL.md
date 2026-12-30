@@ -16,6 +16,6 @@ The screen is picked. Make it feel great to use. Do not change the layout or flo
 5. **Check.** Run `node <this skill>/scripts/check.mjs <src>`, then `check-layout.mjs <url>`. Fix what they find, or say why it is a false alarm.
 6. **Show** the same steps again, before and after.
 
-Go deeper only where you found a problem: [behavior](~/.link-stack/ui-library/rules/behavior.md), [access](~/.link-stack/ui-library/rules/access.md), [motion](motion.md), [controls](controls.md), [tables and charts](tables-charts.md), [sizes](sizes.md), [words and numbers](words-numbers.md).
+Go deeper only where you found a problem: the file in `~/.link-stack/ui-library/patterns/` that `DESIGN.md` names for it, [motion](motion.md), [controls](controls.md), [tables and charts](tables-charts.md), [sizes](sizes.md), [words and numbers](words-numbers.md).
 
 Done when you can use it from start to end and name nothing you would fix.

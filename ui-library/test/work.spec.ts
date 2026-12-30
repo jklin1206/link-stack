@@ -882,4 +882,55 @@ test.describe('An app for customers', () => {
       expect(await stage.evaluate((box) => box.contains(document.activeElement))).toBe(true);
     });
   }
+  test('picture card: a press anywhere opens it, and its button does its own thing', async ({
+    page,
+  }) => {
+    const stage = await open(page, 'picture-card');
+    await stage.locator('.part-picture').click({ position: { x: 30, y: 150 }, force: true });
+    await expect(stage.getByRole('status')).toHaveText('Oat loaf is open');
+    await stage.getByRole('button', { name: 'Oat loaf' }).focus();
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Enter');
+    await expect(stage.getByRole('status')).toHaveText('Oat loaf is in the order');
+  });
+  test('card grid: a filter leaves its cards, also in the viewer, and nothing found has a way back', async ({
+    page,
+  }) => {
+    const stage = await open(page, 'card-grid');
+    const cards = stage.getByRole('list', { name: 'The bakery' }).getByRole('listitem');
+    await stage.getByRole('radio', { name: 'Cakes' }).click();
+    await expect(cards).toHaveCount(2);
+    await stage.getByRole('button', { name: 'Lemon slice' }).press('Enter');
+    await expect(
+      page.getByRole('dialog', { name: 'Lemon slice' }).getByText('2 of 2'),
+    ).toBeVisible();
+    await page.keyboard.press('Escape');
+    await stage.getByRole('searchbox').fill('oat');
+    await stage.getByRole('button', { name: 'Show all' }).click();
+    await expect(cards).toHaveCount(6);
+  });
+  test('picture viewer: arrows, zoom and Escape by keyboard, and the focus goes back', async ({
+    page,
+  }) => {
+    const stage = await open(page, 'picture-viewer');
+    const card = stage.getByRole('button', { name: 'Berry tart' });
+    await card.focus();
+    await page.keyboard.press('Enter');
+    const viewer = page.getByRole('dialog');
+    await page.keyboard.press('ArrowLeft');
+    await expect(viewer.getByRole('heading')).toHaveText('Berry tart');
+    await page.keyboard.press('ArrowRight');
+    await expect(viewer.getByRole('heading')).toHaveText('Lemon slice');
+    const picture = viewer.getByRole('img', { name: 'Lemon slice' });
+    const width = async () => (await picture.boundingBox())!.width;
+    const fits = await width();
+    await page.keyboard.press('Enter');
+    await expect(viewer.getByRole('button', { name: 'Zoom out' })).toBeFocused();
+    expect(await width()).toBeCloseTo(fits * 2, 0);
+    await page.keyboard.press('Escape');
+    expect(await width()).toBeCloseTo(fits, 0);
+    await page.keyboard.press('Escape');
+    await expect(viewer).toBeHidden();
+    await expect(card).toBeFocused();
+  });
 });

@@ -1,0 +1,74 @@
+.part-box.part-avatar-group {
+  display: inline-flex;
+
+  & > * {
+    box-shadow: 0 0 0 2px var(--part-face);
+  }
+  & > * + * {
+    margin-left: -4px;
+  }
+  & .part-rest {
+    display: grid;
+    place-items: center;
+    min-width: 32px;
+    height: 32px;
+    padding: 0 6px;
+    border-radius: 16px;
+    background: var(--part-soft);
+    font-size: 12px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  &[data-size='large'] > * + * {
+    margin-left: -8px;
+  }
+  &[data-size='large'] .part-rest {
+    min-width: 48px;
+    height: 48px;
+    border-radius: 24px;
+    font-size: 14px;
+  }
+  & > li {
+    border-radius: 24px;
+  }
+  & > li > :is(a, span):first-child {
+    display: grid;
+    border-radius: inherit;
+  }
+  & > .part-rest:has(> button) {
+    padding: 0;
+  }
+  & > .part-rest > button {
+    padding: 0 6px;
+    display: grid;
+    place-items: center;
+    align-self: stretch;
+    justify-self: stretch;
+    border-radius: inherit;
+  }
+  & > li:focus-within {
+    z-index: 1;
+  }
+  @media (hover: hover) {
+    & > li:hover {
+      z-index: 1;
+    }
+  }
+  @media (pointer: coarse) {
+    & > li + li {
+      margin-left: 12px;
+    }
+    &[data-size='large'] > li + li {
+      margin-left: -4px;
+    }
+    &:not([data-size]) > li > :is(a, button) {
+      position: relative;
+
+      &::before {
+        content: '';
+        position: absolute;
+        inset: -6px;
+      }
+    }
+  }
+}

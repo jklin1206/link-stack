@@ -1,31 +1,27 @@
 #!/usr/bin/env node
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import {
   agentText,
+  codeByName,
   componentOf,
   filesOf,
   find,
+  flat,
   lookText,
   packagesOf,
   partsOf,
 } from '../lib/library.mjs';
+import { readSource, src } from '../lib/source.mjs';
+import { check } from '../lint/check.mjs';
 
-const root = fileURLToPath(new URL('../src/', import.meta.url));
 const command = `node ${fileURLToPath(import.meta.url)}`;
-const files = Object.fromEntries(
-  ['ui', 'parts'].flatMap((folder) =>
-    readdirSync(join(root, folder)).map((name) => [
-      `${folder}/${name}`,
-      readFileSync(join(root, folder, name), 'utf8'),
-    ]),
-  ),
-);
+const files = readSource();
 const parts = partsOf(files);
-const { name } = JSON.parse(readFileSync(join(root, '../library.json'), 'utf8'));
-const { dependencies } = JSON.parse(readFileSync(join(root, '../package.json'), 'utf8'));
+const { name } = JSON.parse(readFileSync(join(src, '../library.json'), 'utf8'));
+const { dependencies } = JSON.parse(readFileSync(join(src, '../package.json'), 'utf8'));
 
 const help = `${name}: ${parts.length} screens, flows, blocks and controls for React, with the rules for when to use them.
 
@@ -34,6 +30,7 @@ const help = `${name}: ${parts.length} screens, flows, blocks and controls for R
   ${command} show <part>                      its rules, props and an example
   ${command} show look                        client colors, dark mode, icons, buttons and tags
   ${command} add <part...> --to <folder>      copy its code, and all it imports, into an app
+  ${command} check <folder>               what restyles a part, leaves the scales or copies a part by hand
 
 Start with find: it puts whole screens first. Read the part with show before you add it.`;
 
@@ -87,7 +84,7 @@ function add(ids, to, force) {
   const wanted = [...new Set(chosen.flatMap((part) => filesOf(files, part)))].map((path) => {
     const target = join(folder, basename(path));
     const now = existsSync(target) ? readFileSync(target, 'utf8') : undefined;
-    return { target, now, content: files[path] ?? '' };
+    return { target, now, content: flat(files[path] ?? '') };
   });
   const changed = wanted.filter(({ now, content }) => now !== undefined && now !== content);
   if (changed.length && !force) {
@@ -120,11 +117,55 @@ function add(ids, to, force) {
   );
 }
 
+/** @typedef {import('../lint/check.mjs').Finding} Finding */
+/** @param {Finding[]} all @param {'rule' | 'file'} key */
+const groups = (all, key) =>
+  [...new Set(all.map((one) => one[key]))].map((title) => ({
+    title,
+    found: all.filter((one) => one[key] === title),
+  }));
+
+/** @param {string} folder @param {boolean} asData */
+function checkApp(folder, asData) {
+  if (!existsSync(folder)) stop(`There is no folder ${folder}`);
+  const controls = parts.filter(({ level }) => level === 'Controls');
+  const {
+    holdsParts,
+    files: count,
+    findings,
+  } = check(resolve(folder), {
+    sources: codeByName(files),
+    partNames: Object.fromEntries(controls.map((part) => [componentOf(part), part.id])),
+  });
+  if (asData) return JSON.stringify({ findings });
+  if (!holdsParts) return `No parts of the library are in ${folder}, so there is nothing to check.`;
+  if (!findings.length) return `Nothing found in ${folder} (${count} files).`;
+  process.exitCode = 1;
+  return groups(findings, 'rule')
+    .map(({ title, found }) => {
+      const places = groups(found, 'file').map((file) => {
+        const at = file.found.map(({ line }) => line);
+        const more = at.length > 8 ? ` and ${at.length - 8} more` : '';
+        return `  ${file.title}:${at.slice(0, 8).join(', ')}${more}`;
+      });
+      const says = [...new Set(found.map(({ msg }) => `  ${msg}`))].slice(0, 6);
+      return [`${title} (${found.length})`, ...says, ...places].join('\n');
+    })
+    .join('\n\n')
+    .concat(
+      '\n\nA line that must stay as it is: put "part-ok: <the reason>" in a comment on it or above it.',
+    );
+}
+
 const { values, positionals } = (() => {
   try {
     return parseArgs({
       allowPositionals: true,
-      options: { to: { type: 'string' }, force: { type: 'boolean', default: false } },
+      options: {
+        to: { type: 'string' },
+        force: { type: 'boolean', default: false },
+        json: { type: 'boolean', default: false },
+      },
     });
   } catch (error) {
     return stop(`${error instanceof Error ? error.message : error}\n\n${help}`);
@@ -155,7 +196,8 @@ else if (verb === 'show') {
   console.log(
     found.length
       ? `${summary(found)}\n\nCheck avoid_when first. Then: ${command} show ${found[0]?.id}`
-      : `No part is close to "${need}". Every part:\n\n${list(undefined)}\n\nIf none fits, build it from the controls. Client colors, icons and buttons: ${command} show look`,
+      : `No part is close to "${need}". Every part:\n\n${list(undefined)}\n\nIf none fits, stop and say what is missing. Client colors, icons and buttons: ${command} show look`,
   );
-} else if (verb === undefined || verb === 'help') console.log(help);
+} else if (verb === 'check') console.log(checkApp(rest[0] ?? 'src', values.json));
+else if (verb === undefined || verb === 'help') console.log(help);
 else stop(`There is no command "${verb}".\n\n${help}`);

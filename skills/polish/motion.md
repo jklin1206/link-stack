@@ -1,6 +1,6 @@
 # Motion
 
-The rules are under "Motion" in `~/.link-stack/ui-library/rules/behavior.md`, and the times, curves and code in `src/ui/motion.ts` there. The library's parts already move. Read this to repair motion, or to write motion the library does not have.
+The rules are in `~/.link-stack/ui-library/patterns/motion.rules.md`, and the times, curves and code in `src/base/motion.ts` there. The library's parts already move. Read this to repair motion, or to write motion the library does not have.
 
 ## Should it move?
 

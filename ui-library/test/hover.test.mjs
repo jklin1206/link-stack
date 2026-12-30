@@ -1,9 +1,6 @@
 import assert from 'node:assert/strict';
-import { readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { fileURLToPath } from 'node:url';
-
-const src = fileURLToPath(new URL('../src/ui/', import.meta.url));
+import { readSource } from '../lib/source.mjs';
 
 /**
  * The selectors of rules that draw something on hover outside a hover query.
@@ -33,10 +30,8 @@ const isQuery = (/** @type {string} */ name) =>
   name.startsWith('@media') && name.includes('hover: hover');
 
 test('nothing changes on a hover that a finger leaves behind', () => {
-  const wrong = readdirSync(src)
-    .filter((name) => name.endsWith('.css'))
-    .flatMap((name) =>
-      sticking(readFileSync(`${src}${name}`, 'utf8')).map((rule) => `${name}: ${rule}`),
-    );
+  const wrong = Object.entries(readSource())
+    .filter(([name]) => name.endsWith('.css'))
+    .flatMap(([name, css]) => sticking(css).map((rule) => `${name}: ${rule}`));
   assert.deepEqual(wrong, []);
 });

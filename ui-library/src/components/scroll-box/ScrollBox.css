@@ -1,0 +1,70 @@
+.part-box.part-scroll-box {
+  position: relative;
+  width: 100%;
+  border-radius: inherit;
+
+  & > [role='region'] {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 8px;
+    scroll-padding-block: 8px min(72px, 25% + 8px);
+    border-radius: inherit;
+    outline: 0;
+  }
+  &:has(> [role='region']:focus-visible)::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    outline: 2px solid var(--part-focus);
+    outline-offset: -2px;
+    pointer-events: none;
+  }
+  & > .part-blur {
+    position: absolute;
+    inset: auto 0 0;
+    height: var(--part-below, 0);
+    pointer-events: none;
+  }
+  & > .part-blur > i {
+    position: absolute;
+    inset: 0;
+  }
+  & > .part-blur > :nth-child(1) {
+    backdrop-filter: blur(1px);
+    mask-image: linear-gradient(transparent, #000 25%, #000 50%, transparent 75%);
+  }
+  & > .part-blur > :nth-child(2) {
+    backdrop-filter: blur(2px);
+    mask-image: linear-gradient(transparent 25%, #000 50%, #000 75%, transparent);
+  }
+  & > .part-blur > :nth-child(3) {
+    backdrop-filter: blur(5px);
+    mask-image: linear-gradient(transparent 50%, #000 75%);
+  }
+  & > .part-blur > :nth-child(4) {
+    backdrop-filter: blur(12px);
+    mask-image: linear-gradient(transparent 75%, #000);
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    & > .part-blur {
+      display: none;
+    }
+  }
+  @media (prefers-contrast: more) {
+    & > .part-blur {
+      display: none;
+    }
+  }
+  @media (forced-colors: active) {
+    & > .part-blur {
+      display: none;
+    }
+    &:has(> [role='region']:focus-visible)::after {
+      outline-color: Highlight;
+    }
+  }
+}
+:where(.part-scroll-box > [role='region']) :where(:focus-visible) {
+  border-radius: 8px;
+}

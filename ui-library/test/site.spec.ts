@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { expect, test } from '@playwright/test';
 import library from '../library.json' with { type: 'json' };
-import order from '../src/parts/order.json' with { type: 'json' };
+import order from '../src/components/order.json' with { type: 'json' };
 import { ids } from './order';
 
 const command = (...args: string[]) =>

@@ -1,0 +1,89 @@
+.part-panel.part-place-map {
+  padding: 16px;
+
+  & .part-map {
+    position: relative;
+  }
+  & svg {
+    display: block;
+    width: 100%;
+  }
+  & path {
+    fill: none;
+    stroke: var(--part-edge);
+    stroke-width: 0.6;
+    stroke-linecap: round;
+  }
+  & .part-map > i {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--part-accent);
+    box-shadow: 0 0 0 2px var(--part-face);
+    color: var(--part-on-accent);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    translate: -50% -50%;
+  }
+  &[data-named] .part-map > i {
+    width: 10px;
+    height: 10px;
+  }
+  & ol {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(140px, 100%), 1fr));
+    gap: 8px 16px;
+    margin-top: 16px;
+  }
+  & li {
+    display: flex;
+    gap: 8px;
+    min-width: 0;
+  }
+  & li > span {
+    min-width: 16px;
+    color: var(--part-mute);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+  & p {
+    width: max-content;
+    max-width: 100%;
+    min-width: 0;
+    padding: 0 4px;
+    border-radius: 4px;
+  }
+  & p > * {
+    display: block;
+    font-size: 13px;
+  }
+  & p > strong {
+    font-weight: 500;
+  }
+  & p > span {
+    color: var(--part-mute);
+  }
+  &[data-named] ol {
+    position: absolute;
+    inset: 16px;
+    display: block;
+    margin: 0;
+  }
+  &[data-named] li {
+    position: absolute;
+  }
+  &[data-named] p {
+    max-width: 200px;
+    background: color-mix(in srgb, var(--part-face) 88%, transparent);
+  }
+  @media (forced-colors: active) {
+    & .part-map > i {
+      outline: 2px solid Highlight;
+    }
+  }
+}

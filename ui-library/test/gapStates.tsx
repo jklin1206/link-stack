@@ -1,26 +1,38 @@
-import { useState, type ComponentType, type CSSProperties } from 'react';
-import { AppFrame } from '../src/ui/AppFrame';
-import { Board } from '../src/ui/Board';
-import { BulkBar } from '../src/ui/BulkBar';
-import { Dialog } from '../src/ui/Dialog';
-import { NumberField } from '../src/ui/NumberField';
-import { Divider } from '../src/ui/Divider';
-import { Tabs } from '../src/ui/Tabs';
-import { CopyButton } from '../src/ui/CopyButton';
-import { Breadcrumb } from '../src/ui/Breadcrumb';
-import { LineItems } from '../src/ui/LineItems';
-import { PickButton } from '../src/ui/PickMenu';
-import { Reactions } from '../src/ui/Reactions';
-import { SortList } from '../src/ui/SortList';
-import { TimeAgo } from '../src/ui/TimeAgo';
-import { Stat } from '../src/ui/Stat';
-import { ProblemScreen } from '../src/ui/ProblemScreen';
-import { SaveBar } from '../src/ui/SaveBar';
-import { Button } from '../src/ui/Controls';
-import { StatRow } from '../src/ui/StatRow';
-import { Table } from '../src/ui/Table';
-import { Toaster, useToast } from '../src/ui/Toaster';
-import { Skeleton } from '../src/ui/Skeleton';
+import {
+  useRef,
+  useState,
+  type ComponentProps,
+  type ComponentType,
+  type CSSProperties,
+} from 'react';
+import { AvatarGroup } from '../src/components/avatar-group/AvatarGroup';
+import { ReadingBar } from '../src/components/reading-bar/ReadingBar';
+import { VideoCard } from '../src/components/video-card/VideoCard';
+import { ActivityFeed } from '../src/components/activity-feed/ActivityFeed';
+import { AppFrame } from '../src/components/app-frame/AppFrame';
+import { Board } from '../src/components/board/Board';
+import { BulkBar } from '../src/components/bulk-bar/BulkBar';
+import { Dialog } from '../src/components/dialog/Dialog';
+import { NumberField } from '../src/components/number-field/NumberField';
+import { Divider } from '../src/components/divider/Divider';
+import { Tabs } from '../src/components/tabs/Tabs';
+import { CopyButton } from '../src/components/copy-button/CopyButton';
+import { Breadcrumb } from '../src/components/breadcrumb/Breadcrumb';
+import { LineItems } from '../src/components/line-items/LineItems';
+import { PickButton } from '../src/base/PickMenu';
+import { Reactions } from '../src/components/reactions/Reactions';
+import { SortList } from '../src/components/sort-list/SortList';
+import { TimeAgo } from '../src/components/time-ago/TimeAgo';
+import { Stat } from '../src/components/stat/Stat';
+import { ProblemScreen } from '../src/components/problem-screen/ProblemScreen';
+import { ScrollBox } from '../src/components/scroll-box/ScrollBox';
+import { SourceFlow } from '../src/components/source-flow/SourceFlow';
+import { SaveBar } from '../src/components/save-bar/SaveBar';
+import { Button } from '../src/base/Controls';
+import { StatRow } from '../src/components/stat-row/StatRow';
+import { Table } from '../src/components/table/Table';
+import { Toaster, useToast } from '../src/components/toast/Toaster';
+import { Skeleton } from '../src/components/skeleton/Skeleton';
 
 /* One state for each limit that the builders of the six apps met. */
 
@@ -180,7 +192,199 @@ function Bars() {
   );
 }
 
+const rowsOf = (ids: string) =>
+  [...ids].map((id) => ({ id, who: 'Sync', did: `row ${id}`, time: '9:00' }));
+function CappedFeed() {
+  const [isNext, setNext] = useState(false);
+  return (
+    <>
+      <button type="button" data-next="" onClick={() => setNext(true)}>
+        Next
+      </button>
+      <ActivityFeed
+        live
+        days={[
+          { name: 'Today', items: rowsOf(isNext ? 'nab' : 'ab') },
+          { name: 'Yesterday', items: rowsOf(isNext ? 'cd' : 'cde') },
+        ]}
+      />
+    </>
+  );
+}
+
+function OlderFeed() {
+  const [step, setStep] = useState(0);
+  const newest = new URLSearchParams(location.search).get('order') !== 'oldest';
+  const flow = <T,>(rows: T[]) => (newest ? rows : [...rows].reverse());
+  return (
+    <>
+      <button type="button" onClick={() => setStep(1)}>
+        Older
+      </button>
+      <button type="button" onClick={() => setStep(2)}>
+        Newer
+      </button>
+      <ActivityFeed
+        live
+        order={newest ? 'newest' : 'oldest'}
+        days={flow([
+          { name: 'Today', items: flow(rowsOf(step > 1 ? 'nab' : 'ab')) },
+          { name: 'Yesterday', items: flow(rowsOf(step ? 'cde' : 'c')) },
+          ...(step ? [{ name: 'Monday', items: rowsOf('f') }] : []),
+        ])}
+      />
+    </>
+  );
+}
+
+const feedSteps: Record<string, ComponentProps<typeof ActivityFeed>['days'][]> = {
+  midnight: [
+    [{ name: 'Today', items: rowsOf('cb') }],
+    [
+      { name: 'Today', items: rowsOf('d') },
+      { name: 'Yesterday', items: rowsOf('cb') },
+      { name: 'Monday', items: rowsOf('zy') },
+    ],
+  ],
+  gap: [
+    [{ name: 'Today', items: rowsOf('cb') }],
+    [
+      { name: 'Today', items: rowsOf('dcb') },
+      { name: 'Yesterday', items: [] },
+      { name: 'Monday', items: rowsOf('zy') },
+    ],
+  ],
+  last: [
+    [{ name: 'Today', items: rowsOf('cb') }],
+    [{ name: 'Today', items: rowsOf('c') }],
+    [{ name: 'Today', items: rowsOf('dc') }],
+  ],
+  empty: [[{ name: 'Today', items: rowsOf('cb') }], [], [{ name: 'Today', items: rowsOf('ed') }]],
+};
+function SteppedFeed() {
+  const [at, setAt] = useState(0);
+  const steps = feedSteps[new URLSearchParams(location.search).get('steps') ?? 'gap']!;
+  return (
+    <>
+      <button type="button" onClick={() => setAt(at + 1)}>
+        Step
+      </button>
+      <ActivityFeed live days={steps[at]!} />
+      <p style={{ height: 200 }}>Below</p>
+    </>
+  );
+}
+
+const passes = 120;
+function PassingBar({ page }: { page?: boolean }) {
+  const [turn, setTurn] = useState(0);
+  const isOpen = turn % 2 === 0;
+  const text = useRef<HTMLDivElement>(null);
+  return (
+    <>
+      <button
+        type="button"
+        onClick={() => {
+          const timer = setInterval(
+            () =>
+              setTurn((old) => {
+                if (old >= passes) clearInterval(timer);
+                return old >= passes ? old : old + 1;
+              }),
+            20,
+          );
+        }}
+      >
+        Come and go
+      </button>
+      <output>{turn}</output>
+      {isOpen && (
+        <>
+          <ReadingBar {...(!page && { of: text })} />
+          <div ref={text} style={{ height: 100, overflow: 'auto' }}>
+            <p style={{ height: 900 }}>Text</p>
+          </div>
+        </>
+      )}
+    </>
+  );
+}
+
+const crew = ['Ana Ito', 'Bo Lind', 'Cy Marsh'].map((name) => ({ name, agent: true }));
+const crowd = Array.from({ length: 200 }, (_, at) => ({ name: `Person ${at + 1}`, href: '#' }));
+
+const around: Record<string, CSSProperties> = {
+  flush: {},
+  clipped: { overflow: 'hidden' },
+  padded: { padding: 16 },
+};
+const ends = (at: string) => (
+  <>
+    <div style={{ display: 'flex', justifyContent: 'space-between', marginBlock: 8 }}>
+      <Button quiet>{at} quiet</Button>
+      <Button>{at} main</Button>
+    </div>
+    <div style={{ display: 'flex', justifyContent: 'space-between', marginBlock: 8 }}>
+      <a href="#left">{at} link</a>
+      <a href="#right">{at} far link</a>
+    </div>
+  </>
+);
+const wide = (name: string) => (
+  <button
+    type="button"
+    style={{ display: 'block', width: '100%', padding: '12px 0', textAlign: 'left' }}
+  >
+    {name}
+  </button>
+);
+function Rings() {
+  const place = new URLSearchParams(location.search).get('in') ?? 'flush';
+  return (
+    <div style={{ padding: place === 'flush' ? 0 : 20 }}>
+      <div className={place === 'flush' ? undefined : 'part-panel'} style={around[place]}>
+        <ScrollBox label="Rings" height={280}>
+          {new URLSearchParams(location.search).has('rows') && wide('Edge row')}
+          {ends('First')}
+          {['One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight'].map((name) => (
+            <div key={name}>{wide(`Row ${name}`)}</div>
+          ))}
+          {ends('Last')}
+          {new URLSearchParams(location.search).has('rows') && wide('End row')}
+        </ScrollBox>
+      </div>
+    </div>
+  );
+}
+
 export const gapStates: Record<string, ComponentType> = {
+  'feed-capped': CappedFeed,
+  'feed-older': OlderFeed,
+  'feed-steps': SteppedFeed,
+  'bar-passing': () => <PassingBar />,
+  'bar-passing-page': () => <PassingBar page />,
+  'agents-together': () => (
+    <>
+      <AvatarGroup people={crew} />
+      <AvatarGroup people={crew.map((each) => ({ ...each, href: '#' }))} />
+    </>
+  ),
+  crowd: () => <AvatarGroup people={crowd} />,
+  'video-embed': () => (
+    <VideoCard
+      title="Follow an import"
+      poster="/approve.jpg"
+      video={{ embed: 'http://video.test/clip' }}
+    />
+  ),
+  rings: Rings,
+  'flow-long': () => (
+    <SourceFlow
+      label="What feeds it"
+      sources={[{ id: 'a', name: 'Purchasing_and_receiving_mailbox', state: 'on' }]}
+      to={{ name: 'Procurement_and_supplier_workspace' }}
+    />
+  ),
   clocks: () => (
     <Toaster>
       <Says />

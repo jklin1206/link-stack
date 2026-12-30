@@ -1,0 +1,57 @@
+.part-box.part-lens {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  width: 100%;
+
+  & .part-lens-view {
+    position: relative;
+    width: 100%;
+  }
+  & .part-lens-view[data-by='finger'] {
+    touch-action: none;
+    user-select: none;
+  }
+  & .part-lens-glass {
+    position: absolute;
+    z-index: 1;
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--part-face);
+    box-shadow:
+      0 0 0 1.5px var(--part-edge),
+      var(--part-shadow);
+    pointer-events: none;
+    transition:
+      opacity var(--part-fast),
+      scale var(--part-fast) var(--part-ease);
+
+    @starting-style {
+      opacity: 0;
+      scale: 0.8;
+    }
+    &[data-leaving] {
+      opacity: 0;
+      scale: 0.8;
+    }
+    & > div {
+      transform-origin: 0 0;
+    }
+  }
+  & > button.part-button {
+    display: none;
+
+    @media (any-pointer: coarse) {
+      display: inline-flex;
+    }
+  }
+  & > button.part-button[aria-pressed='true'] {
+    background: var(--part-chosen);
+    box-shadow: inset 0 0 0 1px var(--part-chosen-line);
+  }
+  @media (forced-colors: active) {
+    & .part-lens-glass {
+      outline: 2px solid CanvasText;
+    }
+  }
+}

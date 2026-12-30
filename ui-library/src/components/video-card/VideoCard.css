@@ -1,0 +1,108 @@
+button.part-box.part-video-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  width: 100%;
+  max-width: 640px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--part-radius-control);
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  outline-offset: 4px;
+
+  & .part-poster {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--part-radius-control);
+    overflow: hidden;
+    background: var(--part-soft);
+  }
+  & .part-poster::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--part-ink) 12%, transparent);
+  }
+  & img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  & .part-play {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    margin: auto;
+    border-radius: 50%;
+    background: var(--part-face);
+    box-shadow: var(--part-shadow);
+    transition: scale var(--part-release) var(--part-ease);
+  }
+  & .part-play .part-icon {
+    width: 24px;
+    height: 24px;
+    fill: currentColor;
+  }
+  &:active .part-play {
+    scale: 0.94;
+    transition-duration: var(--part-press);
+  }
+  @media (hover: hover) {
+    &:hover:not(:active) .part-play {
+      scale: 1.08;
+    }
+  }
+  & .part-video-name {
+    display: flex;
+    gap: 16px;
+    justify-content: space-between;
+  }
+  & .part-video-name strong {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font-weight: 500;
+  }
+  & .part-video-name > span {
+    color: var(--part-mute);
+    font-variant-numeric: tabular-nums;
+  }
+  @media (forced-colors: active) {
+    & .part-play {
+      outline: 2px solid ButtonBorder;
+    }
+  }
+}
+.part-box.part-dialog[data-wide]:has(.part-video) {
+  width: min(960px, calc(100vw - 32px), max(248px, calc((100dvh - 208px) * 16 / 9 + 48px)));
+}
+@media (max-height: 480px) {
+  .part-box.part-dialog:has(.part-video) h2 {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+.part-video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: var(--part-radius-control);
+  background: #000;
+}
+.part-video.part-video-failed {
+  display: grid;
+  gap: 12px;
+  place-content: center;
+  justify-items: center;
+  background: var(--part-soft);
+}

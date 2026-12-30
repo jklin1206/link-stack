@@ -1,18 +1,18 @@
 import type { ComponentType, ReactNode } from 'react';
-import { Avatar } from '../ui/Avatar';
-import { Calendar } from '../ui/Calendar';
-import { Button, Icon } from '../ui/Controls';
-import { DescriptionList } from '../ui/DescriptionList';
-import type { IconName } from '../ui/icons';
-import { IconButton } from '../ui/IconButton';
-import { TextField } from '../ui/TextField';
-import '../ui/CommandPalette.css';
-import '../ui/Dialog.css';
-import '../ui/Drawer.css';
-import '../ui/HoverCard.css';
-import '../ui/Popover.css';
-import '../ui/Toaster.css';
-import '../ui/Tooltip.css';
+import { Avatar } from '../components/avatar/Avatar';
+import { Calendar } from '../components/calendar/Calendar';
+import { Button, Icon } from '../base/Controls';
+import { DescriptionList } from '../components/description-list/DescriptionList';
+import type { IconName } from '../base/icons';
+import { IconButton } from '../components/icon-button/IconButton';
+import { TextField } from '../components/text-field/TextField';
+import '../components/command-palette/CommandPalette.css';
+import '../components/dialog/Dialog.css';
+import '../components/drawer/Drawer.css';
+import '../components/hover-card/HoverCard.css';
+import '../components/popover/Popover.css';
+import '../components/toast/Toaster.css';
+import '../components/tooltip/Tooltip.css';
 
 const Item = ({
   icon,

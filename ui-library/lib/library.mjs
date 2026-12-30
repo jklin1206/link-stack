@@ -5,19 +5,55 @@
  */
 
 const alwaysCopied = [
-  'ui/PartsProvider.tsx',
-  'ui/clientLook.ts',
-  'ui/Controls.tsx',
-  'ui/useTasks.ts',
-  'ui/credits.md',
+  'base/PartsProvider.tsx',
+  'base/clientLook.ts',
+  'base/Controls.tsx',
+  'base/useTasks.ts',
+  'base/credits.md',
 ];
+const nothingFits =
+  'Stop and say so. Do not restyle this part, and do not build another version of it.';
+
+/** A line of the head, which may stand in quotes. @param {string} value */
+const plain = (value) => {
+  if (value.startsWith('"')) return JSON.parse(value);
+  return value.startsWith("'") ? value.slice(1, -1).replaceAll("''", "'") : value;
+};
+
+/** @param {string} list */
+const items = (list) => [...list.matchAll(/^ *- (.+)$/gm)].map(([, item = '']) => plain(item));
+
+/** Reads `<id>.rules.md`. @param {string} id @param {string} text */
+function readRules(id, text) {
+  const [, head = '', body = ''] = text.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/) ?? [];
+  const field = (/** @type {string} */ name) =>
+    plain(head.match(new RegExp(`^${name}: (.+)$`, 'm'))?.[1] ?? '');
+  const under = (/** @type {string} */ title) =>
+    (body.split(`## ${title}\n`)[1] ?? '').split(/^## /m)[0]?.trim() ?? '';
+  const [avoid = '', instead = ''] = under("Don't use it for").split(/\n+Instead: /);
+  const part = {
+    id,
+    name: field('name'),
+    ...(field('file') && { file: field('file') }),
+    line: field('summary'),
+    use: under('Use it for'),
+    avoid: avoid.trim(),
+    instead: instead ? instead.split(', ') : [],
+    rules: items(under('Rules')),
+    needs: items(head.split(/^find:$/m)[1] ?? ''),
+  };
+  for (const [key, value] of Object.entries(part)) {
+    if (key !== 'instead' && !value.length) throw new Error(`${id}.rules.md has no "${key}"`);
+  }
+  return part;
+}
 
 /** @param {Files} files @returns {Part[]} */
 export const partsOf = (files) =>
-  Object.entries(JSON.parse(required(files, 'parts/order.json'))).flatMap(([level, groups]) =>
+  Object.entries(JSON.parse(required(files, 'components/order.json'))).flatMap(([level, groups]) =>
     Object.entries(groups).flatMap(([group, ids]) =>
       ids.map((/** @type {string} */ id) => ({
-        ...JSON.parse(required(files, `parts/${id}.json`)),
+        ...readRules(id, required(files, `components/${id}/${id}.rules.md`)),
         level,
         group,
       })),
@@ -29,12 +65,8 @@ export const componentOf = (part) =>
   part.file && part.file !== 'Controls'
     ? part.file
     : part.name.replace(/(?:^|[ -])(\w)/g, (_, letter) => letter.toUpperCase());
-/** @param {Part} part */
-const fileOf = (part) => {
-  const name = part.file ?? componentOf(part);
-  // A small first letter means helpers, not a component.
-  return `ui/${name}.${/^[a-z]/.test(name) ? 'ts' : 'tsx'}`;
-};
+/** @param {Files} files @param {Part} part */
+const fileOf = (files, part) => pathOf(files, part.file ?? componentOf(part));
 
 /** @param {Files} files @param {string} path */
 function required(files, path) {
@@ -43,21 +75,63 @@ function required(files, path) {
   return content;
 }
 
+/** @param {string} path */
+const nameOf = (path) => path.slice(path.lastIndexOf('/') + 1);
+/** The code by its file name. Each name is there once, because an app holds the files in one folder. @type {WeakMap<Files, Map<string, string>>} */
+const held = new WeakMap();
+/** @param {Files} files */
+function indexOf(files) {
+  const known = held.get(files);
+  if (known) return known;
+  const index = new Map();
+  for (const path of Object.keys(files)) {
+    if (!/^(base|components)\/.*\.(tsx?|css)$/.test(path) || path.endsWith('.example.tsx'))
+      continue;
+    if (index.has(nameOf(path))) throw new Error(`Two files are called ${nameOf(path)}`);
+    index.set(nameOf(path), path);
+  }
+  held.set(files, index);
+  return index;
+}
+/** The code of each file by its name, as an app holds it. @param {Files} files */
+export const codeByName = (files) =>
+  new Map([...indexOf(files)].map(([name, path]) => [name, flat(required(files, path))]));
+
+/** @param {Files} files @param {string} name */
+function pathOf(files, name) {
+  const index = indexOf(files);
+  const path = ['', '.tsx', '.ts'].map((end) => index.get(name + end)).find(Boolean);
+  if (!path) throw new Error(`The library has no file for ${name}`);
+  return path;
+}
+
+const ownImport = /((?:from|import) ')\.[^']*?([^'/]+)'/g;
+/**
+ * The code as an app holds it, with every file in one folder. An import takes one line again
+ * when it fits, so a copy that an app has from before still matches.
+ * @param {string} code @param {string} [folder]
+ */
+export const flat = (code, folder = './') =>
+  code
+    .replace(ownImport, `$1${folder}$2'`)
+    .replace(/^import \{\n([^}]+)\} from '\.[^']+';$/gm, (long) => {
+      const short = long.replace(/\n\s*/g, ' ').replace(', }', ' }');
+      return short.length > 100 ? long : short;
+    });
+
 /** @param {Files} files @param {string[]} start */
 function closure(files, start) {
   const found = new Set(start);
   for (const path of found) {
-    for (const [, name = ''] of required(files, path).matchAll(/(?:from|import) '\.\/([^']+)'/g)) {
-      const target = ['', '.tsx', '.ts'].map((end) => `ui/${name}${end}`).find((p) => p in files);
-      if (!target) throw new Error(`${path} imports ./${name}, which the library does not have`);
-      found.add(target);
+    for (const [, , name = ''] of required(files, path).matchAll(ownImport)) {
+      found.add(pathOf(files, name));
     }
   }
   return [...found];
 }
 
 /** @param {Files} files @param {Part} part */
-export const filesOf = (files, part) => closure(files, [fileOf(part), ...alwaysCopied]);
+export const filesOf = (files, part) => closure(files, [fileOf(files, part), ...alwaysCopied]);
 
 /** The packages, other than React, that these files import. @param {Files} files @param {string[]} paths */
 export const packagesOf = (files, paths) => [
@@ -71,26 +145,29 @@ export const packagesOf = (files, paths) => [
 
 /** The parts inside this one. @param {Files} files @param {Part[]} parts @param {Part} part */
 export function madeOf(files, parts, part) {
-  const own = fileOf(part);
+  const own = fileOf(files, part);
   const inside = closure(files, [own]);
-  return parts.filter((other) => fileOf(other) !== own && inside.includes(fileOf(other)));
+  return parts.filter(
+    (other) => fileOf(files, other) !== own && inside.includes(fileOf(files, other)),
+  );
 }
 
 /** @param {Files} files @param {string[]} from */
 function typesOf(files, from) {
   const types = new Map();
-  for (const path of Object.keys(files).filter((name) => /^ui\/.*\.tsx?$/.test(name))) {
-    const code = required(files, path);
-    for (const { 0: head, 1: name, index } of code.matchAll(
+  const code = [...indexOf(files)].filter(([name]) => !name.endsWith('.css')).sort();
+  for (const [, path] of code) {
+    const text = required(files, path);
+    for (const { 0: head, 1: name, index } of text.matchAll(
       /(?:^\/\*\*.*\*\/\n)?^export type (\w+)(?:<\w+>)? =/gm,
     )) {
       let [end, depth] = [index + head.length, 0];
-      while (depth > 0 || code[end] !== ';') {
-        if (code[end] === '{') depth += 1;
-        if (code[end] === '}') depth -= 1;
+      while (depth > 0 || text[end] !== ';') {
+        if (text[end] === '{') depth += 1;
+        if (text[end] === '}') depth -= 1;
         end += 1;
       }
-      types.set(name, { text: code.slice(index, end + 1), own: from.includes(path) });
+      types.set(name, { text: text.slice(index, end + 1), own: from.includes(path) });
     }
   }
   const shown = new Set([...types].filter(([, type]) => type.own).map(([name]) => name));
@@ -102,9 +179,13 @@ function typesOf(files, from) {
   return [...shown].map((name) => types.get(name).text).join('\n\n');
 }
 
+/** @param {Files} files @param {Part} part */
+export const exampleOf = (files, part) =>
+  flat(required(files, `components/${part.id}/${part.id}.example.tsx`), './ui/');
+
 /** @param {Files} files @param {Part} part @param {string} command */
 export function agentText(files, part, command) {
-  const example = required(files, `parts/${part.id}.example.tsx`).replaceAll("'../ui/", "'./ui/");
+  const example = exampleOf(files, part);
   const packages = packagesOf(files, filesOf(files, part));
   return `${part.id}
 ${part.line}
@@ -113,11 +194,12 @@ use_when: ${part.use}
 avoid_when: ${part.avoid}
 ${part.instead.length ? `instead: ${part.instead.join(', ')}\n` : ''}rules:
 ${part.rules.map((rule) => `  - ${rule}`).join('\n')}
+nothing_fits: ${nothingFits}
 
 copy_it: ${command} add ${part.id} --to src/ui
 ${part.level === 'Screens' ? 'page: Give body no margin. The screen fills the window, or its parent when that has a height.\n' : ''}${packages.length ? `packages: ${packages.join(' ')}\n` : ''}
 props:
-${typesOf(files, [fileOf(part)])}
+${typesOf(files, [fileOf(files, part)])}
 
 example:
 ${example.trim()}

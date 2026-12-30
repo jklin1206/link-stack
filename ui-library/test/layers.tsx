@@ -1,18 +1,18 @@
 import { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Board, type BoardCard } from '../src/ui/Board';
-import { CommandPalette } from '../src/ui/CommandPalette';
-import { ConfirmDialog } from '../src/ui/ConfirmDialog';
-import { Button } from '../src/ui/Controls';
-import { Dialog } from '../src/ui/Dialog';
-import { Drawer } from '../src/ui/Drawer';
-import { Menu } from '../src/ui/Menu';
-import { PartsProvider } from '../src/ui/PartsProvider';
-import { SplitButton } from '../src/ui/SplitButton';
-import { TextField } from '../src/ui/TextField';
-import { Toaster, useToast } from '../src/ui/Toaster';
-import { Tooltip } from '../src/ui/Tooltip';
-import { Failure } from '../src/ui/useTasks';
+import { Board, type BoardCard } from '../src/components/board/Board';
+import { CommandPalette } from '../src/components/command-palette/CommandPalette';
+import { ConfirmDialog } from '../src/components/confirm-dialog/ConfirmDialog';
+import { Button } from '../src/base/Controls';
+import { Dialog } from '../src/components/dialog/Dialog';
+import { Drawer } from '../src/components/drawer/Drawer';
+import { Menu } from '../src/components/menu/Menu';
+import { PartsProvider } from '../src/base/PartsProvider';
+import { SplitButton } from '../src/components/split-button/SplitButton';
+import { TextField } from '../src/components/text-field/TextField';
+import { Toaster, useToast } from '../src/components/toast/Toaster';
+import { Tooltip } from '../src/components/tooltip/Tooltip';
+import { Failure } from '../src/base/useTasks';
 
 /** Scenes that only the tests of the layers need. A test ends the waits with `window.finish()`. */
 declare global {

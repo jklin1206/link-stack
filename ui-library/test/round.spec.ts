@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { expect, test, type Locator, type Page } from '@playwright/test';
-import { readDay } from '../src/ui/readDay';
+import { readDay } from '../src/base/readDay';
 
 /** One test for each fault that the builders of round 2 found. */
 test.use({ contextOptions: { reducedMotion: 'reduce' } });
@@ -325,7 +325,7 @@ test.describe('Calendar and charts', () => {
 });
 
 test.describe('No empty space after the page', () => {
-  const order = JSON.parse(readFileSync('src/parts/order.json', 'utf8')) as unknown;
+  const order = JSON.parse(readFileSync('src/components/order.json', 'utf8')) as unknown;
   const ids = [...JSON.stringify(order).matchAll(/"([a-z0-9-]+)"/g)].map((found) => found[1]!);
   for (const [width, height] of [
     [1200, 400],

@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
 import library from '../../library.json';
-import { Button, Icon } from '../ui/Controls';
-import { PartsProvider, type Theme } from '../ui/PartsProvider';
+import { Button, Icon } from '../base/Controls';
+import { PartsProvider, type Theme } from '../base/PartsProvider';
 import { Copy } from './copy';
 import { Home } from './Home';
 import { Item } from './Item';

@@ -1,24 +1,24 @@
 import { useEffect, useState, type ComponentType } from 'react';
 import { createRoot } from 'react-dom/client';
-import { BarChart } from '../src/ui/BarChart';
-import { NumberField } from '../src/ui/NumberField';
-import { Pagination } from '../src/ui/Pagination';
-import { Answer, Source } from '../src/ui/Answer';
-import { Changes } from '../src/ui/Changes';
-import { clientLook } from '../src/ui/clientLook';
-import { PartsProvider, type Theme } from '../src/ui/PartsProvider';
-import { Message } from '../src/ui/Message';
-import { Question } from '../src/ui/Question';
-import { Queue, type QueueItem } from '../src/ui/Queue';
-import { SortList } from '../src/ui/SortList';
-import { Run } from '../src/ui/Run';
-import { Failure } from '../src/ui/useTasks';
+import { BarChart } from '../src/components/bar-chart/BarChart';
+import { NumberField } from '../src/components/number-field/NumberField';
+import { Pagination } from '../src/components/pagination/Pagination';
+import { Answer, Source } from '../src/components/answer/Answer';
+import { Changes } from '../src/components/changes/Changes';
+import { clientLook } from '../src/base/clientLook';
+import { PartsProvider, type Theme } from '../src/base/PartsProvider';
+import { Message } from '../src/components/message/Message';
+import { Question } from '../src/components/question/Question';
+import { Queue, type QueueItem } from '../src/components/queue/Queue';
+import { SortList } from '../src/components/sort-list/SortList';
+import { Run } from '../src/components/run/Run';
+import { Failure } from '../src/base/useTasks';
 import { gapStates } from './gapStates';
 import { roundStates } from './roundStates';
 import { partStates } from './partStates';
 import { tableStates } from './tableStates';
 
-const examples = import.meta.glob<{ default: ComponentType }>('../src/parts/*.example.tsx', {
+const examples = import.meta.glob<{ default: ComponentType }>('../src/components/*/*.example.tsx', {
   eager: true,
 });
 const params = new URLSearchParams(location.search);

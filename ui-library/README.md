@@ -8,7 +8,7 @@ Original React screens, flows, blocks and controls, each with the rules for when
 node ~/.link-stack/ui-library/bin/ui.mjs find "approve many invoices"
 ```
 
-It finds the largest part that fits a need, a whole screen first. It shows its rules, props and an example, and copies its code into an app. Run it without arguments to see every command. The copied code belongs to the app: it needs React 19, and `add` names the one package that most parts use.
+It finds the largest part that fits a need, a whole screen first. It shows its rules, props and an example, and copies its code into an app. `check <src>` finds restyled parts, colors and sizes outside the scales, and homemade copies of parts. Run it without arguments to see every command. Do not edit the copies: change the part here, and run `add` again. They need React 19, and `add` names the one package that most parts use.
 
 ## The site
 
@@ -25,4 +25,4 @@ Read `AGENTS.md` and `DESIGN.md` first. `npm run check` runs every check.
 
 ## License
 
-MIT, see `LICENSE`. Adapted code keeps its own notices in `src/ui/credits.md`, which `add` copies with the parts.
+MIT, see `LICENSE`. Adapted code keeps its own notices in `src/base/credits.md`, which `add` copies with the parts.

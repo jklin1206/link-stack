@@ -1,0 +1,25 @@
+.part-box.part-reading-bar {
+  width: 100%;
+  height: 2px;
+  overflow: hidden;
+  pointer-events: none;
+
+  &[data-page] {
+    position: fixed;
+    z-index: 40;
+    inset: 0 0 auto;
+  }
+  & > i {
+    display: block;
+    height: 100%;
+    background: var(--part-accent-line);
+    transform: scaleX(var(--part-read, 0));
+    transform-origin: left;
+  }
+  @media (forced-colors: active) {
+    & > i {
+      background: Highlight;
+      forced-color-adjust: none;
+    }
+  }
+}

@@ -1,16 +1,16 @@
 import { useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { AppFrame } from '../src/ui/AppFrame';
-import { Breadcrumb } from '../src/ui/Breadcrumb';
-import { Button } from '../src/ui/Controls';
-import { FilterBar } from '../src/ui/FilterBar';
-import { FilterChips } from '../src/ui/FilterChips';
-import { PublicFrame } from '../src/ui/PublicFrame';
-import { RecordHeader } from '../src/ui/RecordHeader';
-import { SaveBar } from '../src/ui/SaveBar';
-import { Tabs } from '../src/ui/Tabs';
-import { TopBar } from '../src/ui/TopBar';
-import { ViewTabs } from '../src/ui/ViewTabs';
+import { AppFrame } from '../src/components/app-frame/AppFrame';
+import { Breadcrumb } from '../src/components/breadcrumb/Breadcrumb';
+import { Button } from '../src/base/Controls';
+import { FilterBar } from '../src/components/filter-bar/FilterBar';
+import { FilterChips } from '../src/components/filter-chips/FilterChips';
+import { PublicFrame } from '../src/components/public-frame/PublicFrame';
+import { RecordHeader } from '../src/components/record-header/RecordHeader';
+import { SaveBar } from '../src/components/save-bar/SaveBar';
+import { Tabs } from '../src/components/tabs/Tabs';
+import { TopBar } from '../src/components/top-bar/TopBar';
+import { ViewTabs } from '../src/components/view-tabs/ViewTabs';
 
 // The frames filling a window, with more in them than fits.
 const ask = new URLSearchParams(location.search);
