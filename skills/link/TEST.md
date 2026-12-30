@@ -20,7 +20,7 @@ Elsewhere, run the app once per tester, each on its own free port with its own c
 
 Use `delegate_task`, because the review card accepts no report from a built-in subagent. Without that tool, list their results as your own checks. A model like `sonnet` is enough.
 
-Give each one the project folder, its address or command, the tasks a user can do that the change touches, what the app should do, its brief and the ending. Keep your suspicions out.
+Give each one the project folder, its address or command, the tasks a user can do that the change touches, what the app should do, the rules from the plan as things to break, its brief and the ending. Keep your suspicions out.
 
 | Role | Brief |
 | --- | --- |
@@ -44,4 +44,4 @@ Wait for every report before you edit, because the testers use your files. Repea
 
 Send another tester only when a fix rewrote a large part.
 
-Keep a new test only for a bug that would hurt a real user and that nothing else would catch. See it fail without the fix. Delete the other tests this work added, unless the user or the repo asks for them.
+Keep a new test only for a bug that would hurt a real user and that nothing else would catch. See it fail without the fix. Keep the property tests that prove a rule. Delete the other tests this work added, unless the user or the repo asks for them.

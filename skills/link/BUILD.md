@@ -6,9 +6,11 @@ A part is **proven** when you used it in the real app after the last edit that c
 
 Before the first edit, copy the project folder to a temporary one (`cp -cR` is fast on a Mac). This **old version** shows later if a bug is new. In a `link` checkout skip the copy, because [T3-CODE.md](T3-CODE.md) can start any commit.
 
+Write up to three **rules**: what must stay true whatever the user does, such as "saving and reopening never loses text". Take them from the request and from what would hurt the user most if it broke. Name a result the user can see, not how the code works. A change to looks or wording alone needs none. When you cannot tell what the right rule is, and a wrong guess would lose data or cost money, ask the user.
+
 Write 2 to 7 parts in your task list, each as `<what the user can do> · Proof: <action> → <expected result>`. Each part works on its own. Put the riskiest first. For a bug, the first proof is seeing the bug itself.
 
-Done when every sentence of the request belongs to a part.
+Done when every sentence of the request belongs to a part, and every rule has a proof that tries to break it. For logic with many possible inputs, such as a conversion, a parser or a merge, that proof is a property test with the tool the repo has. Ask before you add a new one.
 
 ## Build one part at a time
 

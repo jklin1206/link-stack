@@ -4,6 +4,7 @@ A build that starts in a fresh thread has its full attention on the build. The f
 
 1. Write `~/.link/handoffs/<project>-<feature>.md`:
    - **Goal:** the request in the user's own words, then the spec.
+   - **Rules:** what must always stay true, written as [BUILD.md](BUILD.md) says. The build starts from these.
    - **Pick:** the version the user chose, each change they asked for, the reason, and what they rejected.
    - **Where:** the project folder, the branch, the prototype's folder, its address and its start command.
    - **Choices:** what you decided without the user, and any question still open.

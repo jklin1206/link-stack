@@ -45,7 +45,7 @@ Rebase on the latest default branch and open a real PR, not a draft. Keep it sho
 - **Title:** why the change matters, in plain words and the repo's title style. Not a list of what you edited.
 - **Problem and fix:** two or three sentences, from the user's own request. "My 'new worktree' default was ignored when I started a thread. Now your preferences always apply."
 - **Pictures:** before and after, when the screen changed.
-- **Verification:** how you proved it, such as the steps and what you saw. Say what you did not test.
+- **Verification:** how you proved it, such as the steps and what you saw. List each rule from the plan with its proof. Say what you did not test.
 
 No list of files, and no line that names the model or the tool that wrote it. Check it for secrets and private details.
 
