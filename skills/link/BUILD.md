@@ -14,7 +14,7 @@ Done when every sentence of the request belongs to a part, and every rule has a 
 
 ## Build one part at a time
 
-1. Build the part, and nothing of the next one.
+1. Build the part, and nothing of the next one. Keep fetching and saving out of the component that draws the screen: it gets its data and actions as props, so each state can be shown with sample data. When the repo has its own pattern for this, follow that.
 2. Lint and type check the files you changed, then do the proof. If the result differs, fix the cause and repeat.
 3. Repeat any earlier proof this edit could affect.
 4. Mark it complete, and say in one line what you saw.
