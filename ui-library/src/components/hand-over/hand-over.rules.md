@@ -15,7 +15,7 @@ People give the agent a job with more than one step.
 
 It is one small action. Use the message box.
 
-Instead: plan, run, chat-screen
+Instead: plan, run
 
 ## Rules
 

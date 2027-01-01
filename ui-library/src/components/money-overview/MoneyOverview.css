@@ -108,6 +108,7 @@
     line-height: 1.3;
   }
   & .part-money-in p span {
+    --part-icon-line: 2;
     display: inline-flex;
     gap: 4px;
     align-items: center;

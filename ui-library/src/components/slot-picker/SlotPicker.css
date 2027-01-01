@@ -35,7 +35,7 @@
       transform var(--part-release) var(--part-ease);
   }
   & .part-times button:active:not([aria-disabled]) {
-    transform: scale(0.97);
+    transform: scale(var(--part-press-scale));
     transition-duration: var(--part-press);
   }
   & .part-times button strong {

@@ -4,6 +4,11 @@ Some behavior in these files is adapted from Skills by Batuhan Karasakal
 (https://github.com/batuhankarasakal/Skills, commit d8a6fce), under the MIT License.
 Files that hold adapted work name it at the top. Keep this file beside them.
 
+The press size, the times of what opens and closes, the icon that fades into another, the icon line
+beside text and the edge of a picture are adapted from skills by Jakub Krehel
+(https://github.com/jakubkrehel/skills, commit 46f3c57), under the MIT License.
+Copyright (c) 2026 Jakub Krehel. The permission notice below holds for them too.
+
 MIT License
 
 Copyright (c) 2026 Batuhan Karasakal

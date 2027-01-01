@@ -15,6 +15,7 @@
   }
 }
 button.part-box.part-vote {
+  --part-icon-line: 2;
   position: relative;
   z-index: 1;
   display: inline-flex;
@@ -84,7 +85,7 @@ button.part-box.part-vote {
     transform: translateY(-1px);
   }
   &:active:not([aria-disabled='true']) {
-    transform: scale(0.95);
+    transform: scale(var(--part-press-scale));
     transition-duration: var(--part-press);
   }
   &[aria-disabled='true'] {

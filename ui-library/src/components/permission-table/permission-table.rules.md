@@ -16,7 +16,7 @@ People manage who has access.
 
 One person is invited. Use invite people.
 
-Instead: invite-people, settings-screen
+Instead: invite-people
 
 ## Rules
 

@@ -13,18 +13,19 @@ A part decides these things, so an app needs no rule for them. Keep them when yo
 ## It looks like the others
 
 - Colors, font and corners come only from the variables in `base.css`.
-- With the focus, a field gets a 2 px line in the accent, inside its edge. No halo. A wrong field gets a red line, and no red fill.
+- With the focus, a field gets a 2 px line in the accent, inside its edge. No halo. A wrong field gets a red line, also with the focus, and no red fill.
 - A chosen option in a form keeps its surface, with a 2 px line in the accent and a filled mark.
 - The side menu stays light and quiet, with the current place in a pale fill.
-- A picture gets a hairline inside its edge, so a white one does not melt into the page.
+- An icon beside text of 500 or 600 has a line of 2 px: set `--part-icon-line: 2` on what holds both. Beside regular text it stays 1.5.
+- A picture gets a hairline of `--part-picture-line` inside its edge, so a white one does not melt into the page.
 - Soft edges at rest. A dark frame around everything hides what matters, and `base.css` brings full lines back with high contrast.
 - See-through material is only for what floats over content, and never one on another.
 - A part has no outer margin, and looks at its own width, not at the window.
 
 ## It stays still
 
-- Motion comes from `motion.ts`, under 300 ms. Only a sign of running work loops: a spinner, `shine` on `Thinking` and the light in `SourceFlow`, and it stops with the work. Keys and reduced motion are instant, and so is the focus ring.
-- A press shows in 0.1 s and lets go in 0.2 s. A box opens in under 0.3 s and closes in half of that.
+- Motion comes from `motion.ts` and the times in `base.css`. Only a sign of running work loops: a spinner, `shine` on `Thinking` and the light in `SourceFlow`, and it stops with the work. Keys are instant, and so is the focus ring. With reduced motion, only a layer and a changed icon fade.
+- A press goes to `--part-press-scale` in `--part-press`. A menu opens in `--part-open`, a dialog in `--part-open-large`, and both close in `--part-close`. `data-often` on a popup skips its opening.
 - A menu grows from its button, and a dialog drifts in from the side of the press. A thing leaves the way it came.
 - A row that leaves a table does not fade, because it cannot leave its columns. The others close the gap. In a list it fades.
 - A dialog does not change its height under the pointer.

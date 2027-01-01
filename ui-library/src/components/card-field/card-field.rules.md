@@ -18,8 +18,6 @@ Someone types a card to pay.
 
 The payment service gives its own secure field. Use that.
 
-Instead: pay-screen
-
 ## Rules
 
 - Hand the card straight to the payment service. Never store or log it.

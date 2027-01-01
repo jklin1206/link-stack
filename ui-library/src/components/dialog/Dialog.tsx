@@ -5,7 +5,7 @@ import { Button, Status } from '../../base/Controls';
 import { givesFocusBack } from '../../base/keyboard';
 import { driftFromPress } from '../../base/motion';
 import { usePortal } from '../../base/portal';
-import { useSafeClose } from '../../base/useSafeClose';
+import { keepsFocus, useSafeClose } from '../../base/useSafeClose';
 import { useTasks } from '../../base/useTasks';
 import './Dialog.css';
 
@@ -62,7 +62,7 @@ export function Dialog({
     <Base.Root open={open} onOpenChange={close.onOpenChange} actionsRef={actions}>
       {trigger && <Base.Trigger render={trigger} />}
       <Base.Portal container={portal}>
-        <Base.Backdrop className="part-veil" />
+        <Base.Backdrop className="part-veil" {...keepsFocus} />
         <Base.Popup
           ref={box}
           className="part-box part-dialog"

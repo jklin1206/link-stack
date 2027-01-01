@@ -3,7 +3,6 @@ import { examplesOf, type Level, type Part } from './library';
 import { thumbs } from './thumbs';
 
 const naturalWidth: Record<Level, number> = {
-  Screens: 1180,
   Flows: 860,
   Blocks: 460,
   Controls: 300,
@@ -65,12 +64,13 @@ export function Preview({ part }: { part: Part }) {
   }, [isShown]);
 
   const natural = wideParts[part.id] ?? naturalWidth[part.level];
-  const scale =
-    part.level === 'Screens'
-      ? space.width / natural
-      : Math.min(1, (space.width - 32) / natural, (space.height - 32) / (contentHeight || 1));
+  const scale = Math.min(
+    1,
+    (space.width - 32) / natural,
+    (space.height - 32) / (contentHeight || 1),
+  );
   return (
-    <div ref={box} className="preview" data-level={part.level} inert>
+    <div ref={box} className="preview" inert>
       {isShown && (
         <div ref={content} style={{ width: natural, transform: `scale(${scale})` }}>
           <Safe>{createElement(thumbs[part.id] ?? examplesOf(part)[0]!.Example)}</Safe>

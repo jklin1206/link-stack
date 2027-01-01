@@ -14,7 +14,7 @@ A page is about one record.
 
 The page is a list. Use the top bar.
 
-Instead: top-bar, record-screen
+Instead: top-bar
 
 ## Rules
 

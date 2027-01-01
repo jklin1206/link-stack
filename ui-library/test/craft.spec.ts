@@ -163,23 +163,6 @@ test.describe('Messages', () => {
   });
 });
 
-test.describe('Agent', () => {
-  test('Stop stands beside Send, Escape stops, and the focus stays in the text', async ({
-    page,
-  }) => {
-    const stage = await open(page, 'chat-screen');
-    const box = stage.getByPlaceholder('Ask or give a job');
-    await box.fill('What next?');
-    await box.press('Enter');
-    await expect(stage.getByRole('button', { name: 'Stop' })).toBeVisible();
-    await expect(stage.getByText('Two orders are late. The coolant')).toBeVisible();
-    await box.press('Escape');
-    await expect(stage.getByRole('button', { name: 'Stop' })).toBeHidden();
-    await expect(box).toBeFocused();
-    await expect(stage.getByText('Two orders are late. The coolant')).toBeVisible();
-  });
-});
-
 test.describe('Dates', () => {
   for (const [typed, said] of [
     ['next fri', /^Friday, /],

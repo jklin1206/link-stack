@@ -12,9 +12,9 @@ People sign in.
 
 ## Don't use it for
 
-It is the whole page. Use the sign-in screen.
+The person has no account yet.
 
-Instead: sign-in-screen, password-field
+Instead: password-field
 
 ## Rules
 

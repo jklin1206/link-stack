@@ -16,7 +16,7 @@ A person brings a file into the app.
 
 The files are already in the app. Use the file list.
 
-Instead: file-list, import-screen
+Instead: file-list
 
 ## Rules
 

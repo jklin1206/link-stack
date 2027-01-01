@@ -43,6 +43,7 @@ export function ContextMenu({ items, children }: ContextMenuProps) {
           <Base.Popup
             ref={givesFocusBack}
             className="part-box part-popup"
+            data-often=""
             style={{ minWidth: 180 }}
           >
             <MenuEntries items={withoutLooseLines(fitting(items))} />

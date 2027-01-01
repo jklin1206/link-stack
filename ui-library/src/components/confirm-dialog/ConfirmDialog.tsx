@@ -13,7 +13,7 @@ import { TextField } from '../text-field/TextField';
 import { givesFocusBack } from '../../base/keyboard';
 import { driftFromPress } from '../../base/motion';
 import { usePortal } from '../../base/portal';
-import { useSafeClose } from '../../base/useSafeClose';
+import { keepsFocus, useSafeClose } from '../../base/useSafeClose';
 import { useTasks } from '../../base/useTasks';
 import '../dialog/Dialog.css';
 
@@ -89,7 +89,7 @@ export function ConfirmDialog({
     <Base.Root open={open} onOpenChange={close.onOpenChange} actionsRef={actions}>
       {trigger && <Base.Trigger render={trigger} />}
       <Base.Portal container={portal}>
-        <Base.Backdrop className="part-veil" />
+        <Base.Backdrop className="part-veil" {...keepsFocus} />
         <Base.Popup
           ref={box}
           className="part-box part-dialog"

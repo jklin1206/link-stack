@@ -1,4 +1,5 @@
 button.part-box.part-icon-button {
+  --part-icon-line: 1.5;
   display: inline-grid;
   flex: none;
   place-items: center;
@@ -13,12 +14,13 @@ button.part-box.part-icon-button {
   cursor: pointer;
   transition:
     background var(--part-fast),
-    transform var(--part-fast) var(--part-ease);
+    transform var(--part-press) var(--part-ease);
 
   &[data-word] > span {
     display: none;
   }
   &[data-word=''] {
+    --part-icon-line: 2;
     display: inline-flex;
     gap: 8px;
     justify-content: center;
@@ -32,6 +34,7 @@ button.part-box.part-icon-button {
   }
   @media (max-width: 599px) {
     &[data-word='phone'] {
+      --part-icon-line: 2;
       display: inline-flex;
       gap: 8px;
       justify-content: center;
@@ -49,7 +52,7 @@ button.part-box.part-icon-button {
     color: var(--part-ink);
   }
   &:active:not(:disabled, [aria-disabled='true']) {
-    transform: scale(0.94);
+    transform: scale(var(--part-press-scale));
   }
   &:is(:disabled, [aria-disabled='true']) {
     opacity: 0.35;

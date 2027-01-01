@@ -6,10 +6,6 @@ const open = async (page: Page, id: string, stage = 0) => {
   await page.goto(`/#${id}`);
   return page.locator('.stage').nth(stage);
 };
-const full = async (page: Page) => {
-  await page.goto('/#chat-screen/full');
-  return page.locator('.part-chat-screen');
-};
 
 test.describe('Markdown', () => {
   test('headings, lists, a table, code, and no script from the text', async ({ page }) => {
@@ -95,6 +91,15 @@ test.describe('Approval', () => {
 });
 
 test.describe('Composer', () => {
+  test('Escape stops the answer, and the focus stays in the text', async ({ page }) => {
+    await page.goto('/test/states.html?state=message-works');
+    const text = page.getByRole('textbox');
+    await text.click();
+    await expect(page.getByRole('button', { name: 'Stop' })).toBeVisible();
+    await text.press('Escape');
+    await expect(page.getByRole('button', { name: 'Stop' })).toBeHidden();
+    await expect(text).toBeFocused();
+  });
   test('files are chosen, shown and removed, and an upload holds Send', async ({ page }) => {
     const part = await open(page, 'message', 1);
     await part.getByLabel('Message').fill('Check these');
@@ -173,38 +178,6 @@ test.describe('Chat history', () => {
     await expect(part.getByText('Deleted “Gloves”')).toBeVisible();
     await part.getByRole('button', { name: 'Undo' }).click();
     await expect(part.getByRole('button', { name: 'Gloves', exact: true })).toBeVisible();
-  });
-});
-
-test.describe('Chat screen', () => {
-  test('a new chat: choose an agent, press a starter, and it joins the history', async ({
-    page,
-  }) => {
-    const screen = await full(page);
-    await screen.getByRole('button', { name: 'New chat' }).first().click();
-    await screen.getByRole('radio', { name: 'Stock' }).click();
-    await expect(screen.getByText('Counts what is on hand')).toBeVisible();
-    await screen.getByRole('button', { name: /Compare glove prices/ }).click();
-    await expect(screen.getByRole('heading', { name: /Compare glove prices/ })).toBeVisible();
-    await expect(screen.getByText('I can write that email for you now.')).toBeVisible();
-    await expect(
-      screen.getByRole('navigation', { name: 'Past chats' }).getByText('Compare glove prices'),
-    ).toBeVisible();
-  });
-  test('on a phone the history is a view with a way back', async ({ page }) => {
-    await page.setViewportSize({ width: 390, height: 844 });
-    const screen = await full(page);
-    await expect(screen.getByRole('navigation', { name: 'Past chats' })).toBeHidden();
-    await screen.getByRole('button', { name: 'Past chats' }).click();
-    await expect(screen.getByRole('log')).toBeHidden();
-    await screen.getByRole('button', { name: 'Glove prices', exact: true }).click();
-    await expect(screen.getByRole('log')).toContainText('Nothing has changed since then.');
-    await screen.getByRole('button', { name: 'Past chats' }).click();
-    await screen.getByRole('button', { name: 'Back to the chat' }).click();
-    await expect(screen.getByRole('log')).toBeVisible();
-    expect(
-      await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth),
-    ).toBeLessThanOrEqual(0);
   });
 });
 

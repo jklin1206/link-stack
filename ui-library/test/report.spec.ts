@@ -78,16 +78,13 @@ test('stat compare: both figures, the change in words, and no earlier period', a
 });
 
 for (const theme of ['light', 'dark'] as const)
-  test(`table: the open row has its fill and its mark, and no stripe, in ${theme}`, async ({
-    page,
-  }) => {
-    await page.emulateMedia({ colorScheme: theme });
-    const stage = await open(page, 'table-screen');
-    await stage.getByRole('button', { name: 'Harbor Tooling', exact: true }).last().click();
-    const row = stage.locator('tr[aria-current="true"]');
+  test(`table: the open row has its fill, and no stripe, in ${theme}`, async ({ page }) => {
+    await page.goto(`/test/states.html?state=table-choose&wide=1000&theme=${theme}`);
+    await page.getByRole('button', { name: 'Harbor Tooling', exact: true }).last().click();
+    const row = page.locator('tr[aria-current="true"]');
     await expect(row).toHaveCount(1);
     await expect(row.locator('> :first-child')).toHaveCSS('box-shadow', 'none');
-    const other = stage.locator('tbody tr:not([aria-current])').first();
+    const other = page.locator('tbody tr:not([aria-current])').last();
     const fill = (at: typeof row) => at.evaluate((tr) => getComputedStyle(tr).backgroundColor);
     expect(await fill(row)).not.toBe(await fill(other));
   });

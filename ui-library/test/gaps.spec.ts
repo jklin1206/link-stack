@@ -90,12 +90,6 @@ test('app frame: a menu with no current place does not crash it', async ({ page 
   await expect(page.getByRole('heading', { name: 'Order not found' })).toBeVisible();
 });
 
-test('problem screen: inside a frame there is still one main', async ({ page }) => {
-  await state(page, 'nowhere');
-  await expect(page.locator('.part-problem-screen')).toBeVisible();
-  await expect(page.locator('main')).toHaveCount(1);
-});
-
 test("app frame: an aside of the page keeps the page's look", async ({ page }) => {
   await state(page, 'nowhere');
   const notes = page.getByRole('complementary', { name: 'Notes' });
@@ -143,23 +137,22 @@ test('hints: they show as tooltips, not as the titles of the browser', async ({ 
   }
 });
 
-test('a small mark grows from 0.9, and after a key it is just there', async ({ page }) => {
+test('an icon that changes fades into the new one, and after a key it is just there', async ({
+  page,
+}) => {
   await state(page, 'copy');
   const button = page.getByRole('button', { name: 'Copy' });
   const icon = button.locator('.part-icon');
-  const starts = () =>
-    icon.evaluate((each) =>
-      each
-        .getAnimations()
-        .map((animation) => (animation.effect as KeyframeEffect).getKeyframes()[0]!.transform),
-    );
+  const moving = () => icon.evaluate((each) => each.getAnimations({ subtree: true }).length);
   await button.click();
   await expect(button).toHaveAttribute('data-result', /./);
-  expect(await starts()).toEqual(['scale(0.9)']);
+  expect(await moving()).toBeGreaterThan(0);
+  await expect(icon.locator('path[data-on]')).toHaveCSS('opacity', '1');
+  await expect(icon.locator('path:not([data-on])')).toHaveCSS('opacity', '0');
   await expect(button).not.toHaveAttribute('data-result', /./);
   await page.keyboard.press('Enter');
   await expect(button).toHaveAttribute('data-result', /./);
-  expect(await starts()).toEqual([]);
+  expect(await moving()).toBe(0);
 });
 
 /** How far the headings stand below the top of the page's box, once it has scrolled. */
@@ -282,25 +275,6 @@ for (const [id, selector] of pressable) {
   });
 }
 
-test('saved replies: opened by the shortcut, Escape goes back to the text', async ({ page }) => {
-  await page.goto('/#inbox-screen/full');
-  const stage = page.locator('body');
-  const text = stage.getByRole('textbox', { name: /^Reply to/ });
-  const button = stage.getByRole('button', { name: /^Saved replies/ });
-  const combo = page.getByRole('combobox', { name: 'Saved replies' });
-  // Opened once by the button, so the library has seen a press on it.
-  await button.click();
-  await expect(combo).toBeFocused();
-  await page.keyboard.press('Escape');
-  await expect(button).toBeFocused();
-  await text.click();
-  await page.keyboard.press('ControlOrMeta+;');
-  await expect(combo).toBeFocused();
-  await page.keyboard.press('Escape');
-  await expect(combo).toBeHidden();
-  await expect(text).toBeFocused();
-});
-
 test('edge strip: a focus from a finger or the mouse does not move the row', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 800 });
   await page.goto('/#edge-strip');
@@ -322,9 +296,4 @@ test('edge strip: a focus from a finger or the mouse does not move the row', asy
   await page.waitForTimeout(100);
   expect(await strip.evaluate((row) => row.scrollLeft)).toBe(before);
   await page.mouse.up();
-});
-
-test('inbox: inside a frame it still fills the page to its edges', async ({ page }) => {
-  await page.goto('/#inbox-screen/full');
-  await expect(page.locator('.part-app-grid > main')).toHaveCSS('padding', '0px');
 });

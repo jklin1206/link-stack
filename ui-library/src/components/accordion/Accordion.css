@@ -5,6 +5,7 @@
     border-top: 1px solid var(--part-line);
   }
   & button {
+    --part-icon-line: 2;
     display: flex;
     gap: 16px;
     align-items: center;

@@ -9,7 +9,7 @@
 | It is about the whole app                                 | `banner`                                             |
 | The person must decide before anything goes on            | `confirm-dialog`                                     |
 | The list is empty                                         | `empty-state`, with the first step                   |
-| A page cannot show                                        | `problem-screen`                                     |
+| A page cannot show                                        | `empty-state`, with the way on                       |
 
 - **Name the thing**: "Loaf order 18 packed", never "Packed".
 - **A failure that the person must act on is never only a `toast`.** It goes away before they are ready.

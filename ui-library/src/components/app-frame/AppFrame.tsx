@@ -2,7 +2,7 @@
 import { useId, useRef, useState, type ReactNode } from 'react';
 import { Button } from '../../base/Controls';
 import { Drawer } from '../drawer/Drawer';
-import { goesTo, InFrame, SkipLink, useKeyboardRoom, useTitleFocus } from '../../base/frame';
+import { goesTo, SkipLink, useKeyboardRoom, useTitleFocus } from '../../base/frame';
 import { IconButton } from '../icon-button/IconButton';
 import { SideMenu, type SideMenuProps } from '../side-menu/SideMenu';
 import { TabBar } from '../tab-bar/TabBar';
@@ -89,9 +89,7 @@ export function AppFrame({
             </Button>
           )}
         </header>
-        <main id={pageId}>
-          <InFrame value>{children}</InFrame>
-        </main>
+        <main id={pageId}>{children}</main>
         {aside && <aside>{aside}</aside>}
         {places && (
           <div className="part-app-tabs">

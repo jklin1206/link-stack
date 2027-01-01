@@ -15,7 +15,7 @@ A page starts with the numbers that people check.
 
 There are more than four. Leave some out.
 
-Instead: stat, dashboard-screen
+Instead: stat
 
 ## Rules
 

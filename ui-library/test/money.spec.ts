@@ -49,47 +49,6 @@ test.describe('Invoices', () => {
     await page.mouse.up();
     await expect(stage.getByLabel('Item of line 2')).toHaveValue('Design work');
   });
-  test('editor: problems at the field, then the preview and the send', async ({ page }) => {
-    await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto('/#invoice-editor/full');
-    const stage = page.locator('.full');
-    await stage.getByRole('button', { name: 'Send invoice' }).click();
-    await expect(stage.getByRole('group', { name: 'Problems' })).toContainText('Choose a customer');
-    await stage.getByRole('combobox', { name: 'Customer' }).fill('Osei');
-    await page.getByRole('option', { name: /Osei Family Bakery/ }).click();
-    await expect(stage.getByRole('region', { name: 'Preview' })).toContainText('7 Harbour Lane');
-    await expect(stage.getByText('Draft saved')).toBeVisible();
-    await stage.getByRole('button', { name: 'Send invoice' }).click();
-    await expect(stage.getByText('Sent to ama@oseibakery.example.')).toBeVisible();
-  });
-  test('editor: on a phone the preview is a second view', async ({ page }) => {
-    await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto('/#invoice-editor/full');
-    await expect(page.getByRole('region', { name: 'Preview' })).toBeHidden();
-    await page.getByRole('radio', { name: 'Preview' }).check({ force: true });
-    await expect(page.getByRole('region', { name: 'Preview' })).toBeVisible();
-  });
-  test('screen: record a payment within the limit, then refund part of it', async ({ page }) => {
-    const stage = await open(page, 'invoice-screen');
-    await stage.getByRole('button', { name: 'Record payment' }).click();
-    const box = page.getByRole('dialog', { name: 'Record a payment' });
-    await expect(box.getByLabel('Amount')).toHaveValue('$7,040.00');
-    await box.getByLabel('Amount').fill('9000');
-    await box.getByRole('button', { name: 'Record payment' }).click();
-    await expect(box.getByText('At most $7,040.00 is owed.')).toBeVisible();
-    await box.getByLabel('Amount').fill('1000');
-    await box.getByRole('button', { name: 'Record payment' }).click();
-    await expect(box).toBeHidden();
-    await expect(stage.locator('.part-inv-sum strong')).toHaveText('$6,040.00');
-    await stage.getByRole('button', { name: 'Refund the payment of $1,000.00' }).click();
-    const refund = page.getByRole('dialog', { name: 'Refund a payment' });
-    await refund.getByRole('button', { name: 'Send refund' }).click();
-    await expect(refund.getByText('Choose a reason.').first()).toBeVisible();
-    await refund.getByRole('combobox', { name: 'Reason' }).click();
-    await page.getByRole('option', { name: 'Paid twice' }).click();
-    await refund.getByRole('button', { name: 'Send refund' }).click();
-    await expect(stage.getByText('$1,000.00 refunded')).toBeVisible();
-  });
   test('record payment and refund dialogs close on Escape', async ({ page }) => {
     for (const id of ['record-payment', 'refund-dialog']) {
       const stage = await open(page, id);
@@ -121,35 +80,6 @@ test.describe('Paying', () => {
     await stage.getByRole('button', { name: 'Save card' }).click();
     await expect(stage.getByRole('alert')).toHaveText('Check the card number. One digit is wrong.');
   });
-  test('declined keeps the form, then a part is paid', async ({ page }) => {
-    const stage = await open(page, 'pay-screen');
-    await fill(page, '4000000000000002');
-    await stage.getByLabel('Name on card').fill('Ana Ruiz');
-    await page.keyboard.press('Enter');
-    await expect(stage.getByRole('alert')).toContainText('declined');
-    await expect(stage.getByLabel('Name on card')).toHaveValue('Ana Ruiz');
-    await stage.getByLabel('Card number').fill('4242424242424242');
-    await stage.getByRole('radio', { name: 'A part of it' }).click();
-    await stage.getByLabel('Amount to pay now').fill('100');
-    await stage.getByRole('button', { name: 'Pay $100.00' }).click();
-    await expect(stage.getByText('The least is $500.00.')).toBeVisible();
-    await stage.getByLabel('Amount to pay now').fill('1040');
-    await stage.getByRole('button', { name: 'Pay $1,040.00' }).click();
-    await expect(stage.getByText('Payment of $1,040.00 received.')).toBeVisible();
-    await expect(stage.locator('.part-pay-due .part-pay-amount')).toHaveText('$10,000.00');
-  });
-  test('paid in full shows the receipt, a wrong link says so, late says how late', async ({
-    page,
-  }) => {
-    const stage = await open(page, 'pay-screen');
-    await fill(page, '4242424242424242');
-    await stage.getByLabel('Name on card').fill('Ana Ruiz');
-    await page.keyboard.press('Enter');
-    await expect(stage.getByRole('heading', { name: /is paid/ })).toBeVisible();
-    await expect(stage.getByRole('button', { name: 'Download receipt' })).toBeVisible();
-    await expect(page.locator('.stage').nth(1)).toContainText('This payment link does not work');
-    await expect(page.locator('.stage').nth(2)).toContainText('12 days late');
-  });
 });
 
 test.describe('Money and plans', () => {
@@ -168,14 +98,6 @@ test.describe('Money and plans', () => {
       .evaluateAll((bars) => bars.map((bar) => Math.round(bar.getBoundingClientRect().x)));
     expect(new Set(lefts).size).toBe(1);
   });
-  test('plan cards: yearly and monthly prices', async ({ page }) => {
-    const stage = await open(page, 'pricing-screen');
-    await expect(stage.getByText('$24', { exact: true })).toBeVisible();
-    await stage.getByRole('radio', { name: 'Monthly' }).check({ force: true });
-    await expect(stage.getByText('$30', { exact: true })).toBeVisible();
-    await stage.getByRole('button', { name: 'Can I cancel at any time?' }).press('Enter');
-    await expect(stage.getByText('You keep your invoices')).toBeVisible();
-  });
   test('change plan: today’s charge before the confirm', async ({ page }) => {
     const stage = await open(page, 'change-plan');
     await stage.getByRole('radio', { name: /Company/ }).click();
@@ -187,14 +109,6 @@ test.describe('Money and plans', () => {
     await expect(stage.getByRole('region', { name: 'What stops' })).toContainText('23 open');
     await stage.getByRole('button', { name: 'Cancel plan' }).press('Enter');
     await expect(stage.getByRole('status')).toContainText('Nothing more is charged');
-  });
-  test('subscriptions: fix, resume and cancel', async ({ page }) => {
-    const stage = await open(page, 'subscription-screen');
-    await stage.getByRole('button', { name: 'Resume' }).click();
-    await expect(stage.getByText('Paused')).toBeHidden();
-    await stage.getByRole('button', { name: 'More for Meridian Billing' }).press('Enter');
-    await page.getByRole('menuitem', { name: 'Cancel subscription' }).click();
-    await expect(stage.getByText('Ending')).toBeVisible();
   });
   test('reminders: edit with a preview, switch off, delete and undo', async ({ page }) => {
     const stage = await open(page, 'reminder-rules');
@@ -247,57 +161,5 @@ test.describe('Administration', () => {
     await page.keyboard.press('ArrowDown');
     await page.keyboard.press('Enter');
     await expect(stage.getByRole('button', { name: /Workspace: Osei/ })).toBeVisible();
-  });
-});
-
-test.describe('Accounts', () => {
-  test('sign in: a sample account is one press', async ({ page }) => {
-    const stage = await open(page, 'sign-in-screen', 1);
-    await expect(stage.getByRole('button', { name: /Sam Okafor/ })).toBeVisible();
-  });
-  test('sign up: every problem at once, then it goes', async ({ page }) => {
-    const stage = await open(page, 'sign-up-screen');
-    await stage.getByRole('button', { name: 'Create account' }).click();
-    await expect(stage.getByRole('alert')).toHaveCount(3);
-    await stage.getByLabel('Your name').fill('Dana Reyes');
-    await stage.getByLabel('Work email').fill('dana@example.com');
-    await stage.getByLabel('Password', { exact: true }).fill('a long password');
-    await page.keyboard.press('Enter');
-    await expect(stage.getByRole('alert')).toHaveCount(0);
-  });
-  test('verify email: a wrong code, then the right one, and the wait', async ({ page }) => {
-    const stage = await open(page, 'verify-email-screen');
-    await stage.locator('.part-code input').first().click();
-    await page.keyboard.type('111111');
-    await expect(stage.getByText('That code is wrong or too old.')).toBeVisible();
-    await expect(stage.getByRole('button', { name: 'Send a new code' })).toBeVisible({
-      timeout: 8000,
-    });
-    await stage.getByRole('button', { name: 'Send a new code' }).click();
-    await expect(stage.getByText(/Send again in/)).toBeVisible();
-  });
-  test('two-factor: set up, save the codes, and a recovery code at sign-in', async ({ page }) => {
-    const stage = await open(page, 'two-factor-screen');
-    await stage.locator('.part-code input').first().click();
-    await page.keyboard.type('123456');
-    await expect(stage.getByRole('list', { name: 'Recovery codes' })).toBeVisible();
-    await expect(stage.getByRole('button', { name: 'Done' })).toHaveAttribute(
-      'aria-disabled',
-      'true',
-    );
-    await stage.getByRole('checkbox', { name: 'I saved these codes' }).press('Space');
-    await expect(stage.getByRole('button', { name: 'Done' })).not.toHaveAttribute('aria-disabled');
-    const signIn = page.locator('.stage').nth(1);
-    await signIn.getByRole('button', { name: 'Use a recovery code' }).click();
-    await signIn.getByLabel('Recovery code').fill('7KD2-QM41');
-    await page.keyboard.press('Enter');
-    await expect(signIn.getByText('That code is wrong.')).toBeVisible();
-  });
-  test('invite: join needs a name, decline is one press', async ({ page }) => {
-    const stage = await open(page, 'accept-invite-screen');
-    await stage.getByRole('button', { name: 'Join Meridian Studio' }).click();
-    await expect(stage.getByText('Type your name.')).toBeVisible();
-    await stage.getByRole('button', { name: 'Decline' }).press('Enter');
-    await expect(stage.getByRole('heading', { name: 'Invite declined' })).toBeVisible();
   });
 });

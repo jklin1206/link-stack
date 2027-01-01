@@ -96,6 +96,31 @@ const measure = (touch) => {
     for (const second of menus.slice(1)) {
       if (!overlaps(menus[0].getBoundingClientRect(), second.getBoundingClientRect())) note("Two side menus", "beside each other", second);
     }
+    const isMarked = (row, rows) => {
+      if ([row, ...row.querySelectorAll("*")].some((element) => element.matches("[aria-current]:not([aria-current=false]), [aria-selected=true], [aria-pressed=true]"))) return true;
+      const color = (element) => getComputedStyle(element).backgroundColor;
+      return rows.filter((other) => color(other) === color(row)).length === 1 && rows.filter((other) => color(other) === color(rows.find((first) => first !== row))).length === rows.length - 1;
+    };
+    const panes = elements.filter((element) => {
+      const { width, height, bottom } = element.getBoundingClientRect();
+      return width >= 280 && height >= innerHeight * 0.6 && bottom >= innerHeight * 0.85 && !element.closest("nav, [role=navigation]");
+    });
+    const isBesideList = (pane, list) => {
+      if (pane.contains(list) || pane.getBoundingClientRect().left < list.getBoundingClientRect().right - 8) return false;
+      let [left, right] = [list, pane];
+      while (!left.parentElement.contains(pane)) left = left.parentElement;
+      while (!right.parentElement.contains(list)) right = right.parentElement;
+      return left.tagName !== right.tagName || left.className !== right.className;
+    };
+    for (const list of menus.length ? elements : []) {
+      if (list.closest("nav, [role=navigation], dialog, [role=dialog]") || list.getBoundingClientRect().left < menus[0].getBoundingClientRect().right - 8) continue;
+      const rows = [...list.children].filter((row) => visible(row) && (row.matches("a, button, [role=option], [role=row], tr") || row.querySelector("a, button")));
+      const boxes = rows.map((row) => row.getBoundingClientRect());
+      if (rows.length < 4 || boxes.some((box, index) => box.height < 24 || box.height > 200 || (index > 0 && box.top < boxes[index - 1].bottom - 2))) continue;
+      if (!rows.some((row) => isMarked(row, rows)) || !panes.some((pane) => isBesideList(pane, list))) continue;
+      note("Side menu, list and open record side by side", "open the record as its own page", list);
+      break;
+    }
   }
   const bars = innerWidth < 600 ? [] : elements.filter((element) => {
     if (element.closest("form, dialog, [role=dialog], [role=toolbar]")) return false;

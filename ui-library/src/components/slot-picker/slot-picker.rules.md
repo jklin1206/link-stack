@@ -17,7 +17,7 @@ People book a time: a visit, a table, a call.
 
 People set any time they like. Use the time field.
 
-Instead: week-strip, time-field, booking-screen, day-calendar
+Instead: week-strip, time-field, day-calendar
 
 ## Rules
 

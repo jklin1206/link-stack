@@ -15,7 +15,7 @@ People sign in with a password.
 
 The company has its own sign-in. The password is not yours to change.
 
-Instead: sign-in-form, sign-in-screen, password-field
+Instead: sign-in-form, password-field
 
 ## Rules
 

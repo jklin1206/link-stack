@@ -7,11 +7,13 @@ find:
   - nothing to show
   - zero state
   - empty page with a dot pattern
+  - page not found
+  - error page with a way back
 ---
 
 ## Use it for
 
-A list is empty.
+A list is empty, or a page cannot show.
 
 ## Don't use it for
 

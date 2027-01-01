@@ -77,6 +77,7 @@
   }
 }
 .part-box.part-pick-button {
+  --part-icon-line: 2;
   display: inline-flex;
   gap: 8px;
   align-items: center;
@@ -109,7 +110,7 @@
     padding: 0;
   }
   &:active {
-    transform: scale(0.97);
+    transform: scale(var(--part-press-scale));
     transition-duration: var(--part-press);
   }
   &:is(:focus-visible) {

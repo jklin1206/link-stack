@@ -48,7 +48,7 @@ Room that is left is no reason to bring a job back. More than six groups means t
 
 ## One of each control bar
 
-A page has one side menu, and each list has one line that filters. They never stack, also when they come from two parts.
+A page has one side menu, and each list has one line that filters. They never stack, also when they come from two parts. Beside a side menu, a record opens as its own page with its own address, never next to its list.
 
 | You are about to add                         | Do instead                                                                     |
 | -------------------------------------------- | ------------------------------------------------------------------------------ |
@@ -60,7 +60,7 @@ A list that fits in view needs no filter.
 
 ## Room
 
-- **Dead space is a fault**: one side is empty while a group waits further down, or a row has a hole between its name and its end. Move that group up, show more facts, or make the page narrower. Don't fill it with larger type or decoration.
+- **Dead space is a fault**: one side is empty while a group waits further down. Move that group up, show more rows, or make the page narrower. Don't fill it with larger type or decoration.
 - **Columns end together.** Within 48, stretch the shorter last card. More than that: move a small group under the short column, shorten the list that grows behind "Show older", or start a new row.
 
 ## Look from far away

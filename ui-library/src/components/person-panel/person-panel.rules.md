@@ -17,9 +17,9 @@ People answer or sell and need to know who they deal with.
 
 ## Don't use it for
 
-The person is the page itself. Use the record screen.
+The person is the page itself. Use the record header.
 
-Instead: record-screen, description-list
+Instead: description-list
 
 ## Rules
 

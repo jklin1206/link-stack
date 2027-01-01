@@ -220,21 +220,9 @@ h1 + .grid {
 .grid[data-wide] .preview {
   aspect-ratio: 16 / 10;
 }
-.preview[data-level='Screens'] {
-  place-content: start;
-  place-items: start;
-  border: 1px solid var(--part-line);
-}
-.preview[data-level='Screens'] > div {
-  height: 738px;
-  transform-origin: 0 0;
-}
 .preview > div {
   display: grid;
   justify-items: center;
-}
-.preview[data-level='Screens'] > div {
-  display: block;
 }
 
 .crumbs {
@@ -320,7 +308,7 @@ h1 + .grid {
 .stage[data-level='Flows'] > div {
   max-width: 860px;
 }
-.stage:not([data-level='Screens']) > div:has(.part-table, .part-chart) {
+.stage > div:has(.part-table, .part-chart) {
   max-width: 640px;
 }
 .stage > div:has(.part-lines, .part-conditions, .part-plans) {
@@ -328,19 +316,6 @@ h1 + .grid {
 }
 .stage > div:has(.part-board, .part-month, .part-split, .part-gantt, .part-data-grid) {
   max-width: none !important;
-}
-.stage[data-level='Screens'] {
-  display: block;
-  height: min(760px, calc(100dvh - 120px));
-  min-height: 0;
-  padding: 0;
-  border: 1px solid var(--part-line);
-  overflow: hidden;
-}
-.stage[data-level='Screens'] > div {
-  display: block;
-  max-width: none;
-  height: 100%;
 }
 .full {
   display: grid;

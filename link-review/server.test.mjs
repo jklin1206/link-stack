@@ -32,7 +32,7 @@ function connect(t, thread = "builder") {
     child.stdin.write(`${JSON.stringify({ jsonrpc: "2.0", id, method, params })}\n`);
   });
 }
-const submit = (call, input) => call("tools/call", { name: "submit_for_review", arguments: { size: "small", used: "no UI", ...input } });
+const submit = (call, input) => call("tools/call", { name: "submit_for_review", arguments: { size: "small", used: "no UI", not_live: "Pictures only", ...input } });
 const readCard = async (call) => {
   const { result } = await call("resources/read", { uri: "ui://link-review/card.html" });
   return JSON.parse(/id="review">(.*?)<\/script>/s.exec(result.contents[0].text)[1]);
@@ -200,19 +200,19 @@ test("the card carries the saved check, and asks once for a new run after an edi
   const app = join(dir, "saved");
   mkdirSync(join(app, ".agents/skills/verify-hello"), { recursive: true });
   execFileSync("git", ["init", "-q", app]);
-  const page = '<!doctype html><meta name=viewport content="width=device-width"><h1>Hello</h1><button onclick="this.textContent=\'Done\'">Go</button>';
+  const page = '<!doctype html><meta name=viewport content="width=device-width"><h1>Hello</h1><a href="?done">Go</a><p></p><script>if(location.search)document.querySelector("p").textContent="Done"</script>';
   writeFileSync(join(app, "index.html"), page);
-  writeFileSync(join(app, ".agents/skills/verify-hello/SKILL.md"), '```link-browser\n{"path":"/","steps":[{"see":"Hello"},{"click":"Go"},{"see":"Done"}]}\n```\n');
+  writeFileSync(join(app, ".agents/skills/verify-hello/SKILL.md"), '```link-browser\n{"path":"/","steps":[{"see":"Hello"},{"click":"Go"},{"see":"Done"},{"reload":true},{"see":"Done"},{"back":true},{"see":"Hello"}]}\n```\n');
   const server = createServer((_, response) => response.setHeader("content-type", "text/html").end(page)).listen(0, "127.0.0.1");
   await once(server, "listening");
   t.after(() => (server.closeAllConnections(), server.close()));
   const call = connect(t);
   const check = () => call("tools/call", { name: "run_saved_check", arguments: { folder: app, url: `http://127.0.0.1:${server.address().port}` } });
 
-  assert.match((await check()).result.content[0].text, /^verify-hello passed: 3 steps/);
+  assert.match((await check()).result.content[0].text, /^verify-hello passed: 7 steps/);
   assert.equal((await submit(call, { title: "A", checks })).result.isError, undefined);
   const { saved } = await readCard(call);
-  assert.deepEqual([saved.steps, saved.failure, saved.files, saved.folder], [3, undefined, "same", undefined]);
+  assert.deepEqual([saved.steps, saved.failure, saved.files, saved.folder], [7, undefined, "same", undefined]);
 
   writeFileSync(join(app, "index.html"), `${page} edited`);
   assert.match((await submit(call, { title: "B", checks })).result.content[0].text, /run_saved_check again/);

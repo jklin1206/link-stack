@@ -23,16 +23,16 @@ const parts = partsOf(files);
 const { name } = JSON.parse(readFileSync(join(src, '../library.json'), 'utf8'));
 const { dependencies } = JSON.parse(readFileSync(join(src, '../package.json'), 'utf8'));
 
-const help = `${name}: ${parts.length} screens, flows, blocks and controls for React, with the rules for when to use them.
+const help = `${name}: ${parts.length} flows, blocks and controls for React, with the rules for when to use them.
 
   ${command} find "<what the user must do>"   the parts that fit
-  ${command} list [level or group]            every part, or those in Screens, Flows, Blocks, Controls, Charts, …
+  ${command} list [level or group]            every part, or those in Flows, Blocks, Controls, Charts, …
   ${command} show <part>                      its rules, props and an example
   ${command} show look                        client colors, dark mode, icons, buttons and tags
   ${command} add <part...> --to <folder>      copy its code, and all it imports, into an app
   ${command} check <folder>               what restyles a part, leaves the scales or copies a part by hand
 
-Start with find: it puts whole screens first. Read the part with show before you add it.`;
+Start with find: it puts whole flows first. Read the part with show before you add it.`;
 
 /** @param {string} message @returns {never} */
 function stop(message) {

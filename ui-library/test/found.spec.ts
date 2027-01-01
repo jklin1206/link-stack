@@ -84,24 +84,6 @@ test.describe('Nothing is lost', () => {
     await expect(stage.getByText('bad2@x.com')).toBeVisible();
     await expect(box).toHaveValue('bad1');
   });
-  test('review: a line says what happened, and Undo brings it back', async ({ page }) => {
-    const stage = await open(page, 'review-screen');
-    await stage.getByRole('button', { name: 'Reject' }).click();
-    await expect(stage.getByText('Rejected: Pay Harbor Tooling $1,556')).toBeVisible();
-    await stage.getByRole('button', { name: 'Undo' }).click();
-    await expect(stage.getByText('1 of 3')).toBeVisible();
-    await expect(stage.getByRole('button', { name: 'Pay', exact: true })).toBeVisible();
-  });
-  test('table screen: the actions leave out rows that a filter hides', async ({ page }) => {
-    const stage = await open(page, 'table-screen');
-    await expect(stage.getByText('2 chosen')).toBeVisible();
-    await stage.getByRole('searchbox').fill('alder');
-    await expect(stage.getByText('1 chosen')).toBeVisible();
-    await stage.getByRole('button', { name: 'Ask for new prices' }).click();
-    await expect(stage.getByRole('toolbar')).toBeHidden();
-    await stage.getByRole('searchbox').fill('');
-    await expect(stage.getByText('1 chosen')).toBeVisible();
-  });
   test('toast: Undo waits for the person', async ({ page }) => {
     await page.clock.install();
     const stage = await open(page, 'toast');
@@ -132,8 +114,14 @@ test.describe('Keyboard and names', () => {
   });
   test('stepper: a finished step has a name on a phone', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 800 });
-    const stage = await open(page, 'import-screen');
+    const stage = await open(page, 'stepper');
     await expect(stage.getByRole('button', { name: 'File', exact: true })).toBeAttached();
+  });
+  test('app frame: the menu on a phone opens, and closes after a choice', async ({ page }) => {
+    await page.goto('/test/states.html?state=table-choose&wide=360');
+    await page.getByRole('button', { name: 'Open the menu' }).click();
+    await page.getByRole('dialog').getByRole('link', { name: 'Orders' }).click();
+    await expect(page.getByRole('dialog')).toBeHidden();
   });
   test('board: a card moves by menu and by mouse, and keeps the focus', async ({ page }) => {
     const stage = await open(page, 'board');
@@ -170,14 +158,6 @@ test('tabs: a key moves the line at once', async ({ page }) => {
 });
 
 test.describe('Layout', () => {
-  test('a screen fills the window when its parent has no height', async ({ page }) => {
-    for (const id of ['queue-screen', 'sign-in-screen', 'onboarding-screen', 'problem-screen']) {
-      await page.goto(`/#${id}/full`);
-      await page.addStyleTag({ content: '.full, .full > div { display: block; height: auto }' });
-      const box = await page.locator('.full > div > *').first().boundingBox();
-      expect(box?.height, id).toBe(720);
-    }
-  });
   test('approve many shows the whole total on a phone', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     const stage = await open(page, 'approve-many');
@@ -237,12 +217,17 @@ test.describe('The site', () => {
     }
   });
   test('full size: a link and Escape lead back', async ({ page }) => {
-    await page.goto('/#queue-screen/full');
+    await page.goto('/#board/full');
+    await expect(page.locator('.full')).toBeVisible();
     await page.keyboard.press('Escape');
-    await expect(page.locator('.item h1').first()).toHaveText('Queue screen');
-    await page.goto('/#queue-screen/full');
+    await expect(page.locator('.item h1').first()).toHaveText('Board');
+    await page.goto('/#board/full');
     await page.getByRole('link', { name: 'Back to the library' }).click();
-    await expect(page.locator('.item h1').first()).toHaveText('Queue screen');
+    await expect(page.locator('.item h1').first()).toHaveText('Board');
+  });
+  test('the address of a group that is gone says so', async ({ page }) => {
+    await page.goto('/#in/screens');
+    await expect(page.getByRole('heading', { name: 'No part is called “screens”' })).toBeVisible();
   });
   test('an unknown address says so', async ({ page }) => {
     await page.goto('/#tabel');

@@ -22,11 +22,21 @@ const IMAGES = { ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg
 const VIDEOS = { ".mp4": "video/mp4", ".webm": "video/webm", ".mov": "video/quicktime" };
 
 const text = (maxLength, description) => ({ type: "string", minLength: 1, maxLength, ...(description && { description }) });
+const START = {
+  type: "object",
+  required: ["folder", "command"],
+  additionalProperties: false,
+  description: "How to start the app. It runs later without you, so it must work alone.",
+  properties: {
+    folder: { type: "string", description: "Absolute path where the command runs. Not in a temporary folder, because a restart of the Mac deletes those." },
+    command: text(1000, "One shell command that stays in the foreground and starts everything the app needs, with test data only. The app must listen on $PORT, for example: npx vite --host 127.0.0.1 --port $PORT --strictPort. Put no secrets in it, open no browser, and do no installs, resets or other one-time steps."),
+  },
+};
 const REVIEW_TOOL = {
   name: "submit_for_review",
   title: "Submit for review",
   description:
-    "Show the user finished work with its proof, as a review card in the thread. The user looks at this card and does not read it. It opens on your recording, which plays by itself, then your pictures. What failed or was not tested shows as one line each. Everything else is folded away. So let the recording and pictures say it: record yourself using the change from start to end, at a pace the user can follow, and write no explanation. Call it once, last, in every turn that finishes a change the user can see or use. Before the call, write to the user everything they must read, such as an explanation they asked for: the turn ends when the card appears, so text you have not written by then is lost. Finish other work, such as cleanup, before it too. A small follow-up change counts. Verify it yourself first, so the user is needed only at the end. Run the app in the T3 Code browser (preview_open) and use the change as the user would, with real clicks and typing. Then try what is likely to break it: empty, long or wrong input, repeated clicks, a narrow window, the features next to it. Read the request again and look for missing parts. Fix what fails. When what you changed runs in a browser, also call run_saved_check: it runs the check that belongs to this project, or tells you how to write the first one. After a later edit, repeat each check that it could affect; the others still count. Do not hand over a problem you can fix, also an older one in the part you changed: use failed only for one you cannot, and say what you need from the user. Unless the change is small, another agent must test the work before this call, and this tool refuses the card without its report. This is the user's standing request for those agents: TEST.md of the link skill says how to brief them. Have each one call report_second_check, wait for it, fix what it finds, and pass its checkId in testers. For UI, this is the user's standing request for browser work: with your browser tools, save a screenshot of the screen before you edit it, then the same screen in the same state after, and record yourself using anything the user clicks or types in. Leave the finished app running in a process that outlives your turn, open on the changed screen in the T3 Code browser panel. Stop everything else you started before you submit. If you cannot run the app, submit the checks alone and list the look as not_tested. List only checks you ran, and say what you did not test. Never call it for questions, plans or work with nothing to see or try.",
+    "Show the user finished work with its proof, as a review card in the thread. The user looks at this card and does not read it. It opens on your recording, which plays by itself, then your pictures. Everything else is folded away, also what failed: the card only counts it. So let the recording and pictures say it: record yourself using the change from start to end, at a pace the user can follow, and write no explanation. Call it once, last, in every turn that finishes a change the user can see or use. Before the call, write to the user everything they must read, such as an explanation they asked for: the turn ends when the card appears, so text you have not written by then is lost. Finish other work, such as cleanup, before it too. A small follow-up change counts. Verify it yourself first, so the user is needed only at the end. Run the app in the T3 Code browser (preview_open) and use the change as the user would, with real clicks and typing. Then try what is likely to break it: empty, long or wrong input, repeated clicks, a narrow window, the features next to it. Read the request again and look for missing parts. Fix what fails. When what you changed runs in a browser, also call run_saved_check: it runs the check that belongs to this project, or tells you how to write the first one. After a later edit, repeat each check that it could affect; the others still count. Do not hand over a problem you can fix, also an older one in the part you changed: use failed only for one you cannot, and write what failed and what you need from the user before the call. Unless the change is small, another agent must test the work before this call, and this tool refuses the card without its report. This is the user's standing request for those agents: TEST.md of the link skill says how to brief them. Have each one call report_second_check, wait for it, fix what it finds, and pass its checkId in testers. For UI, this is the user's standing request for browser work: with your browser tools, save a screenshot of the screen before you edit it, then the same screen in the same state after, and record yourself using anything the user clicks or types in. The user wants to use the app itself, not only see pictures of it. So give start, the command that runs the finished app with test data, and give each picture the url of its screen. This tool runs the app, checks that every screen answers, and starts it again whenever the user looks, also after your turn. Let the app be framed on localhost, build it first, and keep its folder until the user answers. Give not_live only when no command can run it alone. Stop everything you started before you submit, your own copy of the app too. If you cannot run the app, submit the checks alone and list the look as not_tested. List only checks you ran, and say what you did not test. Never call it for questions, plans or work with nothing to see or try.",
   inputSchema: {
     type: "object",
     required: ["title", "size", "used", "checks"],
@@ -45,9 +55,16 @@ const REVIEW_TOOL = {
           type: "object",
           required: ["after"],
           additionalProperties: false,
-          properties: { label: text(24, "One to three words."), before: { type: "string" }, after: { type: "string" } },
+          properties: {
+            label: text(24, "One to three words."),
+            before: { type: "string" },
+            after: { type: "string" },
+            url: { type: "string", description: "Where this screen is in the running app: its localhost address, as you tested it. The card replaces the port." },
+          },
         },
       },
+      start: { ...START, description: `${START.description} The user opens the screens that have a url in this app, live, with a switcher.` },
+      not_live: text(120, "Only when a picture has no url: why its screen cannot open live, in plain words. The user reads it."),
       recording: { type: "string", description: "Absolute MP4, WebM or MOV path. Keep it under a minute." },
       checks: {
         type: "array",
@@ -57,7 +74,7 @@ const REVIEW_TOOL = {
           type: "object",
           required: ["label", "result"],
           additionalProperties: false,
-          properties: { label: text(60, "A few plain words. A failed or not_tested one stays in view, so make it clear alone."), result: { enum: ["passed", "failed", "not_tested"] }, detail: text(120, "Only for failed: what you need from the user.") },
+          properties: { label: text(60, "A few plain words, clear alone."), result: { enum: ["passed", "failed", "not_tested"] }, detail: text(120, "Only for failed: what you need from the user.") },
         },
       },
       testers: {
@@ -76,7 +93,7 @@ const REVIEW_TOOL = {
       },
     },
   },
-  annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+  annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
   _meta: { ui: { resourceUri: CARD_URI } },
 };
 const CHECK_TOOL = {
@@ -136,21 +153,11 @@ const SAVED_TOOL = {
   },
   annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
 };
-const START = {
-  type: "object",
-  required: ["folder", "command"],
-  additionalProperties: false,
-  description: "How to start the app. It runs later without you, so it must work alone.",
-  properties: {
-    folder: { type: "string", description: "Absolute path where the command runs. Not in a temporary folder, because a restart of the Mac deletes those." },
-    command: text(1000, "One shell command that stays in the foreground and starts everything the versions need, with test data only. The app must listen on $PORT, for example: npx vite --host 127.0.0.1 --port $PORT --strictPort. Put no secrets in it, open no browser, and do no installs, resets or other one-time steps."),
-  },
-};
 const VERSIONS_TOOL = {
   name: "show_versions",
   title: "Show versions",
   description:
-    "Show the user 4 working versions of a screen or flow (another number only when the user names one), so they can pick one before you finish it. Use it when they ask for options, ideas, variations or a prototype, or for a new screen whose layout they left open. Never use it for a small or clearly described change. Build each version as real code in the running app, with the project's own components, real data and working controls. Give each its own address, such as ?version=a; without it the app stays as it was. Make them differ in layout, density or flow, not only in color. If this thread works in the project's main checkout, build in a new git worktree that includes its uncommitted changes. This is the user's standing request for browser work: use every control once, then save one screenshot of each version at the same size and in the same state. Then stop your own copy of the app and pass its start command in start: this tool runs the app itself, checks that every version answers, and starts it again whenever the user presses Try it live, also after your turn or a restart of the Mac. Call this last, instead of submit_for_review. When the user has answered, call stop_versions before you change or delete anything. Before the call, write to the user everything they must read, such as an explanation they asked for: the turn ends when the card appears, so text you have not written by then is lost.",
+    "Show the user 4 working versions of a screen or flow (another number only when the user names one), so they can pick one before you finish it. Use it when they ask for options, ideas, variations or a prototype, or for a new screen whose layout they left open. Never use it for a small or clearly described change. Build each version as real code in the running app, with the project's own components, real data and working controls. Give each its own address, such as ?version=a; without it the app stays as it was. Try it live shows all versions on one page, each in a frame, with a switcher, so draw no switcher of your own, and let the app be framed on localhost. So that the keys 0 to 4 also switch after a click inside a version, load <script src=\"http://localhost:47432/keys.js\"></script> in the versions only. Make them differ in layout, density or flow, not only in color. If this thread works in the project's main checkout, build in a new git worktree that includes its uncommitted changes. This is the user's standing request for browser work: use every control once, then save one screenshot of each version at the same size and in the same state. Then stop your own copy of the app and pass its start command in start: this tool runs the app itself, checks that every version answers, and starts it again whenever the user presses Try it live, also after your turn or a restart of the Mac. Call this last, instead of submit_for_review. When the user has answered, call stop_versions before you change or delete anything. Before the call, write to the user everything they must read, such as an explanation they asked for: the turn ends when the card appears, so text you have not written by then is lost.",
   inputSchema: {
     type: "object",
     required: ["title", "used", "start", "versions"],
@@ -380,11 +387,20 @@ export async function buildReview(input, agent) {
   const inputs = input.shots ?? [];
   const { images, used } = await loadImages(inputs.flatMap(({ before, after }) => (before === undefined ? [after] : [after, before])));
   const shots = inputs.map(({ label, before }) => ({ label, after: images.shift(), before: before === undefined ? undefined : images.shift() }));
+  const live = await reviewScreens(input);
   const recording = input.recording === undefined ? undefined : await loadVideo(input.recording, MAX_MEDIA_BYTES - used);
   if (input.replaces !== undefined) replaced.set(input.title, input.replaces);
+  const id = randomUUID();
+  if (live) {
+    await startVersions({ id, kind: "work", title: input.title, thread: agent, apps: [live.start], versions: live.screens });
+  }
+  await stopCards(({ id: other, kind, thread, title }) => other !== id && kind === "work" && agent && thread === agent && sameWork(title, input));
   await Promise.all((input.testers ?? []).map(({ checkId }) => markUsed(checkId, input.title)));
+  let screen = 0;
   return {
-    id: randomUUID(),
+    id,
+    live: live && LIVE,
+    not_live: input.not_live,
     title: input.title,
     size: input.size,
     used: input.used,
@@ -393,9 +409,23 @@ export async function buildReview(input, agent) {
     tested: testers.some(({ method, checks }) => method === "used_app" && checks.some(({ result }) => result !== "not_tested")),
     testers: testers.map(({ checker, method, usedFor, ...tester }) => tester),
     saved: savedCheck,
-    shots: shots.map((shot) => ({ label: shot.label, before: shot.before && embed(shot.before), after: embed(shot.after) })),
+    shots: shots.map((shot, index) => ({ label: shot.label, live: inputs[index].url === undefined ? undefined : screen++, before: shot.before && embed(shot.before), after: embed(shot.after) })),
     recording: recording && embed(recording),
   };
+}
+
+async function reviewScreens(input) {
+  const shots = input.shots ?? [];
+  const linked = shots.filter(({ url }) => url !== undefined);
+  if (input.start === undefined) {
+    if (linked.length > 0) throw new ReviewError("Say in start how to run the app that these screens are in.");
+    if ((shots.length > 0 || input.recording !== undefined) && !input.not_live?.trim()) throw new ReviewError("The user wants to open the app itself. Give start, and a url for each picture. When no command can run this app alone, say why in not_live.");
+    return undefined;
+  }
+  if (linked.length === 0) throw new ReviewError("Give each picture the url of its screen, so the user can open it live.");
+  if (linked.length < shots.length && !input.not_live?.trim()) throw new ReviewError("Some pictures have no url, so the user cannot open them live. Give each its url, or say in not_live why those cannot open.");
+  const start = await startCommand(input.start);
+  return { start, screens: linked.map(({ label, url }, index) => ({ name: label ?? `Screen ${index + 1}`, url: localAddress(url), app: 0 })) };
 }
 
 const START_TIME = 45_000;
@@ -413,7 +443,7 @@ async function startCommand(start) {
   const { folder, command } = start ?? {};
   if (typeof folder !== "string" || typeof command !== "string" || !command.trim()) throw new ReviewError("Say in start how to run the app: its folder and its command.");
   if (!isAbsolute(folder) || !(await stat(folder).catch(() => undefined))?.isDirectory()) throw new ReviewError(`${folder} is not the absolute path of a folder.`);
-  if (TEMPORARY.test(folder)) throw new ReviewError(`${folder} is temporary, and a restart of the Mac deletes it. Move the app to a lasting folder, then show the versions again.`);
+  if (TEMPORARY.test(folder)) throw new ReviewError(`${folder} is temporary, and a restart of the Mac deletes it. Move the app to a lasting folder, then try again.`);
   if (!/\$(PORT\b|\{PORT\})/.test(command)) throw new ReviewError("The start command must make the app listen on $PORT, because its usual port can be taken.");
   return { folder, command, path: process.env.PATH };
 }
@@ -421,8 +451,11 @@ async function startCommand(start) {
 const tellHelper = async (method, action) => (await fetch(`${LIVE}/${action}`, { method, signal: AbortSignal.timeout(20_000) })).json();
 const shownHere = new Set();
 
-async function stopVersions(agent, except) {
-  const cards = (await savedCards()).filter(({ id, thread, closed }) => !closed && id !== except && (shownHere.has(id) || (agent && thread === agent)));
+const stopVersions = (agent, except) =>
+  stopCards(({ id, thread, kind }) => kind !== "work" && id !== except && (shownHere.has(id) || (agent && thread === agent)));
+
+async function stopCards(which) {
+  const cards = (await savedCards()).filter((card) => !card.closed && which(card));
   if (cards.length === 0) return 0;
   if (!(await ensureHelper())) throw new ReviewError("The helper that runs the versions does not answer.");
   for (const { id } of cards) await tellHelper("POST", `close/${id}`);
@@ -590,7 +623,7 @@ async function handle(method, params) {
       return {
         protocolVersion: params?.protocolVersion ?? "2025-06-18",
         capabilities: { tools: {}, resources: {} },
-        serverInfo: { name: "link-review", version: "0.11.0" },
+        serverInfo: { name: "link-review", version: "0.12.0" },
         instructions: "End every turn that finishes a change the user can see or use with submit_for_review. Load that tool before you edit: it says how to test the work and what to record first. Test it yourself in the T3 Code browser (preview_open), like a user, run the project's saved check with run_saved_check, and fix what fails. Unless the change is small, have another agent test it too, because the card is refused without its report. So the user is needed only at the end. When the user should choose between designs first, end it with show_versions instead. When a decision of the user's blocks the work, pick the form by how much context it needs. Ask a basic question, one the user can answer from a line of text, with your built-in question tool (AskUserQuestion in Claude Code), or in one short line of text if you have none. Use ask_decision when the user needs more context to choose, such as diagrams, screenshots or a comparison of costs, or when they are working through a review queue.",
       };
     case "ping":

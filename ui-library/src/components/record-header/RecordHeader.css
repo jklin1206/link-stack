@@ -58,6 +58,7 @@
     max-width: 100%;
   }
   & button.part-record-more {
+    --part-icon-line: 2;
     display: inline-flex;
     order: -1;
     gap: 8px;

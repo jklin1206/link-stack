@@ -16,7 +16,7 @@ A short video shows how something works, and people choose to watch it.
 
 The words or one picture say it too. Then a video costs time.
 
-Instead: product-tour, help-article, document-view
+Instead: product-tour, document-view
 
 ## Rules
 

@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Try it live</title>
+<style>
+:root{color-scheme:light dark;--line:color-mix(in srgb,CanvasText 15%,transparent);--dim:color-mix(in srgb,CanvasText 65%,transparent);--soft:color-mix(in srgb,CanvasText 8%,Canvas)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;height:100dvh;display:flex;flex-direction:column;background:Canvas;color:CanvasText;font:14px/20px -apple-system,system-ui,sans-serif}
+nav{display:flex;align-items:center;gap:4px;padding:6px 8px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+button{font:inherit;color:inherit;background:none;border:0;border-radius:8px;min-height:32px;padding:0 10px;cursor:pointer;white-space:nowrap}
+nav button{color:var(--dim)}
+button:hover{background:var(--soft)}
+nav button[aria-pressed=true]{background:var(--soft);color:CanvasText;font-weight:550}
+:is(button,a):focus-visible{outline:2px solid Highlight;outline-offset:-2px}
+b{margin-right:6px;font-weight:550}
+#hint{margin-left:auto;padding:0 8px;color:var(--dim);font-size:12px;white-space:nowrap}
+@media (max-width:900px),(pointer:coarse){#hint{display:none}}
+main{position:relative;flex:1;min-height:0;overflow:hidden}
+section{position:absolute;overflow:hidden;background:Canvas}
+section.off{visibility:hidden}
+.all section{outline:1px solid var(--line);border-radius:8px}
+section>button{display:none;position:absolute;inset:0;z-index:1;width:100%;border-radius:8px;line-height:32px;text-align:left;align-items:flex-start}
+.all section>button{display:flex}
+section>button::after{content:"";position:absolute;inset:32px 0 auto;border-top:1px solid var(--line)}
+section>button:hover{background:none;box-shadow:inset 0 0 0 2px CanvasText}
+section>p :is(button,a){position:relative;z-index:2}
+iframe{position:absolute;left:0;top:0;border:0;background:#fff;transform-origin:0 0}
+section>p{position:absolute;inset:0;margin:0;display:grid;place-content:center;justify-items:center;gap:12px;padding:40px 20px 20px;text-align:center;color:var(--dim)}
+</style>
+</head>
+<body>
+<nav aria-label="Screens"></nav>
+<main></main>
+<script type="application/json" id="card">__CARD__</script>
+<script>
+const card = JSON.parse(document.querySelector("#card").textContent);
+const main = document.querySelector("main");
+const nav = document.querySelector("nav");
+const make = (tag, props = {}, ...children) => {
+  const node = Object.assign(document.createElement(tag), props);
+  node.append(...children);
+  return node;
+};
+const phone = location.hash === "#phone";
+const inLink = location.hash === "#link" && parent !== window;
+const tell = (message) => inLink && parent.postMessage(message, "*");
+const states = card.names.map(() => "starting");
+const settle = (index, state, why) => {
+  states[index] = state;
+  tell({ link: "live", states, why });
+};
+nav.hidden = inLink;
+const GAP = 8;
+const BAR = 32;
+const last = location.pathname.split("/").at(-1);
+let shown = last === "all" || !card.names[last] ? undefined : Number(last);
+document.title = card.title;
+
+const label = (name, index) => [make("b", { textContent: "ABCDEF"[index] }), name];
+const panes = card.names.map((name, index) => {
+  const words = make("p", { role: "status", textContent: "Starting…" });
+  const frame = make("iframe", { title: name, hidden: true, allow: "clipboard-write" });
+  const box = make("section", { ariaLabel: name }, make("button", { ariaLabel: `Enlarge ${name}`, onclick: () => show(index) }, ...label(name, index)), frame, words);
+  return { box, frame, words };
+});
+main.append(...panes.map(({ box }) => box));
+const tabs = [undefined, ...panes.keys()].map((index) => make("button", { onclick: () => show(index) }, ...(index === undefined ? ["All"] : label(card.names[index], index))));
+nav.append(...tabs, make("span", { id: "hint", textContent: `1–${panes.length} or ← → to switch, 0 for all` }));
+
+function place({ box, frame }, x, y, width, height, top, zoom) {
+  Object.assign(box.style, { left: `${x}px`, top: `${y}px`, width: `${width}px`, height: `${height}px` });
+  Object.assign(frame.style, { top: `${top}px`, width: `${width / zoom}px`, height: `${(height - top) / zoom}px`, transform: zoom === 1 ? "none" : `scale(${zoom})` });
+}
+
+function arrange() {
+  const [width, height] = [main.clientWidth, main.clientHeight];
+  main.classList.toggle("all", shown === undefined);
+  panes.forEach(({ box }, index) => box.classList.toggle("off", shown !== undefined && shown !== index));
+  if (shown !== undefined) {
+    const wide = phone ? Math.min(width, 400) : width;
+    return panes.forEach((pane) => place(pane, (width - wide) / 2, 0, wide, height, 0, 1));
+  }
+  const natural = phone ? 400 : Math.max(width, 1280);
+  const ratio = phone ? 0.5 : 1.6;
+  const best = panes.map((_, index) => {
+    const cols = index + 1;
+    const rows = Math.ceil(panes.length / cols);
+    const wide = (width - GAP * (cols + 1)) / cols;
+    const tall = (height - GAP * (rows + 1)) / rows;
+    return { cols, wide, tall, size: Math.min(wide, (tall - BAR) * ratio) };
+  }).reduce((one, other) => (other.size > one.size ? other : one));
+  const wide = phone ? Math.min(best.wide, natural) : best.wide;
+  panes.forEach((pane, index) => place(pane,
+    GAP + (index % best.cols) * (best.wide + GAP) + (best.wide - wide) / 2,
+    GAP + Math.floor(index / best.cols) * (best.tall + GAP),
+    wide, best.tall, BAR, Math.min(1, wide / natural)));
+}
+
+function show(index, asked) {
+  shown = index;
+  tabs.forEach((tab, position) => tab.setAttribute("aria-pressed", String(position === (index === undefined ? 0 : index + 1))));
+  history.replaceState(null, "", `/live/${card.id}/${index ?? "all"}${location.hash}`);
+  arrange();
+  if (!asked) tell({ link: "shown", at: index ?? null });
+  if (inLink) return;
+  window.focus();
+  document.activeElement?.blur?.();
+}
+
+function press(key) {
+  const step = { ArrowRight: 1, ArrowLeft: -1 }[key];
+  if (step) return show(shown === undefined ? (step > 0 ? 0 : panes.length - 1) : (shown + step + panes.length) % panes.length);
+  if (key === "Escape" && inLink) return tell({ link: "escape" });
+  if (key === "0" || key === "Escape") return show(undefined);
+  const index = /^[1-6]$/.test(key) ? key - 1 : "ABCDEF".indexOf(key.length === 1 ? key.toUpperCase() : "-");
+  if (panes[index]) show(index);
+}
+addEventListener("keydown", (event) => {
+  if (!event.metaKey && !event.ctrlKey && !event.altKey) press(event.key);
+});
+addEventListener("message", ({ source, data }) => {
+  if (inLink && source === parent) {
+    if (data?.link === "show" && data.at !== shown) show(panes[data.at] ? data.at : undefined, true);
+    if (data?.link === "check") panes.forEach(check);
+    return;
+  }
+  if (data?.link === "key" && /^[0-6]$/.test(data.key) && panes.some(({ frame }) => frame.contentWindow === source)) press(data.key);
+});
+nav.onmouseenter = () => window.focus();
+new ResizeObserver(arrange).observe(main);
+show(shown);
+
+const ask = (action, index, method) => fetch(`/${action}/${card.id}/${index}`, { method }).then((response) => response.json());
+async function start(index) {
+  let now = await ask("start", index, "POST");
+  while (now.state === "starting") {
+    await new Promise((done) => setTimeout(done, 500));
+    now = await ask("state", index, "GET");
+  }
+  return now;
+}
+async function check(pane, index) {
+  if (states[index] === "starting") return;
+  const now = await start(index).catch(() => undefined);
+  if (now?.state !== "ready" || now.run !== pane.run) load(pane, index);
+}
+async function load(pane, index) {
+  const { words } = pane;
+  const frame = pane.frame.cloneNode();
+  frame.removeAttribute("src");
+  pane.frame.replaceWith(frame);
+  pane.frame = frame;
+  frame.hidden = true;
+  words.hidden = false;
+  settle(index, "starting");
+  words.replaceChildren("Starting…");
+  let now;
+  try {
+    now = await start(index);
+    pane.run = now.run;
+  } catch {
+    now = { state: "failed", why: "The Mac stopped answering." };
+  }
+  if (now.state === "ready" && now.framed) {
+    frame.onload = () => settle(index, "ready");
+    frame.src = now.url;
+    frame.hidden = false;
+    words.hidden = true;
+  } else if (now.state === "ready") {
+    words.replaceChildren("This app does not let itself be shown inside another page.", make("a", { href: now.url, target: "_blank", textContent: "Open it alone" }));
+    settle(index, "refused");
+  } else {
+    words.replaceChildren(now.why, make("button", { textContent: "Try again", onclick: () => load(panes[index], index) }));
+    settle(index, "failed", now.why);
+  }
+}
+panes.forEach(load);
+</script>
+</body>
+</html>

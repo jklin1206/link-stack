@@ -1,46 +1,4 @@
 {
-  "Screens": {
-    "Work": [
-      "queue-screen",
-      "review-screen",
-      "record-screen",
-      "table-screen",
-      "inbox-screen",
-      "dashboard-screen",
-      "form-screen"
-    ],
-    "Agents": ["chat-screen", "jobs-screen"],
-    "Start and settings": [
-      "sign-in-screen",
-      "onboarding-screen",
-      "import-screen",
-      "settings-screen",
-      "people-screen",
-      "problem-screen",
-      "sign-up-screen",
-      "verify-email-screen",
-      "two-factor-screen",
-      "accept-invite-screen"
-    ],
-    "Booking": ["booking-screen"],
-    "Money": [
-      "pay-screen",
-      "invoice-editor",
-      "invoice-screen",
-      "billing-screen",
-      "pricing-screen",
-      "subscription-screen"
-    ],
-    "Customers": [
-      "feedback-screen",
-      "idea-screen",
-      "roadmap-screen",
-      "changelog-screen",
-      "help-screen",
-      "help-article",
-      "public-frame"
-    ]
-  },
   "Flows": {
     "With the agent": ["hand-over", "approve-many", "fix-problem", "import-file"],
     "With an account": ["reset-password"],

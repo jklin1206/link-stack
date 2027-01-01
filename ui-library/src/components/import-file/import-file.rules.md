@@ -15,7 +15,7 @@ People bring a list into the app.
 
 The data comes from another system each day. Connect it.
 
-Instead: import-screen, import-mapping, file-drop
+Instead: import-mapping, file-drop
 
 ## Rules
 

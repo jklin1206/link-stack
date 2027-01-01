@@ -2,7 +2,7 @@
 
 Link takes app work from a request to a PR that is ready to merge, with a coding agent, in five steps: decide, build, check, PR, merge or hold. You decide twice at most: which design, when there is a real choice, and then merge or hold. It never merges before you say so.
 
-One download has everything: 10 skills for Claude Code and Codex, a UI library of 239 React parts that the agent builds with, and `link-review`, a small MCP server that shows decision, design and review cards in [T3 Code](https://t3.codes).
+One download has everything: 10 skills for Claude Code and Codex, a UI library of 206 React parts that the agent builds with, and `link-review`, a small MCP server that shows decision, design and review cards in [T3 Code](https://t3.codes).
 
 ## Install
 
@@ -54,7 +54,7 @@ Update with `git -C ~/.link-stack pull`, then run `install.sh` again. `install.s
 
 ## The UI library
 
-[`ui-library`](ui-library/README.md) holds 239 React screens, flows, blocks and controls, each with the rules for when to use it, and `DESIGN.md`, the design rules. Agents find and copy parts with one command:
+[`ui-library`](ui-library/README.md) holds 206 React flows, blocks and controls, each with the rules for when to use it, and `DESIGN.md`, the design rules. Agents find and copy parts with one command:
 
 ```sh
 node ~/.link-stack/ui-library/bin/ui.mjs find "approve many invoices"

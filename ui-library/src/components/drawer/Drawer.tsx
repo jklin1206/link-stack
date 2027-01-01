@@ -6,7 +6,7 @@ import { givesFocusBack } from '../../base/keyboard';
 import '../../base/base.css';
 import { IconButton } from '../icon-button/IconButton';
 import { usePortal } from '../../base/portal';
-import { useSafeClose } from '../../base/useSafeClose';
+import { keepsFocus, useSafeClose } from '../../base/useSafeClose';
 import './Drawer.css';
 
 export type DrawerProps = {
@@ -22,7 +22,7 @@ export type DrawerProps = {
   side?: 'right' | 'bottom';
   /** Goes through the list without closing. `at` starts at 1. */
   place?: { at: number; total: number; onMove: (at: number) => void };
-  /** The page beside it stays in use, so a press on another row changes what it shows. */
+  /** The page beside it stays in use. */
   beside?: boolean;
   /** Where the focus goes on close when what opened it is gone. Without it, the nearest neighbor. */
   returnTo?: RefObject<HTMLElement | null> | undefined;
@@ -56,7 +56,7 @@ export function Drawer({
     >
       {trigger && <Base.Trigger render={trigger} />}
       <Base.Portal container={portal}>
-        {!beside && <Base.Backdrop className="part-veil" />}
+        {!beside && <Base.Backdrop className="part-veil" {...keepsFocus} />}
         <Base.Viewport className="part-drawer-view">
           <Base.Popup
             ref={box}

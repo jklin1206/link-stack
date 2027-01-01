@@ -165,13 +165,6 @@ test.describe('rows that do not fit, on a phone', () => {
     expect(title.height).toBeGreaterThan(40);
     expect(await pageScrolls(page)).toBeLessThanOrEqual(0);
   });
-
-  test('public site: the place on screen is in view, and one thing scrolls', async ({ page }) => {
-    await open(page, 'public');
-    const last = page.getByRole('button', { name: 'Loans' });
-    await expect.poll(() => isSeen(last)).toBe(true);
-    expect(await pageScrolls(page)).toBeLessThanOrEqual(0);
-  });
 });
 
 test.describe('by mouse and keyboard', () => {
@@ -241,21 +234,17 @@ test.describe('by mouse and keyboard', () => {
   });
 
   test('a skip link comes first, and goes to the page', async ({ page }) => {
-    for (const what of ['app', 'public']) {
-      await open(page, what);
-      await expect(page.locator('header').first()).toBeAttached();
-      await expect(page.locator('main')).toHaveCount(1);
-      await page.keyboard.press('Tab');
-      const skip = page.getByRole('link', { name: 'Skip to content' });
-      await expect(skip).toBeFocused();
-      await expect(skip).toBeInViewport();
-      await page.keyboard.press('Enter');
-      // The title of the page, or the page when it shows none.
-      await expect(
-        page.locator('main h1:visible, main:not(:has(h1:visible))').first(),
-      ).toBeFocused();
-      expect(page.url()).not.toContain('#');
-    }
+    await open(page);
+    await expect(page.locator('header').first()).toBeAttached();
+    await expect(page.locator('main')).toHaveCount(1);
+    await page.keyboard.press('Tab');
+    const skip = page.getByRole('link', { name: 'Skip to content' });
+    await expect(skip).toBeFocused();
+    await expect(skip).toBeInViewport();
+    await page.keyboard.press('Enter');
+    // The title of the page, or the page when it shows none.
+    await expect(page.locator('main h1:visible, main:not(:has(h1:visible))').first()).toBeFocused();
+    expect(page.url()).not.toContain('#');
   });
 
   test('the current place looks the same, and only urgent counts are red', async ({ page }) => {
@@ -321,13 +310,6 @@ test.describe('by mouse and keyboard', () => {
     await expect(title).toHaveText('stock');
     await expect(title).toBeFocused();
     await expect(title).toHaveCSS('outline-style', 'solid');
-  });
-
-  test('on a public site too', async ({ page }) => {
-    await open(page, 'public');
-    await page.getByRole('button', { name: 'Events' }).click();
-    await expect(page.locator('h1')).toBeFocused();
-    await expect(page.locator('h1')).toHaveCSS('outline-style', 'none');
   });
 
   test('record header: the main button stands far right, and More is three dots', async ({

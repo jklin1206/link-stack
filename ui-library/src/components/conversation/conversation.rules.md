@@ -18,7 +18,7 @@ People talk with an agent.
 
 They talk with each other about a record. Use comments.
 
-Instead: comments, chat-screen
+Instead: comments
 
 ## Rules
 

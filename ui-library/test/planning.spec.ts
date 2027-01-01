@@ -135,31 +135,6 @@ test.describe('Day calendar', () => {
 });
 
 test.describe('Booking', () => {
-  test('service, person, time, details, booked, and back keeps the answers', async ({ page }) => {
-    await page.setViewportSize({ width: 390, height: 844 });
-    const stage = await open(page, 'booking-screen');
-    const go = () => stage.getByRole('button', { name: /^(Continue|Book it)$/ }).click();
-    await stage.getByRole('button', { name: /Cut and finish/ }).click();
-    await go();
-    await stage.getByRole('button', { name: /Sam Weil/ }).click();
-    await go();
-    await stage.getByRole('radio', { name: /Friday/ }).click();
-    await stage.getByRole('button', { name: '10:30 AM' }).click();
-    await go();
-    await go();
-    await expect(stage.getByText('Type your name.')).toBeVisible();
-    await stage.getByLabel('Name').fill('Maya Lindqvist');
-    await stage.getByLabel('Phone').fill('0151 234 5678');
-    await stage.getByRole('button', { name: 'Back' }).click();
-    await expect(stage.getByRole('button', { name: '10:30 AM' })).toHaveAttribute(
-      'aria-pressed',
-      'true',
-    );
-    await go();
-    await expect(stage.getByLabel('Name')).toHaveValue('Maya Lindqvist');
-    await go();
-    await expect(stage.getByRole('status').filter({ hasText: 'Booked' })).toBeVisible();
-  });
   test('slot picker: arrows move the day, and a full day offers the waitlist', async ({ page }) => {
     const stage = await open(page, 'slot-picker');
     await stage.getByRole('radio', { name: /Thursday/ }).focus();

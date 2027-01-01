@@ -154,6 +154,7 @@ export function CommandPalette({
         <Dialog.Popup
           ref={givesFocusBack}
           className="part-box part-popup part-palette"
+          data-often=""
           aria-label="Commands"
         >
           <Autocomplete.Root

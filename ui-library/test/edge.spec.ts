@@ -50,11 +50,25 @@ test.describe('On a phone', () => {
   });
 
   test('a chat at its newest line fades above, not below', async ({ page }) => {
-    await page.goto('/#chat-screen/full');
-    const talk = page.locator('.part-conversation').first();
-    await expect(talk).toBeVisible();
+    const stage = await open(page, 'conversation', 1);
+    const talk = stage.locator('.part-conversation');
+    await talk.evaluate((el) => (el.style.height = '200px'));
     await scrollTo(talk, 1);
     await expect.poll(() => fades(talk)).toEqual([24, 0]);
+  });
+
+  test('the buttons for chosen rows share one line under the count', async ({ page }) => {
+    await page.goto('/test/states.html?state=table-choose&wide=342');
+    await page.getByRole('checkbox', { name: 'Choose Kestrel Supply' }).click();
+    const bar = page.getByRole('toolbar', { name: 'Chosen items' });
+    await expect(bar.getByRole('button', { name: 'Assign' })).toBeVisible();
+    const [count, ...ends] = await bar.evaluate((el) =>
+      [el.firstElementChild!, ...el.querySelectorAll(':scope > .part-button')].map((each) =>
+        Math.round(each.getBoundingClientRect().bottom),
+      ),
+    );
+    expect(new Set(ends).size).toBe(1);
+    expect(ends[0]).toBeGreaterThan(count!);
   });
 
   test('a long title takes two lines, and the buttons go under it', async ({ page }) => {
@@ -71,19 +85,6 @@ test.describe('On a phone', () => {
       (await short.getByRole('button', { name: 'New order' }).boundingBox())!,
     ];
     expect(Math.abs(orders.y + orders.height / 2 - add.y - add.height / 2)).toBeLessThan(4);
-  });
-
-  test('the buttons for chosen rows share one line under the count', async ({ page }) => {
-    await page.goto('/#table-screen/full');
-    const bar = page.getByRole('toolbar', { name: 'Chosen items' });
-    await expect(bar.getByRole('button', { name: 'Export' })).toBeVisible();
-    // All at one moment, because the bar rises as it comes.
-    const tops = await bar
-      .getByRole('button')
-      .evaluateAll((all) => all.map((el) => Math.round(el.getBoundingClientRect().bottom)));
-    const [none, ask, get] = tops as [number, number, number];
-    expect(ask).toBe(get);
-    expect(ask).toBeGreaterThan(none);
   });
 });
 

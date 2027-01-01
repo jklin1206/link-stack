@@ -17,7 +17,7 @@ People look through thousands of rows, compare columns and take cells to a sprea
 
 There are a few hundred rows, or each row has an action. Use the table.
 
-Instead: table, table-screen, report-table
+Instead: table, report-table
 
 ## Rules
 

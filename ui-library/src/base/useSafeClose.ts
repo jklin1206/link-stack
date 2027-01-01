@@ -1,6 +1,9 @@
-import { useRef, type FormEvent } from 'react';
+import { useRef, type FormEvent, type MouseEvent } from 'react';
 
 type Details = { reason: string; cancel: () => void };
+
+/** For the backdrop of a box that a press outside may leave open. The focus stays in the box. */
+export const keepsFocus = { onMouseDown: (event: MouseEvent) => event.preventDefault() };
 
 /** A press outside never throws away typed text, and nothing closes a box while it saves. */
 export function useSafeClose(onOpenChange?: (open: boolean) => void, isBusy = false) {

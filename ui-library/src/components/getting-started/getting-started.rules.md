@@ -13,9 +13,9 @@ A new workspace is empty, and a few steps make it useful.
 
 ## Don't use it for
 
-The steps must happen in order, before anything else. Use the onboarding screen.
+The steps must happen in order, before anything else. Use the stepper.
 
-Instead: onboarding-screen, stepper, empty-state
+Instead: stepper, empty-state
 
 ## Rules
 

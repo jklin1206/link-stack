@@ -5,6 +5,7 @@
   background: var(--part-soft);
 
   & button {
+    --part-icon-line: 2;
     display: flex;
     gap: 8px;
     align-items: center;

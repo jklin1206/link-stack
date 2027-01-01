@@ -16,9 +16,9 @@ An owner looks at cash and decides whom to chase.
 
 ## Don't use it for
 
-The page is about other work, not money. Use a dashboard screen.
+The page is about other work, not money. Use the stat row.
 
-Instead: dashboard-screen, stat-row, line-chart
+Instead: stat-row, line-chart
 
 ## Rules
 

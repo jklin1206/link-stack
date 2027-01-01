@@ -24,7 +24,6 @@ import { Reactions } from '../src/components/reactions/Reactions';
 import { SortList } from '../src/components/sort-list/SortList';
 import { TimeAgo } from '../src/components/time-ago/TimeAgo';
 import { Stat } from '../src/components/stat/Stat';
-import { ProblemScreen } from '../src/components/problem-screen/ProblemScreen';
 import { ScrollBox } from '../src/components/scroll-box/ScrollBox';
 import { SourceFlow } from '../src/components/source-flow/SourceFlow';
 import { SaveBar } from '../src/components/save-bar/SaveBar';
@@ -479,11 +478,7 @@ export const gapStates: Record<string, ComponentType> = {
   nowhere: () => (
     <div style={{ height: 500 }}>
       <AppFrame menu={menu}>
-        <ProblemScreen
-          title="Order not found"
-          line="It may have been cancelled."
-          action={{ label: 'All orders', onPress: () => {} }}
-        />
+        <h1>Order not found</h1>
         <aside aria-label="Notes">Keep cold.</aside>
       </AppFrame>
     </div>

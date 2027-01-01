@@ -1,5 +1,5 @@
 /**
- * @typedef {'Screens' | 'Flows' | 'Blocks' | 'Controls'} Level
+ * @typedef {'Flows' | 'Blocks' | 'Controls'} Level
  * @typedef {{ id: string, name: string, file?: string, line: string, use: string, avoid: string, instead: string[], rules: string[], needs: string[], level: Level, group: string }} Part
  * @typedef {Record<string, string>} Files
  */
@@ -197,7 +197,7 @@ ${part.rules.map((rule) => `  - ${rule}`).join('\n')}
 nothing_fits: ${nothingFits}
 
 copy_it: ${command} add ${part.id} --to src/ui
-${part.level === 'Screens' ? 'page: Give body no margin. The screen fills the window, or its parent when that has a height.\n' : ''}${packages.length ? `packages: ${packages.join(' ')}\n` : ''}
+${packages.length ? `packages: ${packages.join(' ')}\n` : ''}
 props:
 ${typesOf(files, [fileOf(files, part)])}
 
@@ -272,8 +272,8 @@ function meant(word, known) {
   return [near ?? word];
 }
 
-/** A whole screen saves the most work, so it wins when it fits about as well as a control. */
-const levelWeight = { Screens: 1.3, Flows: 1.2, Blocks: 1.1, Controls: 1 };
+/** A whole flow saves the most work, so it wins when it fits about as well as a control. */
+const levelWeight = { Flows: 1.2, Blocks: 1.1, Controls: 1 };
 
 /** `least` is the share of the words that must fit. @param {Part[]} parts @param {string} text */
 export function find(parts, text, least = 0.4) {

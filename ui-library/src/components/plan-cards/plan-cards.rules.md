@@ -17,7 +17,7 @@ A person compares plans and changes to another.
 
 They compare many facts. Use the compare table.
 
-Instead: compare-table, billing-screen, choice-cards
+Instead: compare-table, choice-cards
 
 ## Rules
 

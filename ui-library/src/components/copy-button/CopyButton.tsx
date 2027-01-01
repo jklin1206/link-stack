@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import { Icon } from '../../base/Controls';
+import { SwapIcon } from '../../base/Controls';
 import './CopyButton.css';
 
 export type CopyButtonProps = {
@@ -36,7 +36,7 @@ export function CopyButton({ text, label }: CopyButtonProps) {
       data-result={result}
       onClick={copy}
     >
-      <Icon key={icon} name={icon} />
+      <SwapIcon name={icon} />
       {label && <span>{result ?? label}</span>}
       <span className="part-hidden" aria-live="polite">
         {result}

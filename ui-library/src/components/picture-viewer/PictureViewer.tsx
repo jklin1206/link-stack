@@ -2,6 +2,7 @@
 import { Dialog as Base } from '@base-ui/react/dialog';
 import {
   useCallback,
+  useEffect,
   useLayoutEffect,
   useRef,
   useState,
@@ -10,7 +11,7 @@ import {
 } from 'react';
 import { format } from '../format/format';
 import { IconButton } from '../icon-button/IconButton';
-import { givesFocusBack } from '../../base/keyboard';
+import { givesFocusBack, layers } from '../../base/keyboard';
 import { curves, durations, move, skipsMotion } from '../../base/motion';
 import { usePortal } from '../../base/portal';
 import './PictureViewer.css';
@@ -81,6 +82,7 @@ export function PictureViewer({ pictures, open, onOpen, actions, returnTo }: Pic
   const hold = useRef<HTMLDivElement>(null);
   const press = useRef<{ x: number; y: number }>(undefined);
   const swiped = useRef(false);
+  const hasFocus = useRef(false);
   /** Which picture has taken its place on screen. */
   const settled = useRef<number>(undefined);
   const box = useCallback(
@@ -88,6 +90,7 @@ export function PictureViewer({ pictures, open, onOpen, actions, returnTo }: Pic
       const giveBack = givesFocusBack(popup, returnTo);
       return () => {
         settled.current = undefined;
+        hasFocus.current = false;
         giveBack?.();
       };
     },
@@ -126,10 +129,25 @@ export function PictureViewer({ pictures, open, onOpen, actions, returnTo }: Pic
     around.scrollTop = near.y * around.scrollHeight - around.clientHeight / 2;
   }, [near]);
 
+  const isOpen = open !== undefined && found >= 0;
+  useEffect(() => {
+    if (!isOpen || near) return;
+    const turn = (event: KeyboardEvent) => {
+      const by = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+      const layer = event.target instanceof Element && event.target.closest(layers);
+      const isAbove = hasFocus.current && layer && !layer.contains(hold.current);
+      if (!by || isAbove) return;
+      event.preventDefault();
+      go(by);
+    };
+    window.addEventListener('keydown', turn);
+    return () => window.removeEventListener('keydown', turn);
+  });
+
   if (!picture) return null;
   return (
     <Base.Root
-      open={open !== undefined && found >= 0}
+      open={isOpen}
       onOpenChange={(next, details) => {
         if (next) return;
         if (near && details.reason === 'escape-key') {
@@ -145,11 +163,8 @@ export function PictureViewer({ pictures, open, onOpen, actions, returnTo }: Pic
           initialFocus={zoom}
           className="part-box part-viewer"
           data-part-theme="dark"
-          onKeyDown={(event) => {
-            const by = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
-            if (!by || near) return;
-            event.preventDefault();
-            go(by);
+          onFocus={() => {
+            hasFocus.current = true;
           }}
         >
           <header>

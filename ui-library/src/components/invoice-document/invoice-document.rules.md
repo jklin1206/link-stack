@@ -16,7 +16,7 @@ Someone reads, checks or prints an invoice, a quote or a receipt.
 
 ## Don't use it for
 
-People write it. Use the invoice editor.
+People write it. Use the line items.
 
 Instead: document-view, line-items
 

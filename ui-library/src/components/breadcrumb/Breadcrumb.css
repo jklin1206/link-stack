@@ -17,6 +17,7 @@
   }
   /* Only the page on screen may be cut. */
   & li[data-page] {
+    --part-icon-line: 2;
     flex: 0 1 auto;
     min-width: 0;
   }

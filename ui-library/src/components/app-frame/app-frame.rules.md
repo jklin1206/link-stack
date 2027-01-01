@@ -11,13 +11,13 @@ find:
 
 ## Use it for
 
-You build a new page that none of the screens fit.
+The pages of an app share one menu.
 
 ## Don't use it for
 
-A screen fits. It has the frame already.
+The page is already in one, or stands alone, such as a sign-in page.
 
-Instead: queue-screen, record-screen, side-menu
+Instead: side-menu
 
 ## Rules
 

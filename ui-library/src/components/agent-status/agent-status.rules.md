@@ -16,7 +16,7 @@ People need to know if an agent works, waits or stopped.
 
 They need every step. Use the run.
 
-Instead: run, job-list, jobs-screen
+Instead: run, job-list
 
 ## Rules
 

@@ -23,10 +23,10 @@
   vertical-align: middle;
   white-space: nowrap;
   cursor: pointer;
-  transition: transform var(--part-fast) var(--part-ease);
+  transition: transform var(--part-press) var(--part-ease);
 }
 :is(.part-answer, .part-markdown) .part-source > button:active {
-  transform: scale(0.97);
+  transform: scale(var(--part-press-scale));
 }
 :is(.part-answer, .part-markdown) .part-card {
   position: absolute;

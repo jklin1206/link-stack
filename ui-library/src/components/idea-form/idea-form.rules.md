@@ -15,9 +15,9 @@ People post ideas, bugs or requests.
 
 ## Don't use it for
 
-It is a long form with many fields. Use a form screen.
+It is a long form with many fields. Build a form.
 
-Instead: feedback-screen, text-area
+Instead: text-area
 
 ## Rules
 

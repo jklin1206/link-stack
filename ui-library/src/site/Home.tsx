@@ -16,7 +16,7 @@ function Card({ part }: { part: Part }) {
 }
 
 function Grid({ of }: { of: Part[] }) {
-  const isWide = of.every((part) => part.level === 'Screens' || part.level === 'Flows');
+  const isWide = of.every((part) => part.level === 'Flows');
   return (
     <ul className="grid" data-wide={isWide ? '' : undefined}>
       {of.map((part) => (
@@ -71,7 +71,7 @@ export function Home({ place, typed }: { place: string[]; typed: string }) {
       <p className="lead">
         {levelSlug
           ? about[levelSlug]
-          : `${parts.length} finished parts, from whole screens down to a button. Your agents copy them with one command.`}
+          : `${parts.length} finished parts, from whole flows down to a button. Your agents copy them with one command.`}
       </p>
       {shown.map(({ level, groups }) =>
         groups
@@ -91,8 +91,7 @@ export function Home({ place, typed }: { place: string[]; typed: string }) {
 }
 
 const about: Record<string, string> = {
-  screens: 'Whole pages. Start here: one of these is often most of the app.',
   flows: 'More than one step, from start to finish, with the way back.',
   blocks: 'One job inside a page.',
-  controls: 'The smallest parts. Screens, flows and blocks are made of these.',
+  controls: 'The smallest parts. Flows and blocks are made of these.',
 };

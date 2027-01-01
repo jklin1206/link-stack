@@ -5,22 +5,24 @@ Three cards that agents show inside a T3 Code thread. They are an MCP App, so T3
 | Tool | When | The user can |
 | --- | --- | --- |
 | `ask_decision` | When a decision of the user's blocks the work and needs context, such as diagrams, screenshots or costs, or during a review queue. Basic questions use the agent's built-in question tool | Compare the options with their diagrams, press one, or write something else. A technical decision also shows where each part runs, numbered steps and one comparison table |
-| `show_versions` | Before the build, to choose between 4 designs | Compare, try each one live, pick one, or ask for a mix |
-| `submit_for_review` | After the build | Watch the replay, compare before and after, approve, or request a change |
+| `show_versions` | Before the build, to choose between 2 to 4 designs | Compare, try each one live, pick one, or ask for a mix |
+| `submit_for_review` | After the build | Open the app live, watch the replay, compare before and after, approve, or request a change |
 
-The cards are for looking, not reading. A review card shows a title, what failed or was not tested, and the pictures; the replay comes first and plays by itself. Checks, testers and the summary are behind one button. One small line says what the design is based on; the `used` field behind it is required. The length limits in `server.mjs` keep agents short.
+The cards are for looking, not reading. A review card shows a title and the pictures; the replay comes first and plays by itself. Everything else is behind **Details**, which counts what failed and what was not tested: what the design is based on (the `used` field, which is required), checks, testers and the summary. A card without pictures shows what failed and what was not tested. A version card that fills the window shows all versions as large as they fit: four wide screens stand two by two. A to D, 1 to 4 and the arrow keys switch between them at full size, and Esc goes back to all. Version and decision cards show what they are based on in one small line. The length limits in `server.mjs` keep agents short.
 
-Versions are real code in the app, each at its own localhost address. The card holds pictures, not the live app: T3 Code runs a card without storage, cookies or an origin, and many apps do not start that way. **Try it live** opens the address in the browser. On the phone, T3 Code opens it through its own connection to the Mac.
+Versions are real code in the app, each at its own localhost address. The card holds pictures, not the live app: T3 Code runs a card without storage, cookies or an origin, and many apps do not start that way. **Try it live** opens the address in the browser. With Link's custom frontend it opens in T3 Code's own browser, in one tab that closes when the user answers. On the phone, T3 Code opens it through its own connection to the Mac.
 
 T3 Code saves the card page with the thread, so the page carries its own pictures and video and works after a restart. T3 Code refuses a page over 5 MiB; `ffmpeg` shrinks the media to fit.
 
 ## Try it live
 
-`live.mjs` is a small helper on `127.0.0.1:47432`. It runs the apps behind `show_versions` cards, so a version opens after the app stopped, the thread ended or the Mac restarted.
+`live.mjs` is a small helper on `127.0.0.1:47432`. It runs the apps behind `show_versions` and `submit_for_review` cards, so a version opens after the app stopped, the thread ended or the Mac restarted.
 
 1. The agent passes the app's folder and start command. The helper starts the app on a free port and opens every version once. If one fails, the agent gets the reason and there is no card.
-2. A press asks the helper for the version. It starts the app when needed, checks that the program on the port is the one it started, and checks that the page answers. A slow app shows "Starting…" and then opens by itself. If it cannot open, the card gives the reason in one line. On the phone the page that opens gives it, because the card there cannot reach the Mac. On the Mac, a card that fills the window closes that window, so the version is not hidden behind it.
-3. The app stops after the user's answer. Otherwise it stops 2 hours after the last press, or after 8 hours when a browser is still connected. The next press starts it again.
+2. A press opens one page of the helper, `live.html`, with every version running in its own frame. It opens on the version the card showed, or on all of them side by side. The tabs, 1 to 6 and the arrow keys switch, 0 shows all, and each version keeps its state. After a click inside a version the keys need `keys.js`, which the version loads from the helper. An app that refuses frames gets a link instead. The phone still opens one version at a time.
+3. The page asks the helper for each version. It starts the app when needed, checks that the program on the port is the one it started, and checks that the page answers. A slow app shows "Starting…" and then opens by itself. If it cannot open, that page gives the reason, or the card does when it knows it at once. On the Mac, a card that fills the window closes that window, so the version is not hidden behind it.
+4. Link shows the same page large above the message box, with its own tabs in place of the page's (`#link`). Finished work opens there too: the agent gives `start` and a `url` for each picture, or says in `not_live` why no command can run the app alone. Without the helper, or on another computer, Link shows the pictures.
+5. The app stops after the user's answer. Otherwise it stops 2 hours after the last press, or after 8 hours when a browser is still connected. The next press starts it again.
 
 The start command is saved in `~/.link/versions` and runs without the agent. Only programs with access to that folder can add one; a card and a web page can only name a saved card by its random ID. An answer deletes the command and the app's log. The helper runs what is in the folder at that moment, so keep each version there until the user answers. The app gets `PATH`, `PORT` and basic settings such as `HOME`, not the agent's other variables. The helper cannot be reached from the network.
 
@@ -57,10 +59,11 @@ The agent that builds the work tests it, fixes what fails and tests again before
 
 ### Saved checks
 
-Each app gets its own check, in the project as `.agents/skills/verify-<app>/SKILL.md`: a path through its main features. The first agent that changes the app writes it. Later agents run it again with `run_saved_check` and add the steps that prove their change. So a change that breaks something old shows up before the user sees the card. The idea comes from PStack and old Link, and old Link's checks run here unchanged.
+Each app gets its own check, in the project as `.agents/skills/verify-<app>/SKILL.md`: a path through its main features. The first agent that changes the app writes it. Later agents run it again with `run_saved_check` and add the steps that prove their change. So a change that breaks something old shows up before the user sees the card. The idea comes from PStack and old Link.
 
 - The tool clicks through the running app in fresh Chromium and WebKit browsers, 1280 and 390 px wide. An agent cannot report the result itself.
 - A step fails when its text or control is missing, a value is wrong, the page has a script error, or the page or a panel scrolls sideways. Tables and code may scroll, and so may an area that the check names in `sideways`.
+- Every check opens something, reloads, goes back and sees the right screen each time. The tool refuses a check that does not.
 - After an edit the result is out of date. `submit_for_review` asks once for a new run, then the card says that the files changed.
 - The card says when the agent wrote or changed the check in the same thread, because such a check proves less.
 - The app must run at a localhost address. Requests that change something elsewhere are blocked. The check signs in only if its steps do.

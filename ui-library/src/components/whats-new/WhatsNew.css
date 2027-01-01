@@ -1,4 +1,5 @@
 button.part-box.part-news-open {
+  --part-icon-line: 2;
   display: inline-flex;
   gap: 8px;
   align-items: center;

@@ -32,7 +32,7 @@ export function FromTheBottom() {
 
 const orders = ['Order 4021', 'Order 4022', 'Order 4023'];
 
-export function BesideTheList() {
+export function OneAfterAnother() {
   const [at, setAt] = useState(0);
   return (
     <>
@@ -42,7 +42,6 @@ export function BesideTheList() {
         </Button>
       ))}
       <Drawer
-        beside
         open={at > 0}
         onOpenChange={(open) => !open && setAt(0)}
         title={orders[Math.max(0, at - 1)] ?? ''}

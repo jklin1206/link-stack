@@ -15,7 +15,7 @@ A group of settings belongs together.
 
 It is a form with one Save button.
 
-Instead: settings-screen, switch
+Instead: switch
 
 ## Rules
 

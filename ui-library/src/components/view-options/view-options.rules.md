@@ -17,7 +17,7 @@ A table has more columns than one person needs.
 
 There are five columns or fewer. Mark the less important ones as extra.
 
-Instead: filter-bar, table, table-screen
+Instead: filter-bar, table
 
 ## Rules
 

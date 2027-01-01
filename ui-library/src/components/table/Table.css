@@ -56,6 +56,7 @@
     inset: -14px -6px -14px calc(-1 * var(--part-pad));
   }
   & th button {
+    --part-icon-line: 2;
     display: inline-flex;
     gap: 4px;
     align-items: center;

@@ -305,6 +305,30 @@ test.describe('Small parts', () => {
     await expect(page.getByRole('menu')).toHaveCount(0);
   });
 
+  test('a press beside a question that stays open leaves the focus in it', async ({ page }) => {
+    await page.goto('/#confirm-dialog');
+    await page.locator('.stage').first().getByRole('button').first().click();
+    const cancel = page.getByRole('button', { name: 'Cancel' });
+    await expect(cancel).toBeFocused();
+    await page.mouse.click(5, 5);
+    await expect(page.getByRole('alertdialog')).toBeVisible();
+    await expect(cancel).toBeFocused();
+  });
+
+  test('in Safari, where a press gives no focus, the palette goes back to its button', async ({
+    page,
+  }) => {
+    await page.goto('/#command-palette');
+    const button = page.getByRole('button', { name: /Search or press/ });
+    await button.evaluate((each) =>
+      each.addEventListener('mousedown', (event) => event.preventDefault()),
+    );
+    await button.click();
+    await expect(page.getByRole('combobox')).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(button).toBeFocused();
+  });
+
   test('a press shows within 100 ms', async ({ page }) => {
     await scene(page, 'Mounted');
     const button = page.getByRole('button', { name: 'Mount dialog' });

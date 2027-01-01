@@ -16,7 +16,7 @@ People read a contract, a policy or an article to the end.
 
 It is about work that runs, or a list. Use a progress bar, or say the count.
 
-Instead: progress-bar, help-article, stepper
+Instead: progress-bar, stepper
 
 ## Rules
 

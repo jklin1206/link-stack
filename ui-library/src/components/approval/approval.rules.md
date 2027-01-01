@@ -19,7 +19,7 @@ The agent wants to pay, send or delete.
 
 It can be undone. Do it, then offer Undo.
 
-Instead: question, confirm-dialog, review-screen
+Instead: question, confirm-dialog
 
 ## Rules
 

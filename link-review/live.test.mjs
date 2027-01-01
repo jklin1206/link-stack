@@ -142,7 +142,8 @@ async function frame({ text, _meta }, { engine = chromium, phone = false, displa
     },
   };
 }
-const heading = (tab, name) => tab.getByRole("heading", { name, exact: true }).waitFor({ timeout: 20_000 });
+const inView = (tab) => (tab.url().includes("/live/") ? tab.frameLocator("section:not(.off) iframe") : tab);
+const heading = (tab, name) => inView(tab).getByRole("heading", { name, exact: true }).waitFor({ timeout: 20_000 });
 
 describe("Try it live", { concurrency: 6 }, () => {
 test("a card holds its pictures, may reach only the helper, and is refused when its app cannot run alone", async () => {
@@ -184,7 +185,7 @@ test("a press opens the exact version: running, stopped, after a restart of the 
   await mac.press();
   const tab = await mac.opened();
   await heading(tab, "VERSION two");
-  assert.match(tab.url(), /\?version=two#\/orders$/);
+  assert.match(await tab.locator("section:not(.off) iframe").getAttribute("src"), /\?version=two#\/orders$/);
 
   const [{ port, pid }] = rows();
   await stopApps();
@@ -268,11 +269,86 @@ test("a slow app opens a page that waits for it, from one press", async () => {
   await until(() => rows().length === 0);
   await mac.press();
   const tab = await mac.opened();
-  assert.equal(await tab.getByRole("status").textContent(), "Starting…");
-  assert.equal(await mac.status(), "Starting the app…");
+  assert.equal(await tab.locator("section:not(.off) p").textContent(), "Starting…");
   await heading(tab, "VERSION one");
   await until(async () => (await mac.status()) === "");
   assert.equal((await mac.sent("ui/open-link")).length, 1);
+});
+
+test("one press shows every version, and keys switch without losing what was typed", async () => {
+  const { connect, show, card, version, folder, origin } = await setup();
+  writeFileSync(join(folder, "app.mjs"), `import { createServer } from "node:http"; createServer(({ url }, response) => {
+    if (url.includes("closed")) response.setHeader("x-frame-options", "DENY");
+    response.setHeader("content-type", "text/html").end("<h1>VERSION " + new URL(url, "http://x").searchParams.get("version") + "</h1><input><script src='${origin}/keys.js'></script>");
+  }).listen(process.env.PORT, "127.0.0.1");`);
+  const call = connect();
+  await show(call, { versions: ["one", "two", "three", "closed"].map(version) });
+  const mac = await frame(await card(call), { displayMode: "fullscreen" });
+  await mac.press();
+  const tab = await mac.opened();
+  for (const [index, name] of ["one", "two", "three"].entries()) await tab.frameLocator(`section:nth-of-type(${index + 1}) iframe`).getByRole("heading", { name: `VERSION ${name}` }).waitFor();
+  await tab.getByRole("link", { name: "Open it alone" }).waitFor();
+  assert.equal(await tab.locator("section.off").count(), 0);
+  await tab.keyboard.press("ArrowRight");
+  await heading(tab, "VERSION one");
+  await inView(tab).getByRole("textbox").fill("kept");
+  await inView(tab).getByRole("textbox").press("2");
+  await heading(tab, "VERSION one");
+  await inView(tab).getByRole("heading").click();
+  await tab.keyboard.press("2");
+  await heading(tab, "VERSION two");
+  await tab.keyboard.press("ArrowLeft");
+  await heading(tab, "VERSION one");
+  assert.equal(await inView(tab).getByRole("textbox").inputValue(), "kept2");
+  await tab.keyboard.press("0");
+  assert.equal(await tab.locator("section.off").count(), 0);
+});
+
+test("finished work opens live inside Link, and closes only with its own answer", async () => {
+  const { connect, show, card, version, start, origin, rows, stopApps } = await setup();
+  const call = connect();
+  await show(call);
+  const submit = (more) => call("tools/call", { name: "submit_for_review", arguments: { title: "Done", size: "small", used: "no UI", checks: [{ label: "Works", result: "passed" }], ...more } });
+  assert.match((await submit({ shots: [{ after: shot }] })).result.content[0].text, /open the app itself/);
+  const shots = [{ after: shot, label: "Plain" }, { after: shot, label: "Home", url: version("one").url }, { after: shot, label: "List", url: version("two").url }];
+  assert.match((await submit({ shots, start })).result.content[0].text, /Some pictures have no url/);
+  const { result } = await submit({ shots, start, not_live: "The first is a drawing." });
+  assert.equal(result.isError, undefined, result.content[0].text);
+  const review = JSON.parse((await card(call)).text.match(/id="review">([^]*?)<\/script>/)[1]);
+  assert.equal(review.live, origin);
+  assert.deepEqual(review.shots.map(({ live }) => live), [undefined, 0, 1]);
+  const page = await fetch(`${origin}/live/${review.id}/0`);
+  assert.equal(page.headers.get("x-frame-options"), null);
+  assert.match(page.headers.get("content-security-policy"), /frame-ancestors t3code: /);
+  const link = createServer((_, response) => response.setHeader("content-type", "text/html").end(`<script>heard=[];onmessage=({data})=>heard.push(data)</script><iframe src="${origin}/live/${review.id}/0#link" width="900" height="600"></iframe>`)).listen(0, "127.0.0.1");
+  await once(link, "listening");
+  cleanups.push(() => link.close());
+  const browser = await chromium.launch();
+  cleanups.push(() => browser.close());
+  const tab = await browser.newPage();
+  await tab.goto(`http://127.0.0.1:${link.address().port}`);
+  const inside = tab.frameLocator("iframe");
+  await inside.frameLocator("section:not(.off) iframe").getByRole("heading", { name: "VERSION one" }).waitFor();
+  assert.equal(await inside.locator("nav").isVisible(), false);
+  await tab.evaluate(() => document.querySelector("iframe").contentWindow.postMessage({ link: "show", at: 1 }, "*"));
+  await inside.frameLocator("section:not(.off) iframe").getByRole("heading", { name: "VERSION two" }).waitFor();
+  await until(() => tab.evaluate(() => heard.some(({ link, states }) => link === "live" && states.every((state) => state === "ready"))));
+  await call("tools/call", { name: "stop_versions", arguments: {} });
+  assert.match(await (await fetch(`${origin}/live/${review.id}/0`)).text(), /"names":\["Home","List"\]/);
+  assert.deepEqual(await tab.evaluate(() => heard.filter(({ link }) => link === "shown")), [{ link: "shown", at: 0 }], "a switch that Link asked for is not reported back");
+  const heading = inside.frameLocator("section:not(.off) iframe").getByRole("heading", { name: /VERSION two/ });
+  const check = () => tab.evaluate(() => { heard.length = 0; document.querySelector("iframe").contentWindow.postMessage({ link: "check" }, "*"); });
+  await heading.evaluate((node) => { node.textContent += " used"; });
+  await check();
+  await sleep(1000);
+  assert.equal(await heading.textContent(), "VERSION two used");
+  await stopApps();
+  await until(() => rows().length === 0);
+  await check();
+  await until(() => tab.evaluate(() => heard.at(-1)?.states?.every((state) => state === "ready")));
+  assert.equal(await heading.textContent(), "VERSION two");
+  await submit({ title: "Done", not_live: "Pictures only", shots: [{ after: shot }] });
+  await until(async () => (await (await fetch(`${origin}/live/${review.id}/0`)).text()).includes("already answered"));
 });
 
 test("the phone gets the same version through the Mac, without a check on the phone itself", async () => {
@@ -316,7 +392,7 @@ test("a version that cannot open says why, opens nothing, and can still be picke
   renameSync(folder, `${folder}-gone`);
   await fails("The files of this version were deleted.");
   await stopHelper();
-  await fails("The versions cannot open: the helper on this Mac is not running.");
+  await fails("The app cannot open: the helper on this Mac is not running.");
   assert.deepEqual(await mac.sent("ui/open-link"), []);
   await mac.inside.getByRole("button", { name: "Pick A" }).click();
   await until(async () => (await mac.status()) === "Picked A, one");
@@ -331,9 +407,8 @@ test("a page with an error is not opened as the version", async () => {
   await mac.enlarge("A");
   await mac.press();
   const tab = await mac.opened();
-  await tab.getByText("The app runs, but the page of this version gives error 500.").waitFor({ timeout: 20_000 });
-  assert.ok(tab.url().startsWith(`${origin}/open/${structuredContent.reviewId}/`));
-  await until(async () => /error 500/.test(await mac.status()));
+  await tab.locator("section:not(.off)").getByText("The app runs, but the page of this version gives error 500.").waitFor({ timeout: 20_000 });
+  assert.ok(tab.url().startsWith(`${origin}/live/${structuredContent.reviewId}/`));
 });
 
 test("an answer stops the app and forgets its command, from the card and from the agent", async () => {

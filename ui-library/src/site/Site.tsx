@@ -87,7 +87,11 @@ export function Site() {
   const [first = '', ...rest] = hash.split('/');
   const part = parts.find(({ id }) => id === first);
   const place = first === 'in' ? rest : part ? [slug(part.level), slug(part.group)] : [];
-  const isUnknown = !part && !['', 'all', 'in'].includes(first);
+  const isGroup = levels.some(
+    ({ level, groups }) =>
+      slug(level) === rest[0] && (!rest[1] || groups.some(({ name }) => slug(name) === rest[1])),
+  );
+  const isUnknown = first === 'in' ? !isGroup : !part && !['', 'all'].includes(first);
   const [theme, setTheme] = useState(readTheme);
   const [typed, setTyped] = useState('');
   const text = hash === '' ? typed : '';
@@ -179,7 +183,7 @@ export function Site() {
               <Item part={part} />
             ) : isUnknown ? (
               <>
-                <h1>No part is called “{first}”</h1>
+                <h1>No part is called “{first === 'in' ? rest.join('/') : first}”</h1>
                 <p className="lead">
                   The address may be old. <a href="#all">See every part</a>, or search above.
                 </p>

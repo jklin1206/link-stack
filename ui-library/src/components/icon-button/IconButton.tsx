@@ -1,5 +1,5 @@
 'use client';
-import { Icon, type ButtonProps } from '../../base/Controls';
+import { SwapIcon, type ButtonProps } from '../../base/Controls';
 import type { IconName } from '../../base/icons';
 import { Tooltip } from '../tooltip/Tooltip';
 import './IconButton.css';
@@ -45,7 +45,7 @@ export function IconButton({
         data-danger={danger ? '' : undefined}
         data-word={showLabel === 'phone' ? 'phone' : showLabel ? '' : undefined}
       >
-        <Icon name={icon} />
+        <SwapIcon name={icon} />
         {showLabel && <span>{label}</span>}
       </button>
     </Tooltip>

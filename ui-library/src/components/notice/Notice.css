@@ -1,4 +1,5 @@
 .part-box.part-notice {
+  --part-icon-line: 2;
   display: flex;
   gap: 12px;
   align-items: center;

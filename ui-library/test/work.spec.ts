@@ -1,5 +1,4 @@
 import { expect, test, type Page } from '@playwright/test';
-import { screens } from './order';
 
 test.use({ contextOptions: { reducedMotion: 'reduce' } });
 
@@ -57,97 +56,6 @@ test.describe('Flows', () => {
     await stage.getByRole('button', { name: /Import 2/ }).click();
     await expect(stage.getByText(/2 /).first()).toBeVisible();
     await expect(stage.getByText('Done').first()).toBeVisible();
-  });
-});
-
-test.describe('Screens', () => {
-  for (const id of screens) {
-    test(`${id} fills a full page without errors, on a computer and a phone`, async ({ page }) => {
-      const errors: string[] = [];
-      page.on('pageerror', (error) => errors.push(error.message));
-      page.on('console', (message) => message.type() === 'error' && errors.push(message.text()));
-      for (const width of [1440, 390]) {
-        await page.setViewportSize({ width, height: 844 });
-        await page.goto(`/#${id}/full`);
-        await expect(page.locator('.full')).toBeVisible();
-        const { scrollWidth, scrollHeight } = await page.evaluate(() => document.documentElement);
-        expect(scrollWidth ?? width).toBeLessThanOrEqual(width);
-        expect(scrollHeight ?? 844).toBeLessThanOrEqual(844);
-        expect(await page.locator('.full').innerText()).not.toBe('');
-      }
-      expect(errors).toEqual([]);
-    });
-  }
-  test('queue: search, filter, approve and undo', async ({ page }) => {
-    const stage = await open(page, 'queue-screen');
-    await stage.getByRole('button', { name: 'Approve Harbor' }).click();
-    await expect(stage.getByRole('button', { name: 'Undo Harbor' })).toBeFocused();
-    await page.keyboard.press('Enter');
-    await stage.getByRole('button', { name: 'Filter' }).click();
-    await page.getByRole('menuitem', { name: 'Site' }).click();
-    await page
-      .getByRole('menuitem', { name: 'Tulsa' })
-      .or(page.getByRole('menuitemcheckbox', { name: 'Tulsa' }))
-      .click();
-    await expect(stage.getByText('Hallam Industrial')).toBeVisible();
-    await expect(stage.getByText('Kestrel Supply')).toBeHidden();
-  });
-  test('review: J and K move, and an answer opens the next', async ({ page }) => {
-    const stage = await open(page, 'review-screen');
-    await expect(stage.getByText('1 of 3')).toBeVisible();
-    await page.keyboard.press('j');
-    await expect(stage.getByText('2 of 3')).toBeVisible();
-    await page.keyboard.press('k');
-    await stage.getByRole('button', { name: 'Pay' }).click();
-    await expect(stage.getByText('Pay Kestrel Supply $834')).toBeVisible();
-  });
-  test('record: the agent changes the page, and Undo brings it back', async ({ page }) => {
-    await page.goto('/#record-screen');
-    const stage = page.locator('.stage').nth(1);
-    await stage.getByRole('button', { name: 'Apply' }).click();
-    await expect(stage.getByText('Kestrel Supply', { exact: true })).toBeVisible();
-    await expect(stage.getByText('due Jan 19')).toBeVisible();
-    await stage.getByRole('button', { name: 'Undo' }).click();
-    await expect(stage.getByText('Kestrel Supply', { exact: true })).toBeHidden();
-  });
-  test('record on a phone: the agent has its own view', async ({ page }) => {
-    await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto('/#record-screen/full/1');
-    await expect(page.getByRole('button', { name: 'Apply' })).toBeHidden();
-    await page.getByRole('button', { name: 'Agent', exact: true }).click();
-    await expect(page.getByRole('button', { name: 'Apply' })).toBeVisible();
-    await page.getByRole('button', { name: 'Back to the page' }).click();
-    await expect(page.getByText('Choose who delivers')).toBeVisible();
-  });
-  test('the menu on a phone opens, and closes after a choice', async ({ page }) => {
-    await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto('/#queue-screen/full');
-    await page.getByRole('button', { name: 'Open the menu' }).click();
-    await page.getByRole('dialog').getByRole('link', { name: 'Suppliers' }).click();
-    await expect(page.getByRole('dialog')).toBeHidden();
-  });
-  test('chat: a starter asks, and an answer comes', async ({ page }) => {
-    await page.goto('/#chat-screen');
-    const fresh = page.locator('.stage').nth(1);
-    await fresh.getByRole('button', { name: 'Compare glove prices' }).click();
-    await expect(fresh.getByText('Reading the orders')).toBeVisible();
-    await expect(fresh.getByText('Two orders are late.')).toBeVisible();
-  });
-  test('onboarding: going back keeps the answer', async ({ page }) => {
-    const stage = await open(page, 'onboarding-screen');
-    await stage.getByText('It reads one shared mailbox.').click();
-    await stage.getByRole('button', { name: 'Continue' }).click();
-    await expect(stage.getByText('Which sites do you order for?')).toBeVisible();
-    await stage.getByRole('button', { name: 'Back' }).click();
-    await expect(stage.getByRole('radio', { name: 'Email' })).toBeChecked();
-  });
-  test('sign in: a wrong password keeps the email', async ({ page }) => {
-    const stage = await open(page, 'sign-in-screen');
-    await stage.getByLabel('Email').fill('dana@example.com');
-    await stage.getByLabel('Password', { exact: true }).fill('nope');
-    await page.keyboard.press('Enter');
-    await expect(stage.getByRole('alert')).toContainText('do not match');
-    await expect(stage.getByLabel('Email')).toHaveValue('dana@example.com');
   });
 });
 
@@ -213,129 +121,6 @@ test.describe('Blocks', () => {
 });
 
 test.describe('Long lists', () => {
-  test('table screen: sorting takes every page, not only the one on screen', async ({ page }) => {
-    const stage = await open(page, 'table-screen');
-    await stage.getByRole('button', { name: 'Next page' }).click();
-    await stage.getByRole('button', { name: 'Spend' }).click();
-    await expect(stage.getByText('1–7 of 148')).toBeVisible();
-    const spend = async () =>
-      (await stage.locator('tbody td[data-number]').allTextContents()).map((text) =>
-        Number(text.replace(/\D/g, '')),
-      );
-    const low = await spend();
-    await stage.getByRole('button', { name: 'Spend' }).click();
-    const high = await spend();
-    expect(Math.max(...low)).toBeLessThan(5000);
-    expect(Math.min(...high)).toBeGreaterThan(48_200);
-  });
-  test('table screen: choose all takes the whole list, and a filter ends that', async ({
-    page,
-  }) => {
-    const stage = await open(page, 'table-screen');
-    await stage.getByRole('checkbox', { name: 'Choose all' }).click();
-    await stage.getByRole('button', { name: 'Choose all 148' }).click();
-    await expect(stage.getByText('148 chosen')).toBeVisible();
-    await stage.getByRole('searchbox').fill('steel');
-    await expect(stage.getByText('148 chosen')).toBeHidden();
-    await stage.getByRole('searchbox').fill('');
-    await expect(stage.getByText('7 chosen')).toBeVisible();
-    await stage.getByRole('button', { name: 'Choose all 148' }).click();
-    await stage.getByRole('button', { name: 'Ask for new prices' }).click();
-    await expect(stage.getByText('Asked 148 suppliers')).toBeVisible();
-  });
-  test('table: Shift and a press choose the rows between, by mouse and keyboard', async ({
-    page,
-  }) => {
-    const stage = await open(page, 'table-screen');
-    const pick = (name: string) => stage.getByRole('checkbox', { name: `Choose ${name}` });
-    await pick('Kestrel Supply').click();
-    await pick('Pike & Sons').click({ modifiers: ['Shift'] });
-    await expect(stage.getByText('6 chosen')).toBeVisible();
-    await stage.getByRole('button', { name: 'Choose none' }).click();
-    await pick('Harbor Tooling').press('Space');
-    await pick('Hallam Industrial').press('Shift+Space');
-    await expect(stage.getByText('3 chosen')).toBeVisible();
-  });
-  test('table screen: the drawer stands beside the list and goes to the next row', async ({
-    page,
-  }) => {
-    const stage = await open(page, 'table-screen');
-    await stage.getByRole('button', { name: 'Harbor Tooling', exact: true }).last().click();
-    const drawer = page.getByRole('dialog');
-    await expect(drawer).toHaveAccessibleName('Harbor Tooling');
-    await expect(drawer.getByText('1 of 148')).toBeVisible();
-    await drawer.getByRole('button', { name: 'Next' }).click();
-    await expect(drawer).toHaveAccessibleName('Kestrel Supply');
-    await expect(stage.locator('tr[aria-current]')).toContainText('Kestrel Supply');
-    await stage.getByRole('button', { name: 'Hallam Industrial', exact: true }).click();
-    await expect(drawer).toHaveAccessibleName('Hallam Industrial');
-    await page.keyboard.press('Escape');
-    await expect(drawer).toBeHidden();
-  });
-  for (const width of [800, 1000, 1440])
-    test(`table screen: at ${width} the page makes room for the drawer beside it`, async ({
-      page,
-    }) => {
-      await page.setViewportSize({ width, height: 900 });
-      await page.goto('/#table-screen/full');
-      await page.getByRole('button', { name: 'Kestrel Supply', exact: true }).click();
-      const drawer = page.getByRole('dialog');
-      await expect(drawer).toBeVisible();
-      const end = async (box: ReturnType<typeof page.locator>) => {
-        const found = await box.boundingBox();
-        return (found?.x ?? 0) + (found?.width ?? 0);
-      };
-      const start = (await drawer.boundingBox())?.x ?? 0;
-      expect(await end(page.locator('.part-table'))).toBeLessThan(start);
-      expect(await end(page.getByRole('toolbar'))).toBeLessThan(start);
-    });
-  test('table screen: all 148 stay chosen through pages and sorting, until one goes', async ({
-    page,
-  }) => {
-    const stage = await open(page, 'table-screen');
-    await stage.getByRole('checkbox', { name: 'Choose all' }).click();
-    await stage.getByRole('button', { name: 'Choose all 148' }).press('Enter');
-    await expect(stage.getByRole('button', { name: 'Choose none' })).toBeFocused();
-    await stage.getByRole('button', { name: 'Next page' }).click();
-    await expect(stage.getByText('148 chosen')).toBeVisible();
-    await expect(stage.getByRole('checkbox', { name: 'Choose all' })).toBeChecked();
-    await stage.getByRole('button', { name: 'Spend' }).click();
-    await expect(stage.getByText('148 chosen')).toBeVisible();
-    await stage.locator('tbody').getByRole('checkbox').first().click();
-    await expect(stage.getByText('6 chosen')).toBeVisible();
-  });
-  test('table: choosing a page keeps the choice on the others', async ({ page }) => {
-    const stage = await open(page, 'table-screen');
-    await stage.getByRole('button', { name: 'Next page' }).click();
-    await stage.getByRole('checkbox', { name: 'Choose all' }).click();
-    await stage.getByRole('button', { name: 'Page before' }).click();
-    await expect(stage.getByText('2 chosen')).toBeVisible();
-  });
-  test('table screen: the drawer goes on past the page, and a search closes it for good', async ({
-    page,
-  }) => {
-    const stage = await open(page, 'table-screen');
-    await stage.getByRole('button', { name: 'Quarry Steel', exact: true }).click();
-    const drawer = page.getByRole('dialog');
-    await drawer.getByRole('button', { name: 'Next' }).click();
-    await expect(drawer.getByText('8 of 148')).toBeVisible();
-    await expect(stage.getByText('8–14 of 148')).toBeVisible();
-    await stage.getByRole('searchbox').focus();
-    await page.keyboard.type('steel');
-    await expect(drawer).toBeHidden();
-    await expect(stage.getByRole('searchbox')).toHaveValue('steel');
-    await expect(stage.getByRole('searchbox')).toBeFocused();
-    await stage.getByRole('searchbox').fill('');
-    await page.waitForTimeout(300);
-    await expect(drawer).toBeHidden();
-  });
-  test('table: a near miss at a checkbox ticks it', async ({ page }) => {
-    const stage = await open(page, 'table-screen');
-    const cell = stage.locator('tbody .part-pick').nth(2);
-    await cell.click({ position: { x: 26, y: 5 } });
-    await expect(cell.getByRole('checkbox')).toBeChecked();
-    await expect(page.getByRole('dialog')).toBeHidden();
-  });
   test('drawer: the arrow at the end keeps the focus', async ({ page }) => {
     await open(page, 'drawer');
     await page.getByRole('button', { name: 'Order 4022' }).click();
@@ -344,13 +129,6 @@ test.describe('Long lists', () => {
     await expect(page.getByRole('dialog').getByText('3 of 3')).toBeVisible();
     await expect(next).toBeDisabled();
     await expect(next).toBeFocused();
-  });
-  test('table: the dots of a row hold its actions', async ({ page }) => {
-    const stage = await open(page, 'table-screen');
-    await stage.getByRole('button', { name: 'More for Kestrel Supply' }).focus();
-    await page.keyboard.press('Enter');
-    await page.getByRole('menuitem', { name: 'Ask for new prices' }).click();
-    await expect(stage.getByText('Asked Kestrel Supply')).toBeVisible();
   });
   test('filter bar: one filter takes several values', async ({ page }) => {
     const stage = await open(page, 'filter-bar');
@@ -711,42 +489,6 @@ test.describe('An app for customers', () => {
     await line.press('Enter');
     await expect(line).toHaveAttribute('aria-valuenow', '45');
   });
-  test('form screen: shows what is missing, keeps typed text, then sends', async ({ page }) => {
-    const stage = await open(page, 'form-screen');
-    await stage.getByRole('button', { name: 'Create order' }).click();
-    await expect(stage.getByRole('group', { name: 'Problems' })).toBeFocused();
-    await stage.getByRole('button', { name: 'Enter where it goes' }).click();
-    await page.keyboard.type('Dock 4');
-    await stage.getByRole('button', { name: 'Back' }).click();
-    const box = page.getByRole('alertdialog', { name: 'Leave this order?' });
-    await box.getByRole('button', { name: 'Cancel' }).click();
-    await expect(stage.getByLabel('Deliver to')).toHaveValue('Dock 4');
-    await stage.getByRole('combobox', { name: 'Supplier' }).click();
-    await page.getByRole('option', { name: 'Kestrel Supply' }).click();
-    await stage.getByLabel('Item of line 1').press('Enter');
-    await expect(stage.getByLabel('Item of line 2')).toBeFocused();
-    await stage.getByRole('button', { name: 'Create order' }).click();
-    await expect(stage.getByText('The order for Kestrel Supply is made.')).toBeVisible();
-  });
-  test('people screen: invites, sends again, and changes a role', async ({ page }) => {
-    const stage = await open(page, 'people-screen');
-    await stage.getByRole('button', { name: 'Send again to kim@example.com' }).click();
-    await expect(stage.getByText('Sent again')).toBeVisible();
-    await stage.getByRole('button', { name: 'Cancel for kim@example.com' }).click();
-    await expect(stage.getByText('Waiting for an answer')).toBeHidden();
-    await stage.getByRole('button', { name: 'Lee Park: Can look' }).click();
-    await page.getByRole('menuitem', { name: 'Can approve' }).click();
-    await expect(stage.getByRole('button', { name: 'Lee Park: Can approve' })).toBeVisible();
-    await stage.getByRole('textbox').first().fill('ana@example.com,');
-    await stage.getByRole('button', { name: /^Invite/ }).click();
-    await expect(stage.getByText('Asked just now')).toBeVisible();
-  });
-  test('billing screen: a bill can be downloaded', async ({ page }) => {
-    const stage = await open(page, 'billing-screen');
-    await expect(stage.getByText('1,840 of 2,000 runs')).toBeVisible();
-    await stage.getByRole('button', { name: 'Download the bill of Dec 1, 2026' }).click();
-    await expect(stage.getByText('The bill is in your downloads.')).toBeVisible();
-  });
   test('reset password: it never says who has an account, and waits to send again', async ({
     page,
   }) => {
@@ -769,11 +511,6 @@ test.describe('An app for customers', () => {
     await second.getByLabel('New password').fill('a long one that fits');
     await page.keyboard.press('Enter');
     await expect(second.getByRole('heading', { name: 'Your password is new' })).toBeVisible();
-  });
-  test('bulk bar: Choose none leaves the focus in the table', async ({ page }) => {
-    const stage = await open(page, 'table-screen');
-    await stage.getByRole('button', { name: 'Choose none' }).press('Enter');
-    await expect(stage.getByRole('region', { name: 'Suppliers' })).toBeFocused();
   });
   test('sort list: two quick moves both count', async ({ page }) => {
     const stage = await open(page, 'sort-list');
@@ -803,26 +540,6 @@ test.describe('An app for customers', () => {
     await stage.getByRole('button', { name: 'Undo' }).click();
     await stage.getByLabel('Item of line 2').fill('Coolant');
     await expect(stage.getByLabel('Item of line 3')).toHaveValue('');
-  });
-  test('form screen: Cancel asks for any change, and a sent form forgets the old one', async ({
-    page,
-  }) => {
-    const stage = await open(page, 'form-screen');
-    await stage.getByLabel('Price of line 1').fill('99');
-    await stage.getByRole('button', { name: 'Cancel' }).click();
-    const box = page.getByRole('alertdialog');
-    await box.getByRole('button', { name: 'Cancel' }).click();
-    await stage.getByRole('button', { name: 'Add line' }).click();
-    await stage.getByRole('button', { name: 'Remove line 1' }).click();
-    await expect(stage.getByRole('button', { name: 'Undo' })).toBeVisible();
-    await stage.getByRole('combobox', { name: 'Supplier' }).click();
-    await page.getByRole('option', { name: 'Kestrel Supply' }).click();
-    await stage.getByLabel('Deliver to').fill('Dock 4');
-    await stage.getByRole('button', { name: 'Create order' }).click();
-    await expect(stage.locator('section[inert]')).toHaveCount(3);
-    await expect(stage.getByText('The order for Kestrel Supply is made.')).toBeVisible();
-    await expect(stage.locator('section[inert]')).toHaveCount(0);
-    await expect(stage.getByRole('button', { name: 'Undo' })).toBeHidden();
   });
   test('document view: the same value goes back to its page', async ({ page }) => {
     const stage = await open(page, 'document-view');

@@ -5,24 +5,23 @@ find:
   - side panel with details
   - slide-over
   - bottom sheet on a phone
-  - preview a row without losing the list
+  - look something up and go on
   - next and previous record
-  - open one beside the list
 ---
 
 ## Use it for
 
-People look at one row and go on with the list.
+People look something up, or change one small thing, and go on with the page.
 
 ## Don't use it for
 
-It needs more room or its own address. Use a page.
+A record of a list, or what needs more room or its own address. Use a page.
 
-Instead: dialog, record-screen
+Instead: dialog
 
 ## Rules
 
 - It slides in from its own side, and leaves the same way.
 - A swipe closes it on a phone.
-- Beside a list, set `beside`: the list still works, and the arrow buttons go to the next record. The page needs `AppFrame`, which makes room.
+- With `beside` the page still works. It needs `AppFrame`, which makes room. Never for a record next to its list and a side menu.
 - A sheet stays above the phone keyboard.

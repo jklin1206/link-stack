@@ -13,9 +13,9 @@ An agent helps with what is on the page.
 
 ## Don't use it for
 
-The talk is the whole page. Use the chat screen.
+The talk is the whole page. Use the conversation.
 
-Instead: chat-screen, record-screen, message
+Instead: message
 
 ## Rules
 

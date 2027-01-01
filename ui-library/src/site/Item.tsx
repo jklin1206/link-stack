@@ -73,7 +73,6 @@ export function Item({ part }: { part: Part }) {
             </button>
           ))}
         </div>
-        {part.level === 'Screens' && <a href={`#${part.id}/full`}>Open full size</a>}
       </div>
       {view === 'Preview' &&
         examples.map(({ key, name, Example }) => (

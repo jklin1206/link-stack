@@ -16,9 +16,9 @@ Tell people what changed, and hear back, without leaving the page.
 
 ## Don't use it for
 
-The news is a page of its own. Use the changelog screen.
+The news is a page of its own. Build that page.
 
-Instead: changelog-screen, notifications
+Instead: notifications
 
 ## Rules
 

@@ -1,7 +1,0 @@
-.part-box.part-auth .part-invite-faces {
-  display: flex;
-  gap: 12px;
-  justify-content: center;
-  align-items: center;
-  color: var(--part-mute);
-}

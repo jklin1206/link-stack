@@ -19,7 +19,7 @@ People write an order, a quote or an invoice.
 
 The lines only show. Use the table.
 
-Instead: table, agent-table, form-screen
+Instead: table, agent-table
 
 ## Rules
 

@@ -17,7 +17,7 @@ People choose a service from a short list.
 
 There are many things to compare. Use a table.
 
-Instead: choice-cards, plan-cards, booking-screen
+Instead: choice-cards, plan-cards
 
 ## Rules
 

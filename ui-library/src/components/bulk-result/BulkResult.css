@@ -1,5 +1,6 @@
 .part-panel.part-bulk-result {
   & .part-top {
+    --part-icon-line: 2;
     justify-content: start;
     padding: 12px 12px 12px var(--part-pad);
   }

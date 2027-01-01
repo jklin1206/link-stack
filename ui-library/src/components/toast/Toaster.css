@@ -119,6 +119,18 @@
   .part-toasts {
     transition: none;
   }
+  .part-box.part-toast:is([data-starting-style], [data-ending-style]) {
+    transform: translate(
+      var(--toast-swipe-movement-x, 0px),
+      calc(var(--toast-swipe-movement-y, 0px) + var(--part-rest-y))
+    ) !important;
+  }
+  .part-box.part-toast[data-expanded]:is([data-starting-style], [data-ending-style]) {
+    transform: translate(
+      var(--toast-swipe-movement-x, 0px),
+      calc(var(--toast-swipe-movement-y, 0px) + var(--part-spread-y))
+    ) !important;
+  }
   .part-box.part-toast i {
     animation-duration: 2.4s !important;
   }

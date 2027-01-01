@@ -1,19 +1,7 @@
 'use client';
-import {
-  createContext,
-  useEffect,
-  useLayoutEffect,
-  useRef,
-  type MouseEvent,
-  type RefObject,
-} from 'react';
+import { useEffect, useLayoutEffect, useRef, type MouseEvent, type RefObject } from 'react';
 import './keyboard';
 import './frame.css';
-
-/* What the app frame and the public frame share. */
-
-/** True inside the `main` of a frame, so a screen there does not bring a second one. */
-export const InFrame = createContext(false);
 
 /** The place last pressed. It stays outside React, because the next screen brings its own frame. */
 let pressed: { id: string; at: number } | undefined;

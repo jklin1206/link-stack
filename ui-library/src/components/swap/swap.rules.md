@@ -11,7 +11,7 @@ find:
 
 ## Use it for
 
-A part of the screen shows another record or view, such as the detail beside a list.
+A part of the screen shows another record or view.
 
 ## Don't use it for
 

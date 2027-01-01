@@ -1,14 +1,14 @@
 import { skipsMotion } from './keyboard';
 
-/* Timings adapted from Batuhan Karasakal's Skills (MIT). See credits.md. */
+/* Timings adapted from the Skills of Batuhan Karasakal and Jakub Krehel (MIT). See credits.md. */
 export { skipsMotion };
 /** For things that change place. The same curve is `--part-glide` in `base.css`. */
 export const glideEase = 'cubic-bezier(0.65, 0, 0.25, 1)';
 export const glideMs = 280;
 /** The named durations. The CSS of the parts keeps to the same numbers. Leaving is faster than entering. */
 export const durations = {
-  press: 100,
-  release: 220,
+  press: 150,
+  release: 150,
   enter: 200,
   leave: 140,
   move: glideMs,

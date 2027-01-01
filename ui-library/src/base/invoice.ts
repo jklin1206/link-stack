@@ -1,6 +1,4 @@
-import { dateOf, type Day } from './dates';
-import type { Tone } from './Controls';
-import { format } from '../components/format/format';
+import type { Day } from './dates';
 
 export type TaxRate = { id: string; name: string; /** 0.2 is 20%. */ rate: number };
 export type InvoiceLine = {
@@ -87,19 +85,4 @@ export function totalsOf({
     credited,
     owed: Math.max(0, total - cents(paid) - cents(credited)) / 100,
   };
-}
-
-export const daysBetween = (from: Day, to: Day) =>
-  Math.round((dateOf(to).getTime() - dateOf(from).getTime()) / 86_400_000);
-
-/** The state of a sent invoice on a day, in words and a tone. */
-export function stateOf(invoice: InvoiceData, today: Day): { text: string; tone: Tone } {
-  const { owed, paid, total } = totalsOf(invoice);
-  if (owed === 0 && total > 0) return { text: 'Paid', tone: 'ok' };
-  const late = daysBetween(invoice.due, today);
-  if (late > 0)
-    return { text: format.plural(late, { one: '# day late', other: '# days late' }), tone: 'bad' };
-  if (paid > 0) return { text: 'Partly paid', tone: 'you' };
-  if (late === 0) return { text: 'Due today', tone: 'you' };
-  return { text: 'Open', tone: 'busy' };
 }

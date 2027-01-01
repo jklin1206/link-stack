@@ -15,9 +15,9 @@ A bank transfer or cash arrives for an invoice.
 
 ## Don't use it for
 
-The customer pays by card now. Use the pay screen.
+The customer pays by card now. Use the card field.
 
-Instead: pay-screen
+Instead: card-field
 
 ## Rules
 

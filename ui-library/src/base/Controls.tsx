@@ -1,5 +1,5 @@
 'use client';
-import { Fragment, useId, type ComponentPropsWithRef, type ReactNode } from 'react';
+import { Fragment, useId, useState, type ComponentPropsWithRef, type ReactNode } from 'react';
 import './base.css';
 import { icons, type IconName } from './icons';
 import { isRepeatPress } from './keyboard';
@@ -12,6 +12,23 @@ export function Icon({ name }: { name: IconName }) {
   return (
     <svg className="part-icon" viewBox="0 0 16 16" aria-hidden="true">
       <path d={icons[name]} pathLength={1} />
+    </svg>
+  );
+}
+
+export function SwapIcon({ name }: { name: IconName }) {
+  const [seen, setSeen] = useState([name]);
+  if (!seen.includes(name)) setSeen([...seen, name]);
+  return (
+    <svg
+      className="part-icon part-swap-icon"
+      viewBox="0 0 16 16"
+      aria-hidden="true"
+      data-swaps={seen.length > 1 ? '' : undefined}
+    >
+      {seen.map((each) => (
+        <path key={each} d={icons[each]} pathLength={1} data-on={each === name ? '' : undefined} />
+      ))}
     </svg>
   );
 }

@@ -245,12 +245,6 @@ test.describe('On a phone', () => {
     expect(await reaches(more, 21)).toBe(true);
     expect(await reaches(more, 0, 21)).toBe(true);
   });
-  test('help article: the way back is 44 high under a finger', async ({ page }) => {
-    const stage = await open(page, 'help-article');
-    const back = stage.locator('.part-article > nav button').first();
-    expect(await reaches(back, -21)).toBe(true);
-    expect(await reaches(back, 21)).toBe(true);
-  });
   test('links in a table, a figure and a list are 44 high under a finger', async ({ page }) => {
     await state(page, 'touch-links');
     for (const link of await page.getByRole('link').all()) {

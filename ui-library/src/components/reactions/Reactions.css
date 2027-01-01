@@ -37,7 +37,7 @@
     box-shadow: inset 0 0 0 1px var(--part-bad-ink);
   }
   & button:active {
-    transform: scale(0.95);
+    transform: scale(var(--part-press-scale));
     transition-duration: var(--part-press);
   }
   @media (hover: hover) {

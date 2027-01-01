@@ -13,6 +13,7 @@
   cursor: pointer;
 }
 .part-box.part-ws {
+  --part-icon-line: 2;
   min-height: 48px;
   margin-bottom: 12px;
   padding: 6px 8px;

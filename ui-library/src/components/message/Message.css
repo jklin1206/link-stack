@@ -87,10 +87,10 @@
 .part-message .part-choice {
   flex: none;
   cursor: pointer;
-  transition: transform var(--part-fast) var(--part-ease);
+  transition: transform var(--part-press) var(--part-ease);
 }
 .part-message .part-choice:active {
-  transform: scale(0.97);
+  transform: scale(var(--part-press-scale));
 }
 .part-message .part-tools .part-button {
   flex: none;
@@ -225,6 +225,7 @@
   transition: width 0.2s linear;
 }
 .part-message .part-model {
+  --part-icon-line: 2;
   display: inline-flex;
   gap: 6px;
   align-items: center;

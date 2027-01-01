@@ -7,7 +7,7 @@ The library's parts hold these states already, and `patterns/waiting.rules.md` t
 | Moment | What the control does |
 | --- | --- |
 | Hover | A faint layer fades in, only inside `@media (hover: hover)` |
-| Press | Scale 0.97 and a darker layer. 0.98 for a wide control, 0.92 for a small round one. Joined buttons get the layer only |
+| Press | Scale 0.96 in 150 ms and a darker layer, the same on every button. A row or a card shrinks less, 0.98. Joined buttons get the layer only |
 | Keyboard focus | A 2 px ring with a 2 px gap, there from the first frame |
 | Working | The label keeps its place and width, with a spinner over or beside it |
 | Done | A check or a word ("Copied") in the same space for about a second |

@@ -1,6 +1,6 @@
 'use client';
 import { useId } from 'react';
-import { Icon } from '../../base/Controls';
+import { SwapIcon } from '../../base/Controls';
 import { format } from '../format/format';
 import '../../base/keyboard';
 import '../../base/base.css';
@@ -44,7 +44,7 @@ export function VoteButton(props: VoteButtonProps) {
         if (reason === undefined) vote.toggle();
       }}
     >
-      <Icon name={vote.shown && layout !== 'stack' ? 'check' : 'chevronUp'} />
+      <SwapIcon name={vote.shown && layout !== 'stack' ? 'check' : 'chevronUp'} />
       {layout === 'wide' && (
         <span className="part-vote-word" data-keep="Upvote">
           {vote.shown ? 'Voted' : 'Upvote'}

@@ -54,7 +54,7 @@ export const partsWith = (part: Part) =>
 export const textOf = (part: Part) => agentText(files, part, LIBRARY_COMMAND);
 export const agentStart = `Before you build any interface, look for a finished part:
 ${LIBRARY_COMMAND} find "<what the user must do>"
-It lists whole screens first. Read a part with "show <id>", copy it with "add <id> --to src/ui", and run "check src" at the end.
+It lists whole flows first. Read a part with "show <id>", copy it with "add <id> --to src/ui", and run "check src" at the end.
 Every part: ${LIBRARY_COMMAND} list
 
 ${lookText(files)}`;

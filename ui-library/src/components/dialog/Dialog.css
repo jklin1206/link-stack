@@ -16,8 +16,8 @@
   box-shadow: var(--part-shadow);
   transform: translate(-50%, -50%);
   transition:
-    opacity 0.16s,
-    transform var(--part-move) cubic-bezier(0.32, 0.72, 0, 1);
+    opacity var(--part-open-large) var(--part-settle),
+    transform var(--part-open-large) var(--part-settle);
 
   &[data-wide] {
     width: min(680px, calc(100vw - 32px));
@@ -28,15 +28,15 @@
         calc(-50% + var(--part-drift-x, 0px)),
         calc(-50% + var(--part-drift-y, 0px))
       )
-      scale(0.95);
+      scale(0.98);
   }
   &[data-ending-style] {
     transform: translate(
         calc(-50% + var(--part-drift-x, 0px) / 2),
         calc(-50% + var(--part-drift-y, 0px) / 2)
       )
-      scale(0.98);
-    transition-duration: 0.12s;
+      scale(0.99);
+    transition-duration: var(--part-close);
   }
   /* The head and the buttons stay. What is between them scrolls. */
   & > form:not(.part-body) {
@@ -134,9 +134,14 @@
         calc(-50% + var(--part-drift-x, 0px)),
         calc(-50% + var(--part-drift-y, 0px))
       )
-      scale(0.95);
+      scale(0.98);
   }
   .part-veil {
     opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .part-box.part-dialog:is([data-starting-style], [data-ending-style]) {
+    transform: translate(-50%, -50%);
   }
 }

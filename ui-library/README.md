@@ -1,6 +1,6 @@
 # UI library
 
-Original React screens, flows, blocks and controls, each with the rules for when to use it. The name is in `library.json`, and only there.
+Original React flows, blocks and controls, each with the rules for when to use it. The name is in `library.json`, and only there.
 
 ## For an agent that builds a screen
 
@@ -8,7 +8,7 @@ Original React screens, flows, blocks and controls, each with the rules for when
 node ~/.link-stack/ui-library/bin/ui.mjs find "approve many invoices"
 ```
 
-It finds the largest part that fits a need, a whole screen first. It shows its rules, props and an example, and copies its code into an app. `check <src>` finds restyled parts, colors and sizes outside the scales, and homemade copies of parts. Run it without arguments to see every command. Do not edit the copies: change the part here, and run `add` again. They need React 19, and `add` names the one package that most parts use.
+It finds the largest part that fits a need, a whole flow first. It shows its rules, props and an example, and copies its code into an app. `check <src>` finds restyled parts, colors and sizes outside the scales, and homemade copies of parts. Run it without arguments to see every command. Do not edit the copies: change the part here, and run `add` again. They need React 19, and `add` names the one package that most parts use.
 
 ## The site
 

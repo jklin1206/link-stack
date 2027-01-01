@@ -26,7 +26,7 @@ People compare rows, sort them or choose some.
 
 Each row needs one decision. Use the queue.
 
-Instead: queue, table-screen, description-list, view-options
+Instead: queue, description-list, view-options
 
 ## Rules
 

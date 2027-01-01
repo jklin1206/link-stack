@@ -14,7 +14,7 @@ import { Menu } from '../src/components/menu/Menu';
 import { Message } from '../src/components/message/Message';
 import { Pagination } from '../src/components/pagination/Pagination';
 import { PickButton, PickMenu } from '../src/base/PickMenu';
-import { QueueScreen } from '../src/components/queue-screen/QueueScreen';
+import { Queue } from '../src/components/queue/Queue';
 import { RadioGroup } from '../src/components/radio-group/RadioGroup';
 import { SaveBar } from '../src/components/save-bar/SaveBar';
 import { Stat } from '../src/components/stat/Stat';
@@ -168,33 +168,23 @@ function FirstItem() {
     <>
       <Button onClick={() => setItems(['one'])}>Load</Button>
       <output>{opened}</output>
-      <div style={{ height: 600 }}>
-        <QueueScreen
-          menu={menu}
-          title="Seedlings"
-          tabs={[
-            {
-              id: 'mine',
-              label: 'Mine',
-              groups: [
-                {
-                  name: 'Your move',
-                  items: items.map((id) => ({
-                    id,
-                    name: id,
-                    status: 'Ready',
-                    tone: 'you' as const,
-                    value: '1',
-                    action: { label: 'Send' },
-                  })),
-                },
-              ],
-            },
-          ]}
-          onOpen={() => {}}
-          onAction={(id) => setOpened(`sent ${id}`)}
-        />
-      </div>
+      <Queue
+        label="Seedlings"
+        groups={[
+          {
+            name: 'Your move',
+            items: items.map((id) => ({
+              id,
+              name: id,
+              status: 'Ready',
+              tone: 'you' as const,
+              value: '1',
+              action: { label: 'Send' },
+            })),
+          },
+        ]}
+        onAction={(id) => setOpened(`sent ${id}`)}
+      />
     </>
   );
 }

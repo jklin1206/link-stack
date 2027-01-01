@@ -15,7 +15,7 @@ Several jobs run or ran, and people pick one.
 
 There is only one. Use the run.
 
-Instead: run, jobs-screen, agent-status
+Instead: run, agent-status
 
 ## Rules
 

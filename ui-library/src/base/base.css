@@ -9,6 +9,7 @@
   --part-soft: #f0f0f3;
   /* A line is a share of black or white, so it shows on any ground. */
   --part-line: #1b203315;
+  --part-picture-line: #0000001a;
   --part-edge: #8a8a94;
   --part-rim: #d2d2da;
   --part-fill: #f5f5f7;
@@ -50,6 +51,7 @@
   --part-mute: #a5a6b0;
   --part-soft: #303137;
   --part-line: #ffffff17;
+  --part-picture-line: #ffffff1a;
   --part-edge: #80818c;
   --part-rim: #4c4d56;
   --part-fill: #28292e;
@@ -133,9 +135,13 @@
   --part-pad: 20px;
   --part-ease: cubic-bezier(0.23, 1, 0.32, 1);
   --part-fast: 0.14s;
-  /* A press goes down at once and comes back slowly. */
-  --part-press: 0.1s;
-  --part-release: 0.22s;
+  --part-press: 0.15s;
+  --part-release: 0.15s;
+  --part-press-scale: 0.96;
+  --part-open: 0.25s;
+  --part-open-large: 0.35s;
+  --part-close: 0.15s;
+  --part-settle: cubic-bezier(0.2, 0, 0, 1);
   /* Things that change place. */
   --part-move: 0.28s;
   --part-glide: cubic-bezier(0.65, 0, 0.25, 1);
@@ -273,12 +279,40 @@
   height: 16px;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.6;
+  stroke-width: var(--part-icon-line, 1.5);
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
+.part-swap-icon {
+  overflow: visible;
+
+  & > path {
+    opacity: 0;
+    transform: scale(0.25);
+    transform-origin: 8px 8px;
+    filter: blur(4px);
+    transition:
+      opacity 0.3s var(--part-settle),
+      transform 0.3s var(--part-settle),
+      filter 0.3s var(--part-settle);
+  }
+  & > path[data-on] {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+@starting-style {
+  .part-swap-icon[data-swaps] > path[data-on] {
+    opacity: 0;
+    transform: scale(0.25);
+    filter: blur(4px);
+  }
+}
+
 button.part-button {
+  --part-icon-line: 2;
   position: relative;
   box-sizing: border-box;
   min-width: 0;
@@ -299,7 +333,7 @@ button.part-button {
   cursor: pointer;
   touch-action: manipulation;
   transition:
-    transform var(--part-fast) var(--part-ease),
+    transform var(--part-press) var(--part-ease),
     filter var(--part-fast);
 }
 /* The longest words hold the width, unseen, while the real ones are worked out. */
@@ -335,7 +369,7 @@ button.part-button:has(> .part-icon:first-child:not(:last-child)) {
   padding-left: 12px;
 }
 button.part-button:active:not(:disabled, [aria-disabled='true']) {
-  transform: scale(0.97);
+  transform: scale(var(--part-press-scale));
 }
 button.part-button:is(:disabled, [aria-disabled='true']:not([aria-busy='true'])) {
   opacity: 0.35;
@@ -489,6 +523,9 @@ button.part-button:focus-visible {
 .part-field[data-invalid] .part-input {
   box-shadow: inset 0 0 0 1.5px var(--part-bad-ink);
 }
+.part-field[data-invalid] .part-input:is(:focus-visible, :focus-within, [data-popup-open]) {
+  box-shadow: inset 0 0 0 2px var(--part-bad-ink);
+}
 .part-field .part-input[data-read-only] {
   background: var(--part-soft);
   box-shadow: none;
@@ -516,12 +553,22 @@ button.part-button:focus-visible {
   box-shadow: var(--part-shadow);
   transform-origin: var(--transform-origin);
   transition:
-    opacity var(--part-fast),
-    transform var(--part-fast) var(--part-ease);
+    opacity var(--part-open) var(--part-ease),
+    transform var(--part-open) var(--part-ease);
 }
-.part-box.part-popup:is([data-starting-style], [data-ending-style]) {
+.part-box.part-popup[data-starting-style] {
   opacity: 0;
   transform: scale(0.96);
+}
+.part-box.part-popup[data-ending-style] {
+  opacity: 0;
+  transform: scale(0.99);
+  transition-duration: var(--part-close);
+}
+.part-box.part-popup[data-often][data-starting-style] {
+  opacity: 1;
+  transform: none;
+  transition: none;
 }
 .part-box.part-popup[data-instant] {
   transition: none;
@@ -716,5 +763,20 @@ button.part-button:focus-visible {
   button.part-button[aria-busy='true']::after,
   .part-panel .part-mark::after {
     animation-duration: 2.4s, 0s !important;
+  }
+  :root:not([data-part-keyboard])
+    :is(
+      .part-box:is(.part-popup, .part-dialog, .part-drawer, .part-tooltip, .part-toast),
+      .part-veil
+    ) {
+    transition: opacity var(--part-close) !important;
+  }
+  .part-box:is(.part-popup, .part-tooltip):is([data-starting-style], [data-ending-style]) {
+    transform: none;
+  }
+  :root:not([data-part-keyboard]) .part-box .part-swap-icon > path {
+    transition: opacity var(--part-close) !important;
+    transform: none;
+    filter: none;
   }
 }

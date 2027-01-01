@@ -27,6 +27,16 @@ Stop at the first question that fails. "The motion is already right" is a valid 
 - **Streamed text** goes on the end and leaves earlier text alone. Render Markdown once per finished block.
 - **Never roll a table of live prices.** Tint the changed cell for a second.
 
+## Replay it slowly
+
+Speed hides flaws. Start the change, then run this at once in the page:
+
+```js
+document.getAnimations().forEach((each) => (each.playbackRate = 0.1));
+```
+
+Look for text that appears while its box still moves, a cut edge, a gap that closes late, a jump of 1 or 2 px at the end, and a menu that grows from its middle and not from its button. Fix it, then look again at full speed.
+
 ## One pass over an app
 
 List each moment where something appears, leaves, moves or changes, with file and line, and how often one person sees it in a day. Put each through the questions. Report at most 7 changes, best effect for least work first, then up to 5 places you rejected and why.

@@ -14,9 +14,9 @@ An agent checked many items, and most are fine.
 
 ## Don't use it for
 
-Each one needs a look. Use the review screen.
+Each one needs a look. Use the approval.
 
-Instead: review-screen, queue-screen
+Instead: approval, queue
 
 ## Rules
 

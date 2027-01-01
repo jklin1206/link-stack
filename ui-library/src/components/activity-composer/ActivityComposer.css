@@ -20,6 +20,7 @@
     min-width: 0;
   }
   & .part-composer-kinds button {
+    --part-icon-line: 2;
     display: inline-flex;
     flex: none;
     gap: 6px;

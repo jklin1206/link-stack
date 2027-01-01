@@ -213,6 +213,7 @@
     --tone: var(--part-chart-6);
   }
   & .part-event strong {
+    --part-icon-line: 2;
     display: flex;
     gap: 4px;
     align-items: center;

@@ -65,6 +65,7 @@
     font-variant-numeric: tabular-nums;
   }
   & [aria-current] {
+    --part-icon-line: 2;
     background: color-mix(in srgb, var(--part-ink) 7%, transparent);
     font-weight: 600;
   }

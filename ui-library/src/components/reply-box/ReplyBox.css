@@ -50,6 +50,7 @@
     background: color-mix(in srgb, var(--part-you-ink) 10%, transparent);
   }
   & .part-reply-modes button {
+    --part-icon-line: 2;
     display: inline-flex;
     gap: 6px;
     align-items: center;
@@ -211,6 +212,7 @@
     min-width: 0;
   }
   & .part-reply-ai {
+    --part-icon-line: 2;
     display: inline-flex;
     gap: 6px;
     align-items: center;
@@ -285,6 +287,7 @@
       display: none;
     }
     & .part-reply-ai {
+      --part-icon-line: 1.5;
       min-width: 32px;
       justify-content: center;
     }

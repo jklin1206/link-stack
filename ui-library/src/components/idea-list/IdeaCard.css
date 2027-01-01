@@ -85,6 +85,7 @@
     height: 14px;
   }
   & .part-idea-answered {
+    --part-icon-line: 2;
     color: var(--part-ok-ink);
     font-weight: 500;
   }

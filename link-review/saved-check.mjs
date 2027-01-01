@@ -8,7 +8,7 @@ import { fingerprint, ReviewError } from "./second-check.mjs";
 
 const PLACES = [".agents/skills", ".claude/skills"];
 const SCREENS = [{ name: "wide", width: 1280 }, { name: "narrow", width: 390 }];
-const MAX_STEPS = 64;
+const MAX_STEPS = 72;
 // Codex stops waiting for a tool after a minute.
 const TIME_LIMIT = 50_000;
 const STEP_TIME = 4_000;
@@ -29,7 +29,13 @@ Say how to start the app, what the check covers and what it leaves out. Then add
   {"fill":"Search supplier","value":"Acme"},
   {"see":"1 order"},
   {"click":"Clear"},
-  {"input":"Search supplier","value":""}
+  {"input":"Search supplier","value":""},
+  {"click":"PO-1042"},
+  {"see":"Ships on Friday"},
+  {"reload":true},
+  {"see":"Ships on Friday"},
+  {"back":true},
+  {"see":"Purchase orders"}
 ]}
 \`\`\`
 
@@ -39,10 +45,10 @@ path is the part of the address after the port. Steps run in order, 2 to ${MAX_S
 - {"fill":"field","value":"text"} types into a field, found by its label or placeholder. {"input":"field","value":"text"} checks what the field holds.
 - {"select":"field","value":"option"} picks an option.
 - {"keyboard":"name","value":"Enter"} moves to a control with Tab and presses the key.
-- {"reload":true} loads the page again, to check that something is still there.
+- {"reload":true} loads the page again, to check that something is still there. {"back":true} presses Back in the browser.
 - Add "width":1280 or "width":390 to a step that only one screen size has.
 A page or panel that scrolls sideways fails the check, except tables and code. For an area that must scroll sideways, such as a board, add "sideways":"<CSS selector>" next to path.
-Start with see. End with see, input or hidden, after at least one action. Cover the main things a user does, and check the result of each action, not only that a page opened. Every run starts with an empty browser and the check runs four times, so it must not depend on an earlier run: undo what it adds. Use no secrets and no real transactions.`;
+Start with see. End with see, input or hidden, after at least one action. Open a record or page once as the example ends: click it, see a text that only it has, reload, see the same text, go back, see the screen it came from. When that fails, the opened screen needs its own address; fix the app. Cover the main things a user does, and check the result of each action, not only that a page opened. Every run starts with an empty browser and the check runs four times, so it must not depend on an earlier run: undo what it adds. Use no secrets and no real transactions.`;
 
 const problem = (message) => new ReviewError(`${message}\n\n${FORMAT}`);
 
@@ -50,7 +56,7 @@ function readStep(raw, index) {
   const { width, value, ...rest } = raw ?? {};
   const [[action, name] = [], ...extra] = Object.entries(rest);
   const bad = (why) => problem(`Step ${index + 1} ${why}.`);
-  if (action === "reload" && name === true && value === undefined && extra.length === 0 && width === undefined) return { action, name: "the page" };
+  if (["reload", "back"].includes(action) && name === true && value === undefined && extra.length === 0 && width === undefined) return { action, name: action === "back" ? "in the browser" : "the page" };
   if (extra.length > 0 || typeof name !== "string" || !name.trim()) throw bad("needs exactly one action with a text");
   if (width !== undefined && !SCREENS.some((screen) => screen.width === width)) throw bad("has a width that is not 1280 or 390");
   if (["see", "hidden", "click"].includes(action)) {
@@ -60,6 +66,16 @@ function readStep(raw, index) {
     if (action === "keyboard" && !KEYS.test(value)) throw bad(`has a key that is not allowed: ${value}`);
   } else throw bad(`has an unknown action: ${action}`);
   return { action, name, value, width };
+}
+
+function keepsPlace(steps) {
+  const isSee = (step) => step?.action === "see";
+  return steps.some((step, reload) => {
+    const [opened, kept, back, before] = [steps[reload - 1], steps[reload + 1], steps[reload + 2], steps[reload + 3]];
+    if (step.action !== "reload" || !isSee(opened) || !isSee(kept) || back?.action !== "back" || !isSee(before)) return false;
+    const last = steps.slice(0, reload).findLast(({ action }) => !["see", "hidden", "input"].includes(action));
+    return ["click", "keyboard"].includes(last?.action) && opened.name === kept.name && before.name !== kept.name;
+  });
 }
 
 export function readBlock(content) {
@@ -82,6 +98,9 @@ export function readBlock(content) {
     const acts = own.some(({ action }) => ["click", "fill", "select", "keyboard"].includes(action));
     if (own[0]?.action !== "see" || !acts || !["see", "input", "hidden"].includes(own.at(-1).action)) {
       throw problem(`At ${width} px the steps must start with see, do something, and end with see, input or hidden.`);
+    }
+    if (!keepsPlace(own)) {
+      throw problem(`At ${width} px the steps never prove that reload and Back keep the place. Add these in a row: click something that opens, see a text that only it has, reload, see the same text, back, see a text of the screen it came from. Only when the app has no second screen, list the saved check as not_tested and say so.`);
     }
   }
   if (plan.sideways !== undefined && typeof plan.sideways !== "string") throw problem("sideways must be a CSS selector.");
@@ -183,6 +202,11 @@ async function act(page, step, engine) {
   const { action, name, value } = step;
   const until = Date.now() + STEP_TIME;
   if (action === "reload") return void (await page.reload({ waitUntil: "load", timeout: 15_000 }));
+  if (action === "back") {
+    await page.goBack({ waitUntil: "load", timeout: 15_000 });
+    if (!isLocal(new URL(page.url()))) throw new Error("left the app, because what opened has no address of its own");
+    return;
+  }
   if (action === "hidden") {
     const text = page.getByText(name, { exact: true }).filter({ visible: true });
     while ((await text.count()) > 0) {
@@ -191,8 +215,16 @@ async function act(page, step, engine) {
     }
     return;
   }
-  const target = await find(page, step, until);
-  if (await target.evaluate(outside)) throw new Error("is cut off at the side of the screen");
+  let target;
+  let isOutside;
+  do {
+    target = await find(page, step, until);
+    // It has no answer when the match goes away before it is measured.
+    isOutside = await target.evaluate(outside, undefined, { timeout: 500 }).catch(() => undefined);
+    if (isOutside === false) break;
+    await page.waitForTimeout(50);
+  } while (Date.now() < until);
+  if (isOutside !== false) throw new Error(isOutside ? "is cut off at the side of the screen" : "not found on the screen");
   if (action === "click") await target.click();
   if (action === "fill") await target.fill(value);
   if (action === "fill") await target.blur();

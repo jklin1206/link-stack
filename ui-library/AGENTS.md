@@ -13,7 +13,7 @@ A rule lives in the strictest place that can hold it, and in one place only:
 | `src/components/<id>/<id>.rules.md`      | One part: what it is, when to use it, when not, its rules, and `find`: what people would call it |
 | `src/components/<id>/<id>.example.tsx`   | A working example. The site renders it, and `show` prints it                                     |
 | `src/components/<id>/<Name>.tsx`, `.css` | The part. Its exported types are its documented props                                            |
-| `src/components/order.json`              | Its level (Screens, Flows, Blocks, Controls) and group. `find` puts screens first                |
+| `src/components/order.json`              | Its level (Flows, Blocks, Controls) and group. `find` puts flows first                           |
 | `src/components/making-a-part.rules.md`  | What every part does by itself                                                                   |
 | `src/base/`                              | What several parts share. `base.css` holds the variables                                         |
 

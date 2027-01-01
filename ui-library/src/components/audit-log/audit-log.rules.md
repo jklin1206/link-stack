@@ -17,7 +17,7 @@ An admin checks what happened.
 
 People follow work on one record. Use an activity feed.
 
-Instead: activity-feed, table-screen
+Instead: activity-feed
 
 ## Rules
 

@@ -7,11 +7,11 @@ import { ids } from './order';
 const command = (...args: string[]) =>
   execFileSync('node', ['bin/ui.mjs', ...args], { encoding: 'utf8' });
 
-test('the home shows every part, screens first', async ({ page }) => {
+test('the home shows every part, flows first', async ({ page }) => {
   await page.goto('/');
   await expect(page).toHaveTitle(library.name);
   await expect(page.locator('.card')).toHaveCount(ids.length);
-  await expect(page.locator('.card').first()).toContainText('Queue screen');
+  await expect(page.locator('.card').first()).toContainText('Hand over');
 });
 
 test('the menu opens a group, and the crumbs lead back', async ({ page }) => {
@@ -31,9 +31,9 @@ test('search finds by need, from any page', async ({ page }) => {
   await page.goto('/#table');
   await expect(page.locator('.item h1').first()).toHaveText('Table');
   await page.keyboard.press('/');
-  await page.keyboard.type('login page');
-  await expect(page.getByLabel('Search the library')).toHaveValue('login page');
-  await expect(page.locator('.card').first()).toContainText('Sign-in screen');
+  await page.keyboard.type('kanban');
+  await expect(page.getByLabel('Search the library')).toHaveValue('kanban');
+  await expect(page.locator('.card').first()).toContainText('Board');
   await page.keyboard.press('Escape');
   await expect(page.locator('.card')).toHaveCount(ids.length);
 });

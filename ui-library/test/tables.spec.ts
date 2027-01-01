@@ -17,6 +17,7 @@ const box = async (locator: Locator) => (await locator.boundingBox())!;
 /** How far the content of a table reaches past what is in view. */
 const cut = (region: Locator) => region.evaluate((el) => el.scrollWidth - el.clientWidth);
 const fill = (locator: Locator) => locator.evaluate((el) => getComputedStyle(el).backgroundColor);
+const pick = (page: Page, name: string) => page.getByRole('checkbox', { name: `Choose ${name}` });
 
 test.describe('On a phone', () => {
   test.use(phone);
@@ -71,11 +72,11 @@ test.describe('On a phone', () => {
     await expect(items.nth(2).getByRole('button')).toHaveText('Chosen');
   });
   test('once rows are chosen, a tap on a row chooses it and does not open', async ({ page }) => {
-    await page.goto('/#table-screen/full');
+    await state(page, 'table-choose', 360);
     await page.getByRole('checkbox', { name: 'Choose Kestrel Supply' }).tap();
     await page.getByRole('cell', { name: 'Hallam Industrial', exact: true }).tap();
     await expect(page.getByRole('checkbox', { name: 'Choose Hallam Industrial' })).toBeChecked();
-    await expect(page.getByRole('dialog')).toBeHidden();
+    await expect(page.locator('tr[aria-current]')).toHaveCount(0);
   });
 });
 
@@ -137,33 +138,75 @@ test.describe('Rows that are links', () => {
 
 test.describe('Choosing', () => {
   test('by mouse: rows open until the person chooses, then a press chooses', async ({ page }) => {
-    await page.goto('/#table-screen/full');
-    const pick = (name: string) => page.getByRole('checkbox', { name: `Choose ${name}` });
+    await state(page, 'table-choose', 1000);
     await page.getByRole('button', { name: 'Kestrel Supply', exact: true }).click();
-    await expect(page.getByRole('dialog')).toBeVisible();
-    await page.keyboard.press('Escape');
-    await pick('Hallam Industrial').click();
+    await expect(page.locator('tr[aria-current="true"]')).toContainText('Kestrel Supply');
+    await pick(page, 'Hallam Industrial').click();
     await expect(page.getByRole('button', { name: 'Kestrel Supply', exact: true })).toHaveCount(0);
     await page.getByRole('cell', { name: 'Reno' }).click();
-    await expect(pick('Kestrel Supply')).toBeChecked();
+    await expect(pick(page, 'Kestrel Supply')).toBeChecked();
     await page
       .getByRole('cell', { name: 'Pike & Sons', exact: true })
       .click({ modifiers: ['Shift'] });
-    await expect(page.getByText('7 chosen')).toBeHidden();
-    await expect(pick('Northline Safety')).toBeChecked();
-    await expect(page.getByRole('dialog')).toBeHidden();
+    await expect(pick(page, 'Northline Safety')).toBeChecked();
+    await expect(page.getByText('4 chosen')).toBeVisible();
   });
-  test('by keyboard: Escape ends the choice, from a box and from the bar', async ({ page }) => {
-    const stage = await open(page, 'table');
-    await stage.getByRole('checkbox', { name: 'Choose Coolant' }).press('Space');
-    await expect(stage.getByRole('checkbox', { checked: true })).toHaveCount(2);
+  test('Shift and Space choose the rows between', async ({ page }) => {
+    await state(page, 'table-choose', 1000);
+    await pick(page, 'Harbor Tooling').press('Space');
+    await pick(page, 'Hallam Industrial').press('Shift+Space');
+    await expect(page.getByText('3 chosen')).toBeVisible();
+  });
+  test('Escape on a box ends the choice', async ({ page }) => {
+    await state(page, 'table-choose', 1000);
+    await pick(page, 'Harbor Tooling').press('Space');
+    await expect(page.getByRole('checkbox', { checked: true })).toHaveCount(1);
     await page.keyboard.press('Escape');
-    await expect(stage.getByRole('checkbox', { checked: true })).toHaveCount(0);
-    await page.goto('/#table-screen/full');
+    await expect(page.getByRole('checkbox', { checked: true })).toHaveCount(0);
+  });
+  test('choosing all that shows keeps the choice of rows that do not', async ({ page }) => {
+    await state(page, 'table-choose', 1000);
+    await pick(page, 'Harbor Tooling').click();
+    await page.getByLabel('Search').fill('kestrel');
+    await page.getByRole('checkbox', { name: 'Choose all' }).click();
+    await page.getByLabel('Search').fill('');
+    await expect(pick(page, 'Harbor Tooling')).toBeChecked();
+    await expect(pick(page, 'Kestrel Supply')).toBeChecked();
+    await expect(page.getByText('2 chosen')).toBeVisible();
+  });
+  test('Escape in the bar ends the choice', async ({ page }) => {
+    await state(page, 'table-choose', 1000);
+    await pick(page, 'Harbor Tooling').click();
     await page.getByRole('button', { name: 'Export' }).press('Escape');
     await expect(page.getByRole('toolbar', { name: 'Chosen items' })).toBeHidden();
-    await expect(page.getByRole('region', { name: 'Suppliers' })).toBeFocused();
+    await expect(page.getByRole('checkbox', { checked: true })).toHaveCount(0);
   });
+  test('a near miss at a checkbox ticks it', async ({ page }) => {
+    await state(page, 'table-choose', 1000);
+    const cell = page.locator('tbody .part-pick').nth(2);
+    await cell.click({ position: { x: 26, y: 5 } });
+    await expect(cell.getByRole('checkbox')).toBeChecked();
+    await expect(page.locator('tr[aria-current]')).toHaveCount(0);
+  });
+  test('the dots of a row hold its actions', async ({ page }) => {
+    await state(page, 'table-choose', 1000);
+    await page.getByRole('button', { name: 'More for Kestrel Supply' }).focus();
+    await page.keyboard.press('Enter');
+    await page.getByRole('menuitem', { name: 'Ask for prices' }).click();
+    await expect(page.getByText('Asked Kestrel Supply')).toBeVisible();
+  });
+  for (const wide of [1000, 360]) {
+    test(`at ${wide} the bar ends below the last row`, async ({ page }) => {
+      await page.setViewportSize({ width: wide + 48, height: 700 });
+      await state(page, 'table-choose', wide);
+      await pick(page, 'Harbor Tooling').click();
+      const toolbar = page.getByRole('toolbar');
+      await expect(toolbar).toBeVisible();
+      await page.locator('main').evaluate((main) => main.scrollTo(0, main.scrollHeight));
+      const row = await box(page.locator('tbody tr').last());
+      expect(row.y + row.height).toBeLessThanOrEqual((await box(toolbar)).y + 1);
+    });
+  }
   test('a row shows that it is pressed', async ({ page }) => {
     const stage = await open(page, 'table', 1);
     const row = stage.locator('tbody tr').first();
@@ -173,31 +216,17 @@ test.describe('Choosing', () => {
     await expect.poll(() => fill(row)).not.toBe(rest);
     await page.mouse.up();
   });
-  for (const viewport of [
-    { width: 1440, height: 700 },
-    { width: 390, height: 640 },
-  ]) {
-    test(`at ${viewport.width} the bar ends below the last row and the pages`, async ({ page }) => {
-      await page.setViewportSize(viewport);
-      await page.goto('/#table-screen/full');
-      await expect(page.getByRole('toolbar')).toBeVisible();
-      await page.getByRole('navigation', { name: 'Pages' }).evaluate((el) => {
-        let at: Element | null = el;
-        while ((at = at.parentElement)) at.scrollTop = at.scrollHeight;
-      });
-      const bar = await box(page.getByRole('toolbar'));
-      for (const above of [
-        page.getByRole('navigation', { name: 'Pages' }),
-        page.locator('tbody tr').last(),
-      ]) {
-        const { y, height } = await box(above);
-        expect(y + height).toBeLessThanOrEqual(bar.y + 1);
-      }
-    });
-  }
 });
 
 test.describe('Heads and states', () => {
+  test('no result names the filter, and offers to clear it', async ({ page }) => {
+    await state(page, 'table-choose', 1000);
+    await page.getByLabel('Search').fill('zzz');
+    await expect(page.getByText('Nothing fits “zzz”.')).toBeVisible();
+    await page.getByRole('button', { name: 'Clear filters' }).press('Enter');
+    await expect(page.getByLabel('Search')).toHaveValue('');
+    await expect(page.locator('tbody tr')).toHaveCount(5);
+  });
   test('the sort arrow shows on hover and focus, and stays', async ({ page }) => {
     const stage = await open(page, 'table', 2);
     const head = stage.getByRole('button', { name: 'Part', exact: true });
@@ -247,15 +276,6 @@ test.describe('Heads and states', () => {
     await alert.getByRole('button', { name: 'Try again' }).press('Enter');
     await expect(alert).toBeHidden();
     await expect(stage.locator('tbody')).toHaveCSS('opacity', '1');
-  });
-  test('no result names the filter once, and offers to clear it', async ({ page }) => {
-    await page.goto('/#table-screen/full');
-    await page.getByRole('searchbox').fill('zzz');
-    await expect(page.getByText('Nothing fits “zzz”.')).toBeVisible();
-    await expect(page.getByRole('navigation', { name: 'Pages' })).toBeHidden();
-    await page.getByRole('button', { name: 'Clear filters' }).press('Enter');
-    await expect(page.getByRole('searchbox')).toHaveValue('');
-    await expect(page.locator('tbody tr')).toHaveCount(7);
   });
 });
 

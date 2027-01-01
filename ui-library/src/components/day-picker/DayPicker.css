@@ -10,10 +10,10 @@
     background: var(--part-soft);
     font-weight: 500;
     text-align: center;
-    transition: transform var(--part-fast) var(--part-ease);
+    transition: transform var(--part-press) var(--part-ease);
   }
   & button:active {
-    transform: scale(0.94);
+    transform: scale(var(--part-press-scale));
   }
   & [aria-pressed='true'] {
     background: var(--part-accent);

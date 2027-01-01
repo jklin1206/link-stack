@@ -17,7 +17,7 @@ A list has several fields to filter by.
 
 There are a few fixed filters. Use the chips.
 
-Instead: filter-chips, search-field, table-screen, view-options
+Instead: filter-chips, search-field, view-options
 
 ## Rules
 

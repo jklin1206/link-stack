@@ -17,7 +17,7 @@ News must reach the person on any page.
 
 The list is the page itself. Use the notification list.
 
-Instead: notification-list, inbox-screen
+Instead: notification-list
 
 ## Rules
 

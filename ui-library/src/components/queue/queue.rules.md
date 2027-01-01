@@ -18,7 +18,7 @@ Many similar items each need one decision.
 
 People only read the list. Use a table.
 
-Instead: queue-screen, approve-many, table
+Instead: approve-many, table
 
 ## Rules
 

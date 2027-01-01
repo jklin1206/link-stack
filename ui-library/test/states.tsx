@@ -250,7 +250,6 @@ createRoot(document.getElementById('root')!).render(
         style={{
           marginBottom: 40,
           background: 'var(--part-page)',
-          ...(name.endsWith('-screen') && { height: 760 }),
         }}
       >
         <State />

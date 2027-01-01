@@ -292,6 +292,13 @@ export function createLive() {
     return last;
   }
 
+  async function allowsFrame(url) {
+    const response = await fetch(url, { signal: AbortSignal.timeout(SETTLE) }).catch(() => undefined);
+    await response?.body?.cancel().catch(() => {});
+    const parents = /frame-ancestors([^;,]*)/i.exec(response?.headers.get("content-security-policy") ?? "")?.[1].trim();
+    return !response?.headers.has("x-frame-options") && (parents === undefined || parents === "*");
+  }
+
   const address = (version, run) => Object.assign(new URL(version.url), { port: run.port }).href;
 
   async function othersAnswer(card, number, run) {
@@ -321,7 +328,7 @@ export function createLive() {
     if (current?.state === "starting") return current;
     const next = { state: "starting", page: `${ORIGIN}/open/${card.id}/${number}` };
     next.done = openVersion(card, number).then(
-      ({ url, run }) => Object.assign(next, { state: "ready", url, run }),
+      async ({ url, run }) => Object.assign(next, { framed: await allowsFrame(url), state: "ready", url, run }),
       (error) => {
         if (!(error instanceof CannotOpen)) console.error(error);
         Object.assign(next, { state: "failed", why: error instanceof CannotOpen ? error.message : "The Mac could not start this version." });
@@ -418,6 +425,11 @@ const failed = (why) => { document.querySelector("p").textContent = why; documen
 })();
 </script>` : ""}</html>`;
 
+// Link shows the live page inside its own window. No other site may frame it.
+const LINK = "t3code: t3code-dev: http://localhost:* http://127.0.0.1:*";
+const viewer = await readFile(new URL("./live.html", import.meta.url), "utf8");
+const keys = await readFile(new URL("./keys.js", import.meta.url), "utf8");
+
 export function serve(live, loaded) {
   const server = createServer(async (request, response) => {
     const reply = (status, type, body, more) => response.writeHead(status, {
@@ -425,7 +437,7 @@ export function serve(live, loaded) {
       "cache-control": "no-store",
       "referrer-policy": "no-referrer",
       "x-content-type-options": "nosniff",
-      "x-frame-options": "DENY",
+      ...(!/^\/live\//.test(request.url) && { "x-frame-options": "DENY" }),
       ...(request.headers.origin === "null" && { "access-control-allow-origin": "null" }),
       ...more,
     }).end(body);
@@ -435,6 +447,14 @@ export function serve(live, loaded) {
       await loaded;
       if (![`127.0.0.1:${PORT}`, `localhost:${PORT}`].includes(request.headers.host)) return reply(403, "text/plain", "Forbidden");
       if (request.method === "GET" && request.url === "/health") return json({ name: NAME, pid: process.pid, home: HOME });
+      if (request.method === "GET" && request.url === "/keys.js") return reply(200, "text/javascript", keys);
+      const [, viewed] = /^\/live\/([0-9a-f-]{36})\/(?:\d|all)$/.exec(request.url) ?? [];
+      if (viewed && request.method === "GET") {
+        const card = await readCard(viewed);
+        if (!card?.versions) return html(page("Try it live", card ? ANSWERED : "This Mac does not know this card."));
+        const data = JSON.stringify({ id: viewed, title: card.title, names: card.versions.map(({ name }) => name) }).replaceAll("<", "\\u003c");
+        return reply(200, "text/html; charset=utf-8", viewer.replace("__CARD__", () => data), { "content-security-policy": `default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; frame-src http://localhost:* http://127.0.0.1:* https://localhost:* https://127.0.0.1:*; frame-ancestors ${LINK}` });
+      }
       const [, action, id, number] = /^\/(open|start|state|close)\/([0-9a-f-]{36})(?:\/(\d))?$/.exec(request.url) ?? [];
       const opens = action === "open" || action === "state";
       if (!action || request.method !== (opens ? "GET" : "POST")) return reply(404, "text/plain", "Not found");
@@ -447,7 +467,7 @@ export function serve(live, loaded) {
       const missing = !card ? "This Mac does not know this card." : card.closed ? ANSWERED : !version ? "This card has no such version." : undefined;
       if (missing) return action === "open" ? html(page("Try it live", missing)) : json({ state: "failed", why: missing });
       const { done, run, ...now } = action === "state" ? await live.current(card, Number(number)) : await live.pressed(card, Number(number));
-      if (action !== "open") return json(now);
+      if (action !== "open") return json({ ...now, run: now.state === "ready" ? run.pid : undefined, view: `http://${new URL(version.url).hostname}:${PORT}/live/${id}/` });
       if (now.state === "ready") return reply(302, "text/plain", "", { location: now.url });
       return html(now.state === "failed" ? page(version.name, now.why) : page(version.name, "Starting…", `/state/${id}/${number}`));
     } catch (error) {

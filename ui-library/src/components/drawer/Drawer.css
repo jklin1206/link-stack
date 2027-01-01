@@ -18,7 +18,7 @@
   box-shadow: var(--part-shadow);
   pointer-events: auto;
   transform: translate(var(--drawer-swipe-movement-x, 0), var(--drawer-swipe-movement-y, 0));
-  transition: transform 0.26s var(--part-ease);
+  transition: transform var(--part-open-large) var(--part-settle);
 
   &[data-beside] {
     width: min(360px, calc(100vw - 20px));
@@ -39,7 +39,7 @@
   }
   /* A fast swipe ends fast. */
   &[data-ending-style] {
-    transition-duration: calc(0.08s + var(--drawer-swipe-strength, 1) * 0.12s);
+    transition-duration: calc(0.07s + var(--drawer-swipe-strength, 1) * 0.08s);
   }
   & .part-head {
     display: flex;
@@ -83,5 +83,12 @@
   }
   .part-veil {
     opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .part-box.part-drawer:is([data-starting-style], [data-ending-style]),
+  .part-box.part-drawer[data-side='bottom']:is([data-starting-style], [data-ending-style]) {
+    opacity: 0;
+    transform: translate(var(--drawer-swipe-movement-x, 0), var(--drawer-swipe-movement-y, 0));
   }
 }

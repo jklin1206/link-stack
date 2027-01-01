@@ -227,6 +227,7 @@
     display: none;
   }
   & .part-add {
+    --part-icon-line: 2;
     display: flex;
     flex: none;
     gap: 8px;
@@ -275,6 +276,7 @@
       translate 0.2s var(--part-ease);
   }
   & .part-targets > div {
+    --part-icon-line: 2;
     display: flex;
     flex: 0 1 200px;
     gap: 8px;

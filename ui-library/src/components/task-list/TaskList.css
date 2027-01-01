@@ -179,6 +179,7 @@
     opacity: 1;
   }
   & .part-task-done {
+    --part-icon-line: 2;
     display: inline-flex;
     gap: 8px;
     align-items: center;

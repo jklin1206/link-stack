@@ -4,7 +4,7 @@ summary: Two sides, and a line that people move.
 find:
   - resizable panels
   - drag to resize
-  - list and detail side by side
+  - document and form side by side
   - adjustable columns
   - remember the panel width
 ---
@@ -17,7 +17,7 @@ Both sides matter, and how much room each needs differs by person.
 
 One side is a short detail. Use the drawer.
 
-Instead: drawer, app-frame, review-screen
+Instead: drawer, app-frame
 
 ## Rules
 

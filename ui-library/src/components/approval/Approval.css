@@ -18,6 +18,7 @@
     min-width: 0;
   }
   & .part-top button {
+    --part-icon-line: 2;
     border-radius: var(--part-radius-key);
   }
   & .part-top button .part-icon {
@@ -77,6 +78,7 @@
     text-decoration: none;
   }
   & .part-new {
+    --part-icon-line: 2;
     display: inline-flex;
     gap: 8px;
     align-items: baseline;

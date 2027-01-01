@@ -77,7 +77,7 @@ export const choseFromPalette = () => {
 };
 /** What closes when something in it is chosen, so it cannot be a place to go back to. */
 const passing = '[role="menu"], .part-palette, .part-pick';
-root?.addEventListener('focusin', ({ target }) => {
+const remember = (target: EventTarget | null) => {
   if (!(target instanceof HTMLElement) || target.closest(passing)) return;
   const ancestors: Element[] = [];
   for (let at = target.parentElement; at && at !== document.body; at = at.parentElement) {
@@ -88,7 +88,14 @@ root?.addEventListener('focusin', ({ target }) => {
     { element: target, ancestors, x: left, y: top },
     ...stops.filter((each) => each.element !== target),
   ].slice(0, 12);
-});
+};
+root?.addEventListener('focusin', ({ target }) => remember(target));
+/* Safari gives a pressed button no focus. */
+root?.addEventListener(
+  'click',
+  ({ target }) => target instanceof Element && remember(target.closest(reach)),
+  true,
+);
 
 /** A button that sends, saves or deletes. A key pressed once too often must not reach it. */
 const decides = (element: Element) =>
@@ -97,6 +104,10 @@ const decides = (element: Element) =>
   );
 const usable = (element: HTMLElement) =>
   element.isConnected && element.checkVisibility() && !element.matches(':disabled');
+
+export const layers = '[role="dialog"], [role="alertdialog"], .part-popup';
+const isClosedLayer = (box: Element) =>
+  box.matches(layers) && (!box.isConnected || box.matches('[data-ending-style]'));
 
 function neighborOf({ ancestors, x, y }: Stop) {
   for (const box of ancestors) {
@@ -128,11 +139,21 @@ export function givesFocusBack(
   returnTo?: { current: HTMLElement | null },
 ) {
   if (!layer) return;
-  const opener = stops.find(({ element }) => !layer.contains(element));
+  const before = stops.filter(({ element }) => !layer.contains(element));
   const isFromPalette = performance.now() - paletteChoseAt < 1000;
   return () => {
     // After the browser and the layer itself have moved the focus.
     setTimeout(() => {
+      const since = stops.filter(
+        (each) =>
+          !before.includes(each) &&
+          !layer.contains(each.element) &&
+          !each.element.closest('.part-toast') &&
+          usable(each.element),
+      );
+      const opener = [...since, ...before].find(
+        (each) => ![each.element, ...each.ancestors].some(isClosedLayer),
+      );
       if (layer.isConnected || !opener) return;
       const now = document.activeElement;
       const isLost = !now || now === document.body || !now.isConnected;

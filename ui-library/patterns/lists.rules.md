@@ -20,15 +20,13 @@ The app passes the data, so these are yours:
 - After an action on many rows, count both: "38 sent, 2 not". Name the failed ones, and try only those again.
 - Old rows stay until the new ones are there.
 - Give a long `table` the prop `sticks`, so its head stays in view, or `tall` when it is also wide.
-- Rows show the deciding value. A row with a hole in the middle has room for one more fact.
+- A row is one line and shows only what decides which one to open. The rest goes under Details. Use spare room for more rows, not more facts.
 
 ## Working through a list
 
 - A decision that is final opens the next item.
 - A change that is not final, such as an owner or a status, keeps the item open and in its place until the person leaves it.
 
-## A panel beside a list
+## A row that opens
 
 A detail that opens shows more than its row: the parts, what belongs to it with links, what happened to it. When there is no more, don't make it open.
-
-A `drawer` with `beside` needs the page in `app-frame`. That makes room, so the drawer covers no column.

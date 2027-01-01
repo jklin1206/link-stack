@@ -5,7 +5,6 @@ import { Breadcrumb } from '../src/components/breadcrumb/Breadcrumb';
 import { Button } from '../src/base/Controls';
 import { FilterBar } from '../src/components/filter-bar/FilterBar';
 import { FilterChips } from '../src/components/filter-chips/FilterChips';
-import { PublicFrame } from '../src/components/public-frame/PublicFrame';
 import { RecordHeader } from '../src/components/record-header/RecordHeader';
 import { SaveBar } from '../src/components/save-bar/SaveBar';
 import { Tabs } from '../src/components/tabs/Tabs';
@@ -120,23 +119,6 @@ function App() {
   );
 }
 
-function Public() {
-  const [at, setAt] = useState('loans');
-  const places = ['Catalogue', 'Opening hours', 'Reading rooms', 'Events', 'Loans'].map(
-    (label) => ({
-      id: label.toLowerCase(),
-      label,
-    }),
-  );
-  return (
-    <PublicFrame brand={{ name: 'Harbour Library' }} places={places} current={at} onOpen={setAt}>
-      <h1>{places.find((place) => place.id === at)?.label ?? at}</h1>
-      {paragraphs}
-      <span className="part-hidden">read aloud only</span>
-    </PublicFrame>
-  );
-}
-
 function Header() {
   return (
     <div style={{ padding: 16 }}>
@@ -161,5 +143,5 @@ function Header() {
   );
 }
 
-const Case = { app: App, public: Public, header: Header }[ask.get('case') ?? 'app'] ?? App;
+const Case = { app: App, header: Header }[ask.get('case') ?? 'app'] ?? App;
 createRoot(document.getElementById('root')!).render(<Case />);

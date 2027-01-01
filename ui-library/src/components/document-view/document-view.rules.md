@@ -16,7 +16,7 @@ People check values against an invoice, a contract or a drawing.
 
 They only need the file itself. Use the file list.
 
-Instead: review-screen, agent-field, source-list
+Instead: agent-field, source-list
 
 ## Rules
 

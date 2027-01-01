@@ -84,23 +84,49 @@ test.describe('Problems', () => {
     await field.pressSequentially('@');
     await expect(stage.getByRole('alert')).toBeHidden();
   });
-  test('a refusal by the server keeps the text and goes to the field', async ({ page }) => {
-    const stage = await open(page, 'form-screen');
-    await stage.getByRole('combobox', { name: 'Supplier' }).click();
-    await page.getByRole('option', { name: 'Kestrel Supply' }).click();
-    const where = stage.getByLabel('Deliver to');
-    await where.fill('Dock 9');
-    await stage.getByLabel('For the supplier').fill('Ring at the gate.');
-    await stage.getByRole('button', { name: 'Create order' }).click();
-    await expect(where).toBeFocused();
-    await expect(where).toHaveValue('Dock 9');
-    await expect(stage.getByLabel('For the supplier')).toHaveValue('Ring at the gate.');
-    const list = stage.getByRole('group', { name: 'Problems' });
-    await expect(list).toContainText('Dock 9 is closed');
-    await expect(stage.getByRole('alert').filter({ hasText: 'Dock 9 is closed' })).toBeVisible();
-    await where.fill('Dock 4');
-    await expect(list).toBeHidden();
-    await expect(stage.getByText('Dock 9 is closed')).toBeHidden();
+});
+
+test.describe('Saving settings', () => {
+  test('a row saves at once and says so beside itself', async ({ page }) => {
+    await page.goto('/test/states.html?state=saves&wide=900');
+    const row = page.locator('.part-row', { hasText: 'Late orders' });
+    await row.getByRole('switch', { name: 'Late orders' }).click();
+    await expect(row.getByRole('status')).toHaveText('Saved');
+    await expect(page.getByRole('group', { name: 'Changes not saved' })).toBeHidden();
+  });
+  for (const wide of [900, 340]) {
+    test(`the save bar leaves the last field free at ${wide}`, async ({ page }) => {
+      await page.goto(`/test/states.html?state=saves&wide=${wide}`);
+      await page.getByLabel('Street').fill('2 Mill Lane');
+      const bar = page.getByRole('group', { name: 'Changes not saved' });
+      await expect(bar).toBeVisible();
+      await page.locator('main').evaluate((main) => main.scrollTo(0, main.scrollHeight));
+      const [field, over, frame] = [
+        await box(page.getByLabel('Note')),
+        await box(bar),
+        await box(page.locator('.part-app')),
+      ];
+      expect(field.y + field.height).toBeLessThanOrEqual(over.y);
+      expect(over.y + over.height).toBeLessThanOrEqual(frame.y + frame.height);
+      await bar.getByRole('button', { name: 'Save' }).click();
+      await expect(bar).toBeHidden();
+    });
+  }
+  test('sign-in form: a wrong password keeps the email', async ({ page }) => {
+    const stage = await open(page, 'sign-in-form');
+    await stage.getByLabel('Email').fill('dana@example.com');
+    await stage.getByLabel('Password', { exact: true }).fill('nope');
+    await page.keyboard.press('Enter');
+    await expect(stage.getByRole('alert')).toContainText('do not match');
+    await expect(stage.getByLabel('Email')).toHaveValue('dana@example.com');
+  });
+  test('permission table: a role changes, and the only owner stays', async ({ page }) => {
+    const stage = await open(page, 'permission-table');
+    await stage.getByRole('button', { name: 'Lee Park: Buyer' }).click();
+    await page.getByRole('menuitem', { name: 'Viewer' }).click();
+    await expect(stage.getByRole('button', { name: 'Lee Park: Viewer' })).toBeVisible();
+    await expect(stage.getByText('Dana Reyes', { exact: true })).toBeVisible();
+    await expect(stage.getByRole('button', { name: /Dana Reyes/ })).toHaveCount(0);
   });
 });
 
@@ -145,43 +171,6 @@ test.describe('Inline edit', () => {
     await page.mouse.click(5, 5);
     await expect(stage.getByRole('button')).toContainText('Bean rows');
   });
-});
-
-test.describe('Saving settings', () => {
-  test('a row saves at once and says so beside itself', async ({ page }) => {
-    const stage = await open(page, 'settings-screen');
-    const row = stage.locator('.part-row', { hasText: 'Late orders' });
-    await row.getByRole('switch', { name: 'Late orders' }).click();
-    await expect(row.getByRole('status')).toHaveText('Saved');
-    await expect(stage.getByRole('group', { name: 'Changes not saved' })).toBeHidden();
-  });
-  for (const size of [
-    { width: 1440, height: 900 },
-    { width: 390, height: 700 },
-  ]) {
-    test(`the save bar leaves the last row free at ${size.width}`, async ({ page }) => {
-      await page.setViewportSize(size);
-      const stage = await open(page, 'settings-screen');
-      await stage.getByRole('tab', { name: 'Pick-up' }).click();
-      await stage.getByLabel('Street').fill('2 Mill Lane');
-      const bar = stage.getByRole('group', { name: 'Changes not saved' });
-      await expect(bar).toBeVisible();
-      const last = stage.getByLabel('Note for drivers');
-      await stage.locator('main').evaluate((main) => main.scrollTo(0, main.scrollHeight));
-      const [field, over, frame] = [
-        await box(last),
-        await box(bar),
-        await box(stage.locator('.part-app')),
-      ];
-      expect(field.y + field.height).toBeLessThanOrEqual(over.y);
-      expect(over.y + over.height).toBeLessThanOrEqual(frame.y + frame.height);
-      expect(
-        await stage.locator('.part-app').evaluate((app) => app.scrollHeight - app.clientHeight),
-      ).toBe(0);
-      await bar.getByRole('button', { name: 'Save' }).click();
-      await expect(bar).toBeHidden();
-    });
-  }
 });
 
 test.describe('Names and buttons', () => {
@@ -237,13 +226,6 @@ test.describe('Narrow', () => {
     const number = stage.getByLabel('Card number').first();
     await number.fill('4242424242424242');
     expect(await number.evaluate((input) => input.scrollWidth - input.clientWidth)).toBe(0);
-  });
-  test('the bar of a form stays one row high', async ({ page }) => {
-    const stage = await open(page, 'form-screen');
-    const send = await box(stage.getByRole('button', { name: 'Create order' }));
-    const cancel = await box(stage.getByRole('button', { name: 'Cancel' }));
-    expect(cancel.y).toBe(send.y);
-    expect(send.width + cancel.width).toBeGreaterThan(300);
   });
 });
 

@@ -15,9 +15,9 @@ A person books or orders in 2 to 5 steps and must see what they chose.
 
 ## Don't use it for
 
-The fields fit on one page. Use the form screen.
+The fields fit on one page. Use a form.
 
-Instead: booking-screen, stepper, onboarding-screen
+Instead: stepper
 
 ## Rules
 
