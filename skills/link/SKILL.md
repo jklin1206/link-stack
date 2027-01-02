@@ -1,6 +1,6 @@
 ---
 name: link
-description: "Trigger this if the user says 'link this', 'ship it', 'test it' or 'break it', or an app is about to change."
+description: "Trigger this if the user says 'link this', 'ship it', 'test it', 'break it' or 'optimize', or an app is about to change."
 ---
 
 # Link
@@ -9,7 +9,7 @@ Take the work from request to a PR that is ready to merge. The user decides twic
 
 A tiny change with one sensible result, such as new wording or a spacing fix, skips all of this: build it, check it in the app, show it.
 
-"Ship it" on finished work starts at step 3. "Test it" or "break it" is only [TEST.md](TEST.md).
+"Ship it" on finished work starts at step 3. "Test it" or "break it" is only [TEST.md](TEST.md). "Optimize" follows [OPTIMIZE.md](OPTIMIZE.md) through every step.
 
 You may commit, push, rebase and `--force-with-lease` this work's own branch, and open its PR. **Never merge, or turn on auto-merge, before the user approves the card or says "merge".**
 
