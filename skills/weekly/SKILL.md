@@ -1,6 +1,6 @@
 ---
 name: weekly
-description: "Trigger this if the user says 'weekly'."
+description: "Trigger this if the user says 'weekly' or 'remember this'."
 ---
 
 # Weekly
@@ -8,6 +8,8 @@ description: "Trigger this if the user says 'weekly'."
 The user wants to stop making the same choice twice, and to end whole kinds of problems. A rule earns its place when an agent can follow it and **skip** asking. Read everything, change nothing, suggest a few things, then stop. The user decides.
 
 Use 7 days, or the number the user gave. "Only this chat" means steps 2 and 5 on the current conversation.
+
+"Remember this" saves one lesson now. Take what the user just corrected or said, write it as a rule with [RULES.md](RULES.md), and show the exact line and its file. On yes, apply it as in step 7. One instance is enough here, because the user asked. There is no memory folder: a lesson lives only as a rule in its file.
 
 ## 1. Collect
 

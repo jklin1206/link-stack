@@ -4,7 +4,7 @@ This skill holds adapted text and unchanged code from others. Keep this file and
 
 | What | From | License |
 | --- | --- | --- |
-| `motion.md`, parts of `SKILL.md` | [emilkowalski/skills](https://github.com/emilkowalski/skills): emil-design-eng, find-animation-opportunities, improve-animations, ui-research, apple-design, prototype | MIT, Copyright (c) 2026 Emil Kowalski |
+| `motion.md`, parts of `sizes.md` and `SKILL.md` | [emilkowalski/skills](https://github.com/emilkowalski/skills), read up to commit f5ea3bc (2027-01-01): emil-design-eng, find-animation-opportunities, improve-animations, ui-research, apple-design, prototype, choreograph, gestures, mobile-native | MIT, Copyright (c) 2026 Emil Kowalski |
 | `motion.md`, `controls.md`, `tables-charts.md`, `sizes.md`, `words-numbers.md`, and `scripts/` except `check.mjs` and `check-layout.mjs` | [batuhankarasakal/Skills](https://github.com/batuhankarasakal/Skills), commit 63f63a8. Two messages in `check-data-formatting.mjs` were changed | MIT, Copyright (c) 2026 Batuhan Karasakal |
 | Fields in `controls.md` | better-accessibility | MIT, Copyright (c) 2026 Jakub Krehel |
 | Focal point, spacing, type, color, real content, details, motion in `SKILL.md` | Griffin Wooldridge, "How to Make AI-Generated UI Look Expensive (7 Fixes)" (YouTube `eQ74n4huAcA`) | Ideas, own words |

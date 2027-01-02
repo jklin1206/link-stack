@@ -4,7 +4,7 @@ This skill holds adapted text and unchanged code from others. Keep this file and
 
 | What | From | License |
 | --- | --- | --- |
-| `research.md`, `prototype.md`, `picker.md`, parts of `SKILL.md` | [emilkowalski/skills](https://github.com/emilkowalski/skills): emil-design-eng, find-animation-opportunities, improve-animations, ui-research, apple-design, prototype | MIT, Copyright (c) 2026 Emil Kowalski |
+| `research.md`, `prototype.md`, `picker.md`, parts of `SKILL.md` | [emilkowalski/skills](https://github.com/emilkowalski/skills), read up to commit f5ea3bc (2027-01-01): emil-design-eng, find-animation-opportunities, improve-animations, ui-research, apple-design, prototype | MIT, Copyright (c) 2026 Emil Kowalski |
 | `patterns/access.rules.md` in the library | better-accessibility | MIT, Copyright (c) 2026 Jakub Krehel |
 | Focal point, spacing, type, color, real content, details, motion in `SKILL.md` and `DESIGN.md` | Griffin Wooldridge, "How to Make AI-Generated UI Look Expensive (7 Fixes)" (YouTube `eQ74n4huAcA`) | Ideas, own words |
 | Principles, spacing and page widths in `DESIGN.md` | Read 2026-12-22 and 2026-12-26: [Apple HIG](https://developer.apple.com/design/human-interface-guidelines/design-principles), [IBM Carbon](https://www.carbondesignsystem.com/building-blocks/foundations/spacing/overview), [Google Material 3](https://m3.material.io/foundations/layout/breakpoints/overview), Microsoft Fluent 2 (touch size), Ant Design (numbers align right) | Ideas, own words |

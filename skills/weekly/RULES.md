@@ -17,6 +17,7 @@ Adapted from learn-taste (https://aiforui.dev/skills/learn-taste), see `LICENSE`
 | How one app looks or behaves | `DESIGN.md` in that app |
 | How every app looks or behaves | `~/.link-stack/ui-library/DESIGN.md` |
 | How agents work on something a skill covers | That skill in `~/.link-stack/skills` |
+| A fact or choice about one project | `AGENTS.md` in that project's folder, or its `CLAUDE.md` if it has only that |
 | None of these | `~/.claude/CLAUDE.md`, one line. Every agent reads it each time, so use it last |
 
 Read the file first. In a `DESIGN.md`, put the date and the user's words in a comment under the rule.

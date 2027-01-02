@@ -17,6 +17,8 @@ Stop at the first question that fails. "The motion is already right" is a valid 
 - **Animate `transform`, `opacity` and `clip-path`** only. Name them, because `transition: all` makes a dragged row lag.
 - **Keyframes start again from zero** when a person changes their mind. Use transitions, or read the present place first.
 - **Media queries do not stop JavaScript motion.** Check `prefers-reduced-motion` there too. The change itself always happens.
+- **With reduced motion a decorative loop stops**, such as a marquee or a pulse. A shorter time only makes it run faster. A mark that says "working" may stay, slower.
+- **An entrance lets go of its `transform`.** Write only `from`, with `animation-fill-mode: backwards`. With `both` or `forwards`, even `translateY(0)` stays, and a `fixed` child then scrolls with the box. Scroll after the entrance to see it. What must stay fixed during the motion too goes outside the box.
 - **A row glides only when it is the same element** before and after. Key it by a stable id.
 - **The reader's row never moves by itself.** New items above it wait behind a "3 new" button, unless the person is at the top.
 - **A box is opaque early.** A half-clear box that still grows looks like two things.
@@ -26,6 +28,17 @@ Stop at the first question that fails. "The motion is already right" is a valid 
 - **Between pages**, only the page moves, and only when the next one is ready in 100 ms. Never `await` a fetch inside `startViewTransition`: the page freezes.
 - **Streamed text** goes on the end and leaves earlier text alone. Render Markdown once per finished block.
 - **Never roll a table of live prices.** Tint the changed cell for a second.
+
+## What a hand drags
+
+Use the library's part or Base UI's drawer first. For a drag of your own:
+
+- **Start from where it is on screen** (`getComputedStyle(box).transform`) at the press. The state already holds the target, so starting there makes it jump.
+- **It leaves by distance or by a flick** towards the way out. A flick back cancels, also past the distance.
+- **The speed is that of the last move**, and zero when that was over 50 ms before the release. An average, such as `info.velocity` in Motion, hides a quick flick back.
+- **`pointercancel` is not a release.** The browser took over, so the thing goes back. Motion calls `onDragEnd` for it too.
+- **It leaves past the edge of the window**, not by its own width.
+- **Hold to confirm** acts from a timer that starts at the press, never from `transitionend`, which can come early on a second press. Each press fills from empty. Sliding off cancels: on touch, compare the finger with the box on `pointermove`, because `pointerleave` does not come.
 
 ## Replay it slowly
 

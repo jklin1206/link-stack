@@ -26,7 +26,10 @@
 | --- | --- |
 | The bottom is under the browser's bar | `100dvh` for an app, `100svh` for an opening screen, after a `100vh` fallback |
 | The keyboard covers the message box | `interactive-widget=resizes-content` for Android, `visualViewport` for iOS |
+| The keyboard covers the button of a short form | Wait until `scroll` and `resize` on the window and `visualViewport` stop, then scroll just enough to show the field and the button. Again after an error appears, never on every scroll. Too short to scroll: an empty block at the end, gone when the keyboard closes |
+| The keyboard closes and opens again on a wrong value | For a touch press on the button, `preventDefault` on `mousedown` while the field has the focus. The click still sends |
 | The notch or the home bar covers something | `viewport-fit=cover`, then `max(16px, env(safe-area-inset-bottom))` |
+| A bar at the bottom is too low or too tall with the home bar | The inset comes on top of its height. Count it once, and keep the same total free at the end of the page |
 | The page zooms when a field gets the focus | 16 px text in the field. Never block zoom |
 | The page scrolls sideways | `min-width: 0` on the flex child, `overflow-wrap: anywhere` on addresses, `max-width: 100%` on images |
 | The page behind a sheet scrolls | `overscroll-behavior: contain` on the scroller |

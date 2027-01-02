@@ -8,8 +8,12 @@ These hold on every screen, in this library and in an app. When two sources diff
 
 ## Every screen
 
-- **Arrange first, then choose parts.** List the jobs people come for, most important first. Remove what serves none.
-- **Use the part.** `node ~/.link-stack/ui-library/bin/ui.mjs find "<what the person must do>"` finds it, and `show <part>` gives its rules. The layout around the parts is yours.
+- **Arrange first, then choose parts.** List the jobs people come for, most important first. Remove what serves none or repeats something already on the screen, and say so.
+  <!-- 2026-12-24: "the dashboard's reasoning is terrible" -->
+- **Sort from the person's last action.** What they just added or changed shows first. Urgency is a filter or a count, not the default order.
+  <!-- 2026-12-24: "I just did something, I should see it right away" -->
+- **Experts see everything.** In tools for expert users, every field and stage stays visible and finished work stays editable. Guide with highlights for what is missing and where they are, never by hiding or locking steps.
+  <!-- 2026-11-13: showing only missing fields "locks you from doing stuff"; finished stages "just disappear" -->- **Use the part.** `node ~/.link-stack/ui-library/bin/ui.mjs find "<what the person must do>"` finds it, and `show <part>` gives its rules. The layout around the parts is yours.
 - **If nothing here fits, stop and say so.** Do not restyle a part, and do not build another version of one. Say what is missing, and what you would add to the library.
 - **One main action in a view.** The rest are quiet, or behind a menu. The most important thing is at the top left.
 - **Show what belongs together by distance.** The space around a group is larger than the space inside it.
